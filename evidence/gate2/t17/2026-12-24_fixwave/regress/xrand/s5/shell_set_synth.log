@@ -1,0 +1,13 @@
+# labhost 2026-12-24T12:42:45 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ebc728c4 dirty=0
+# obj_dir_xrand_shell/Vtb_km_shell +gen=/path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen +run=set +set=synth +verilator+rand+reset+2 +verilator+seed+5
+LOADED /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth: 240 fragments, 1 databases
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[0].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c0.txt: 1134 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[1].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c1.txt: 1135 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[2].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c2.txt: 1126 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[3].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c3.txt: 1132 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[0].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c0.txt: 1134 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[1].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c1.txt: 1135 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[2].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c2.txt: 1126 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[3].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c3.txt: 1132 lines at line 0x0000000
+PASS tb_km_shell set synth NL16 M3 (240 cases; 18 batches, 2 of them empty, 1920 fragments, 16464 record words, 100371 engine cycles; 104 pwrites ahead of the running batch)
+- tb_km_shell.sv:1224: Verilog $finish

@@ -1,0 +1,282 @@
+ReadRacer
+Copyright 2026 the ReadRacer authors. Licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+This file lists what the core takes from others: code transcribed from other
+programs, data excerpts committed in the tree, the oracle it runs, and the
+software and data it uses without redistributing them. Rewritten 2026-11-27
+(final fix wave, I4); the licence texts at the end are copied from local files
+named there, nothing was downloaded for this note.
+
+Provenance within this repository
+- sw/fetch_data.sh: check_pin / ALLOW_SHA_CHANGE rule copied from this
+  repository's cores/regex100g/sw/fetch_data.sh (derived 2026-11-03), extended
+  to name the failing pin variable and to fetch in parallel byte ranges.
+- sw/env.sh, pyproject.toml, .gitignore: patterns of cores/hbm_sweep (same
+  repository); numpy pinned to the same exact version.
+- sw/km_card.py (derived 2026-12-21 from cores/hbm_sweep/sw/hs_card.py, itself
+  from cores/lz4/sw/lz4_run.py; and from cores/hbm_sweep/sw/fk33/hs33_card.py:
+  the checkout check on CARDCTL_CARD, signals blocked around each DMA call,
+  OSError as a CardError with its errno, C2H through libc's pread(2) into the
+  page-aligned buffer), sw/km_fake_card.py (its outer shape from
+  cores/hbm_sweep/sw/hs_fake_card.py) and sw/tests/test_km_card.py (the DMA and
+  programming tests from cores/hbm_sweep/ref/tests/test_hs_card_fake.py): this
+  repository's own code. sw/km_load.py is new.
+- sw/host/fastq.cc (2026-12-21): its exact reader is transcribed from
+  ref/kmer/reads.py, itself from Kraken 2's src/seqreader.h, src/classify.cc and
+  src/kseq.h (texts below). sw/host/pack.cc is written from reads.py's pack4,
+  sw/host/lines.cc from ref/kmer/classify.py's output_line. The lock test in
+  sw/host/dev.cc follows board_tools/sw/board_lock.py, its device rules
+  cores/hbm_sweep/sw/hs_card.py. The rest of sw/host and
+  sw/km_escalate.py are new.
+- sw/km_session.py (2026-12-21): the session shape follows this repository's
+  cores/hbm_sweep/sw/hs_run.py; the settle, quiet-host and heartbeat rules
+  follow sw/cpu_baseline.sh, whose agentctl parser it calls. sw/km_check.py and
+  their tests are new.
+- sw/cosim.sh, sw/cosim.py and sw/tests/test_cosim.py (Gate 2, 2026-12-21): new; the flipped-bit control follows this
+  core's tb/shell_file_test.py.
+- tb/tb_km_live.sv (Gate 2, 2026-12-21): its instances, their wiring and the
+  AXI-Lite handshake are this core's tb/tb_km_shell.sv's. sw/live.sh follows
+  sw/cosim.sh. tb/km_live_dpi.cc, tb/mk/live.mk, sw/live.py,
+  sw/km_sim_card.py, sw/host/dev_sim.cc and sw/tests/test_reg_map.py are new.
+- tb/netlist/ and synth/scripts/netlist_gate.sh, netlist_synth.tcl (Gate 2, 2026-12-22): new. prims_vl.v is written from AMD's user
+  guides UG573, UG574, UG579 and UG974 and compared with the installed Vivado's unisims at run time; no AMD source is copied or kept.
+- tb/km_axi_rd_bfm.sv (Gate 1, 2026-12-16): derived from
+  cores/hbm_sweep/tb/axi_rd_bfm_mid.sv; tb/km_rate_bfm.sv (2026-12-17): derived
+  from it. tb/tb_km_shell.sv (Gate 2): its loaders and memory-model settings from
+  this core's tb/tb_km_top.sv, its slices after tb/tb_km_buf.sv.
+- synth/scripts/ooc.tcl (Gate 1, 2026-12-16): derived from
+  cores/regex100g/synth/scripts/ooc.tcl; synth/scripts/elab.tcl: the pattern of
+  cores/hbm_sweep/synth/scripts/elab_ipi.tcl.
+- rtl/km_mulc64.sv, rtl/km_rst.sv, tb/km_xdma_bfm.sv, ref/expect_cut.py and
+  sw/km_report.py (Gate 2, 2026-12): new.
+- synth/scripts/rst_check.tcl, synth/scripts/ooc_buf.f, tb/verdict.sh, tb/verdict_test.sh, tb/xrand_neg.sh and
+  tb/mk/{buf,shell,top_g2,xrand}.mk (Gate 2, 2026-12): new; no outside source.
+- synth/scripts/netlist_record.sh, synth/scripts/test_checks.tcl, tb/agg_neg.sh and tb/mk/agg.mk (Gate 2, 2026-12-24): new; no outside source.
+- sw/reproduce.sh (Gate 3, 2026-12-25): the stages and the CHECK OK / CHECK MISMATCH lines follow
+  cores/regex100g/sw/reproduce.sh. sw/test_reproduce.sh: new; no outside source.
+- tools/mig_margins_by_serial.tcl and evidence/ddr4_margins/*.log: the lab's own script, from its hbm_sweep core, and two of its logs.
+- Files without a licence header, those under evidence/ included, are under the Apache License, Version 2.0, too, unless this file says otherwise.
+- sw/big/ (Gate 3, 2026-12-25/26) and docs/media/sample/ (its script, chart and text; its data: "Committed derived data" below): new; no outside source.
+- ref/gen_ncbi_db.py and ref/ncbi22.tsv (2026-12-26): new; the table holds NCBI's accessions, taxon ids and organism names.
+- docs/media/{speed,race,breakeven,architecture}/ (Gate 3, 2026-12-25): the images and the scripts that write them, new; no outside source, font or
+  picture. The PNGs were rendered with a local Chrome, race.gif with Playwright's Chromium and Pillow.
+- docs/articles/multiplier/ (2026-12-25): new. repro/mul_written.sv is this core's rtl/km_mulc64.sv. results/ and evidence/gate2/t12b/dbg_p1/ hold
+  lines our own scripts and testbenches wrote about Vivado's netlists; no netlist is committed.
+- rtl/km_buf_ram.sv (Gate 2, 2026-12-21): the UltraRAM bank structure follows this core's rtl/km_parent_ram.sv.
+- rtl/km_buf.sv (Gate 2, 2026-12-21): its AXI4-Lite handshake follows this core's rtl/km_csr.sv; the rest, and
+  rtl/km_buf_pkg.sv, are new.
+- rtl/km_top_ipi.v, rtl/km_buf_ipi.v (Gate 2, 2026-12-21): the wrapper pattern of
+  cores/hbm_sweep/rtl/hs_port_ipi.v (the lab's own code).
+- synth/scripts/{create_project.tcl,build.tcl,postimpl_checks.tcl,elab_ipi.tcl,
+  launch_build.sh,launch_rolls.sh,gates.sh,test_gates.sh} (Gate 2, 2026-12-21): derived from
+  cores/hbm_sweep/synth/scripts/, itself from cores/lz4 and the lab's board_tools
+  repository (Apache-2.0 here); each header says what was kept and changed.
+- synth/constraints/km_shell_cdc.xdc and km_dq_term.xdc: from cores/hbm_sweep/
+  synth/constraints/hs_shell_cdc.xdc and hs_dq_term.xdc; km_floorplan.xdc: the
+  pattern of cores/lz4/synth/constraints/ok1_floorplan.xdc.
+- common/bcu1525_shell/: synth/constraints/opus_pcie_clk.xdc and
+  synth/fetch_board_files.sh, both the lab's own code from board_tools.
+
+Build-time inputs of the FPGA shell (fetched or generated, never committed)
+- BCU-1525 DDR4 board files (BCU1525_DIMM0-3.xdc, BLS4G4D240FSB.csv) from
+  github.com/d953i/Custom_Part_Data_Files @ f6d71115a5b02911670f7fde021a7758bf70a7fc
+  (GPL-2.0), fetched and checked by sha256 by
+  common/bcu1525_shell/synth/fetch_board_files.sh, with one documented
+  local change (tFAW of the -2400 grade 13000 ps -> 21000 ps).
+- AMD/Xilinx Vivado 2024.2 IP instantiated by synth/scripts/create_project.tcl:
+  DMA/Bridge Subsystem for PCIe (xdma 4.1), DDR4 SDRAM (ddr4 2.2), SmartConnect
+  1.0, AXI Register Slice 2.1, AXI4-Stream Register Slice 1.1, Processor System
+  Reset 5.0, Utility Buffer 2.2, Utility Vector Logic 2.0, Concat 2.1. Generated
+  by the user's own Vivado installation under AMD's licence; no IP output is
+  committed.
+- Host driver at run time: AMD/Xilinx dma_ip_drivers XDMA Linux driver
+  (GPL-2.0), loaded on the host, not redistributed.
+
+The oracle: Kraken 2 (run, not redistributed, not copied)
+- Kraken 2, Copyright 2017-2023 Derrick Wood, MIT licence (text below),
+  https://github.com/DerrickWood/kraken2.
+- Identity (ruling K-21): source tag 2.17.2, commit
+  8c190b1b668825935dbf6dee5f969227dc8269bb, built by the owner with the tag's
+  install_kraken2.sh into ~/opt/kraken2-2.17.2 on labhost. The binary reports
+  "Kraken version 2.17.1" because the VERSION file at that tag reads 2.17.1
+  (tag 2.17.2, the binary reports 2.17.1). classify sha256
+  ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce, enforced by
+  sw/oracle.sh. Recorded in evidence/gate0/oracle/oracle_version_2026-11-27.txt
+  and oracle_files_2026-11-27.sha256 (the sha256 of all 32 installed files).
+- Source read as text at that tag (fetched 2026-11-26 from
+  raw.githubusercontent.com into the git-ignored data/src_read/2.17.2/; sha256
+  of each file in evidence/gate0/formats/kraken2_src_2.17.2.sha256):
+  src/mmscanner.h, src/mmscanner.cc, src/kv_store.h, src/compact_hash.h,
+  src/compact_hash.cc, src/classify.cc, src/taxonomy.h, src/taxonomy.cc,
+  src/kraken2_data.h, src/utilities.cc, src/seqreader.h, src/seqreader.cc,
+  src/build_db.h, src/build_db.cc, scripts/kraken2, scripts/kraken2-build,
+  src/Makefile, and src/kseq.h. src/kseq.h is not Kraken 2's own code but
+  klib's (Copyright 2008, 2009, 2011 Attractive Chaos, MIT licence, text below,
+  https://github.com/attractivechaos/klib), vendored in the Kraken 2 tree with
+  a local cast change (its header says so). No source file is committed.
+
+Code transcribed from Kraken 2 and from klib's kseq
+The modules below are Python written from that reading, rule by rule, each
+rule with a file:line comment at the tag; they are not copies of the C or C++
+text, but they reproduce its logic and the constants, table values and field
+orders the formats require. As works derived from MIT-licensed code they carry
+the two copyright and permission notices reproduced at the end of this file.
+- ref/kmer/k2db.py: the readers of opts.k2d, hash.k2d and taxo.k2d and
+  Taxonomy::IsAAncestorOfB / LowestCommonAncestor (kraken2_data.h,
+  compact_hash.h, compact_hash.cc, taxonomy.h, taxonomy.cc).
+- ref/kmer/scanner.py: MinimizerScanner (mmscanner.cc, mmscanner.h), with
+  DEFAULT_TOGGLE_MASK and the base-code table.
+- ref/kmer/cht.py: the MurmurHash3 finalizer (kv_store.h; Austin Appleby's
+  fmix64, public domain) and CompactHashCell / CompactHashTable::Get
+  (compact_hash.h).
+- ref/kmer/classify.py: ClassifySequence, ResolveTree, TrimPairInfo and
+  AddHitlistString (classify.cc), transcribed statement by statement.
+- ref/kmer/reads.py: klib's kseq_read, ks_getuntil2 and ks_getc (src/kseq.h, as
+  vendored), BatchSequenceReader (seqreader.h) and ProcessFiles' reading loop
+  (classify.cc).
+- ref/kmer/batch.py: a vectorised re-implementation (numpy) of the same rules
+  as scanner.py, cht.py and classify.py, from the same reading
+  (classify.cc:815-855 and the files above).
+- ref/gen_synth_db.py: a replay of the build arithmetic of
+  scripts/build_kraken2_db.sh, estimate_capacity.cc and build_db.cc and of the
+  taxonomy numbering of taxonomy.cc, used to predict the oracle's tables.
+- ref/kmer/vecfmt.py: SparseTaxonomy uses k2db.py's two methods (no second
+  transcription).
+- Also reproduced: the public-domain "ReverseParallel" bit hack that
+  mmscanner.cc:192-193 cites (in scanner.py).
+
+Committed derived data (allowed by the plan's Global Constraints as derived
+vector sets; everything else stays in the git-ignored data/)
+- tb/vectors/real/db/image_c0.hex .. image_c3.hex and taxonomy.hex: 5,955 of the
+  64-byte lines and 90 of the taxonomy nodes of a Kraken 2 index that
+  ref/gen_ncbi_db.py builds from the 22 genome assemblies of ref/ncbi22.tsv and
+  the taxonomy dump of 2026-11-01. Source of both: the National Center for
+  Biotechnology Information (NCBI), RefSeq and Taxonomy, https://ftp.ncbi.nlm.nih.gov.
+  Terms (https://www.ncbi.nlm.nih.gov/home/about/policies/, read 2026-12-26):
+  NCBI itself places no restrictions on the use or distribution of the data in
+  its molecular databases, and notes that submitters may claim rights of their
+  own. No third-party index is excerpted in this repository.
+- tb/vectors/real/cases.json: 300 read pairs, packed into the card's 4-bit
+  framing (fragment_hex), with their read names in record_id and in the
+  oracle's output line: 151 pairs from ENA run SRR2822457 (hmp_mock, "Metagenome
+  from HMP mock community") and 149 from ENA run ERR10162502 (zymo_mock, study
+  PRJEB55832), all from the first 1,000,000 pairs of each. Source: the European
+  Nucleotide Archive. Terms: INSDC public data; ENA states that its data are
+  freely available without restriction, with attribution to the submitters
+  expected; the runs are named here for that attribution.
+- docs/media/sample/{cotija,hmp_mock}.json: how many read pairs of ENA runs SRR2081070 (study PRJNA286900, "Cotija cheese metagenome", Universidad Nacional
+  Autonoma de Mexico) and SRR2822457 Kraken 2 gave to each taxon, with the taxon's id, parent, rank and name. The counts are ours. Parents, ranks and names are
+  from NCBI Taxonomy, the dump of 2026-11-01. ENA's and NCBI's terms as above.
+- ref/tests/data/odd.fa and odd.fq: sequence cut from the zymo_mock mate-1
+  reads ERR10162502.3587 and ERR10162502.13478 (ENA, terms as above), in
+  hand-written odd records. The other files of ref/tests/data/ are hand-written.
+- tb/vectors/synth, edge, layout, paired: seeded synthetic genomes and
+  taxonomies made by ref/gen_synth_db.py, and lines of the tables the oracle
+  built from them; no third-party data.
+- evidence/: hashes, logs, counts, statistics and the comparators' figures
+  with their sources; no read sequence and no table content beyond the above.
+  The Vivado reports (*.rpt) and build logs there are the output of AMD's tool on
+  this core's sources and carry AMD's copyright line in their headers.
+
+Software used to build, test and report (not redistributed; versions as
+locked in uv.lock)
+- NumPy 2.5.4, BSD-3-Clause: https://numpy.org
+- pytest 9.2.0, MIT: https://pytest.org (with its locked dependencies, see uv.lock)
+- uv, MIT or Apache-2.0: https://github.com/astral-sh/uv
+
+Data fetched, not committed (fetched by sw/fetch_data.sh into the git-ignored data/,
+never executed; sha256 of every file in evidence/gate0/data/downloads.sha256;
+the excerpts that ARE committed are listed under "Committed derived data" above)
+- Kraken 2 index "Standard-16", build of 2026-10-22, Ben Langmead's index
+  collection (Johns Hopkins University):
+  https://genome-idx.s3.amazonaws.com/kraken/k2_standard_16_GB_20261022.tar.gz
+  11,989,783,342 bytes, fetched 2026-11-26,
+  sha256 c8b478527d6da6e57766c4ebb7d4ababa49f5e4faa6d2c7ee58364e6aa7b1657.
+  The publisher's md5 list (standard_16_GB.md5, same bucket folder
+  standard_16_GB_20261022/) was checked on the extracted hash.k2d, opts.k2d and
+  taxo.k2d. Contents as the publisher's index page states them (read
+  2026-11-26, https://benlangmead.github.io/aws-indexes/k2): "Standard" = RefSeq
+  archaea, bacteria, viral, plasmid, human and UniVec_Core, capped at 16 GB.
+  Terms: the page gives no licence or terms statement for this index; none is
+  claimed here. Kraken 2 itself is MIT.
+- Kraken 2 index "Viral", build of 2026-10-22, same collection:
+  https://genome-idx.s3.amazonaws.com/kraken/k2_viral_20261022.tar.gz
+  589,941,425 bytes, fetched 2026-11-26,
+  sha256 1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4.
+  Contents per the same page: "Refseq viral". Terms: none stated, as above.
+- Read set hmp_mock: ENA run SRR2822457 "Metagenome from HMP mock community"
+  (Illumina, paired, 15,396,579 pairs), European Nucleotide Archive, fetched
+  2026-11-26 from https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR282/007/SRR2822457/
+  (SRR2822457_1.fastq.gz, SRR2822457_2.fastq.gz). Terms: INSDC public data; ENA
+  states that data are freely available without restriction, with attribution
+  to the submitters expected. The first 1,000,000 pairs and the first 8,000,000
+  pairs are cut by the script into hmp_mock_1000000_{1,2}.fastq and
+  hmp_mock_8000000_{1,2}.fastq.
+- Read set zymo_mock: ENA run ERR10162502 (study PRJEB55832, sample_title
+  ZymoMock, Illumina, paired, 7,592,469 pairs; ENA's read count 15,184,938
+  counts each mate), fetched 2026-11-26 from
+  https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR101/002/ERR10162502/. Terms as above.
+  First 1,000,000 records of each mate cut likewise.
+  (Per-file sizes and sha256: see evidence/gate0/data/README.md.)
+
+Licence texts
+
+Kraken 2, the LICENSE file at tag 2.17.2 (commit
+8c190b1b668825935dbf6dee5f969227dc8269bb), copied from
+`git show 8c190b1b668825935dbf6dee5f969227dc8269bb:LICENSE` in the owner's
+local clone ~/src/kraken2-2.17.2 on labhost (sha256
+ef3803fed10bf0eae6919db5e12204af4460e73234953373b22bc6de04ed840a). The
+LICENSE file is not in the reading tree data/src_read/2.17.2/; the source files
+there carry the header "Copyright 2013-2023, Derrick Wood <dwood@cs.jhu.edu> /
+This file is part of the Kraken 2 taxonomic sequence classification system."
+
+    The MIT License (MIT)
+
+    Copyright (c) 2017-2023 Derrick Wood
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+klib kseq, the notice at the top of src/kseq.h (lines 1-24) as vendored in
+Kraken 2 at the same tag, copied from data/src_read/2.17.2/src/kseq.h:
+
+    /* The MIT License
+
+       Copyright (c) 2008, 2009, 2011 Attractive Chaos <attractor@live.co.uk>
+
+       Permission is hereby granted, free of charge, to any person obtaining
+       a copy of this software and associated documentation files (the
+       "Software"), to deal in the Software without restriction, including
+       without limitation the rights to use, copy, modify, merge, publish,
+       distribute, sublicense, and/or sell copies of the Software, and to
+       permit persons to whom the Software is furnished to do so, subject to
+       the following conditions:
+
+       The above copyright notice and this permission notice shall be
+       included in all copies or substantial portions of the Software.
+
+       THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+       EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+       MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+       NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS
+       BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+       ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+       CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+       SOFTWARE.
+    */

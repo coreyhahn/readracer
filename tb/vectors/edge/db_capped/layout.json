@@ -1,0 +1,1 @@
+{"capacity":4500,"cells_per_line":16,"channels":[{"channel":0,"first_line":0,"line_count":72},{"channel":1,"first_line":70,"line_count":73},{"channel":2,"first_line":141,"line_count":72},{"channel":3,"first_line":211,"line_count":73}],"line_bytes":64,"max_run":4,"n_lines":282,"ov_lines":2}

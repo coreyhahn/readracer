@@ -1,0 +1,1 @@
+ORACLE kraken2 Kraken version 2.17.1 /opt/kraken2-2.17.2/classify sha256=ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce

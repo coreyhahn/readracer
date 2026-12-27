@@ -1,0 +1,6 @@
+2ca3c6248ff7e2fd815b4c01db819bc84b1a061bb3031c33735c8c0b79507f08  /path/to/readracer/rtl/km_hash.sv
+b5bcc1c8678d0bb5d597c7bbe1c167fba290cb3097676a74195e37117c91171c  /path/to/readracer/rtl/km_mulc64.sv
+8d358dfe92b96bd904deae34c7173ff7875ad6984c1b35f8342ddeb1db630b8f  net.v
+DSP48E2 16
+RESULT n 20000 rtl_wrong 0 netlist_wrong 0
+HASH wrong: held 0/500, sparse 0/497, streaming 0/3000

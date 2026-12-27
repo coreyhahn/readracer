@@ -1,0 +1,25 @@
+# labhost 2026-12-26T16:38:23 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD 2a6f39f7 dirty=27
+# obj_dir_top_nl4/Vtb_km_top +gen=/path/to/readracer/tb/gen +run=set +set=edge +model=3 +seeds=2 +cases=70 +verilator+seed+31
+LOADED /path/to/readracer/tb/gen/edge: 70 fragments, 2 databases, 542 trace records, 1126 lookups
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/tb/gen/edge/db_tiny/img_c0.txt: 156 lines at line 0x00048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/tb/gen/edge/db_tiny/img_c1.txt: 172 lines at line 0x40048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/tb/gen/edge/db_tiny/img_c2.txt: 191 lines at line 0x80048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/tb/gen/edge/db_tiny/img_c3.txt: 170 lines at line 0xc0048d1
+DB /path/to/readracer/tb/gen/edge/db_tiny: 15 parent rows, CSRs read back
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/tb/gen/edge/db_capped/img_c0.txt: 21 lines at line 0x00088d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/tb/gen/edge/db_capped/img_c1.txt: 21 lines at line 0x40088d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/tb/gen/edge/db_capped/img_c2.txt: 22 lines at line 0x80088d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/tb/gen/edge/db_capped/img_c3.txt: 24 lines at line 0xc0088d1
+DB /path/to/readracer/tb/gen/edge/db_capped: 15 parent rows, CSRs read back
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/tb/gen/edge/db_tiny/img_c0.txt: 156 lines at line 0x00048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/tb/gen/edge/db_tiny/img_c1.txt: 172 lines at line 0x40048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/tb/gen/edge/db_tiny/img_c2.txt: 191 lines at line 0x80048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/tb/gen/edge/db_tiny/img_c3.txt: 170 lines at line 0xc0048d1
+DB /path/to/readracer/tb/gen/edge/db_tiny: 15 parent rows, CSRs read back
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/tb/gen/edge/db_capped/img_c0.txt: 21 lines at line 0x00088d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/tb/gen/edge/db_capped/img_c1.txt: 21 lines at line 0x40088d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/tb/gen/edge/db_capped/img_c2.txt: 22 lines at line 0x80088d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/tb/gen/edge/db_capped/img_c3.txt: 24 lines at line 0xc0088d1
+DB /path/to/readracer/tb/gen/edge/db_capped: 15 parent rows, CSRs read back
+PASS tb_km_top NL4 edge M3 70 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 32 batches, 560 fragments, 3288 record words, 9008 lookups, 46929 engine cycles)
+- tb_km_top.sv:1574: Verilog $finish

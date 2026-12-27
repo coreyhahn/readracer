@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 832" width="640" height="832" role="img" aria-labelledby="t d">
+<!-- SPDX-License-Identifier: Apache-2.0. Written by breakeven.py; do not edit. -->
+<title id="t">Only big jobs repay the set-up: the card’s first run would overtake Kraken 2 at roughly 100 million read pairs</title>
+<desc id="d">Line chart of the total time of one run against the number of read pairs, 0 to 140 million. Kraken 2 at 16 threads rises steeply, from 8.6 seconds at 8 million pairs to about 130 seconds at 140 million. ReadRacer's first run starts at about 92 seconds and stays nearly flat, about 97 seconds at 140 million. The two lines cross at about 103 million pairs, range 84 to 110 million. With the index already loaded ReadRacer stays below Kraken 2 at every size, 1.1 seconds at 8 million pairs. Everything beyond 8 million pairs is dashed: extrapolated, not measured.</desc>
+<style>
+.s{fill:#fff}.t{fill:#191919}.u{fill:#666}.g{stroke:#e7e7e7}.a{stroke:#c2c2c2}
+.c{stroke:#257de0}.cf{fill:#257de0}.k{stroke:#6b6b6b}.kf{fill:#6b6b6b}.r{stroke:#fff}.i{stroke:#191919}.if{fill:#191919}
+@media (prefers-color-scheme:dark){
+.s{fill:#191919}.t{fill:#efefef}.u{fill:#9c9c9c}.g{stroke:#303030}.a{stroke:#474747}
+.c{stroke:#338ced}.cf{fill:#338ced}.k{stroke:#a6a6a6}.kf{fill:#a6a6a6}.r{stroke:#191919}.i{stroke:#efefef}.if{fill:#efefef}}
+text{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Liberation Sans",Arial,sans-serif;font-size:19px}
+.h{font-size:28px;font-weight:700}.b{font-weight:600}
+.l{fill:none;stroke-width:3;stroke-linecap:butt}.d{stroke-dasharray:9 6}.w{opacity:.14}
+</style>
+<rect class="s" width="640" height="832" rx="10"/>
+<text class="t h" x="22.0" y="42.0" text-anchor="start">Only big jobs repay the set-up: the</text>
+<text class="t h" x="22.0" y="76.0" text-anchor="start">card’s first run would overtake Kraken 2</text>
+<text class="t h" x="22.0" y="110.0" text-anchor="start">at roughly 100 million read pairs</text>
+<text class="u" x="22.0" y="146.0" text-anchor="start">Seconds from the files to the last output line</text>
+<path class="a" fill="none" stroke-width="1" d="M62.0 592.0L612.0 592.0"/>
+<text class="u" x="53.0" y="598.0" text-anchor="end">0</text>
+<path class="g" fill="none" stroke-width="1" d="M62.0 493.0L612.0 493.0"/>
+<text class="u" x="53.0" y="499.0" text-anchor="end">40</text>
+<path class="g" fill="none" stroke-width="1" d="M62.0 394.0L612.0 394.0"/>
+<text class="u" x="53.0" y="400.0" text-anchor="end">80</text>
+<path class="g" fill="none" stroke-width="1" d="M62.0 295.0L612.0 295.0"/>
+<text class="u" x="53.0" y="301.0" text-anchor="end">120</text>
+<path class="g" fill="none" stroke-width="1" d="M62.0 196.0L612.0 196.0"/>
+<text class="u" x="53.0" y="202.0" text-anchor="end">160</text>
+<text class="u" x="62.0" y="619.0" text-anchor="middle">0</text>
+<text class="u" x="140.6" y="619.0" text-anchor="middle">20</text>
+<text class="u" x="219.1" y="619.0" text-anchor="middle">40</text>
+<text class="u" x="297.7" y="619.0" text-anchor="middle">60</text>
+<text class="u" x="376.3" y="619.0" text-anchor="middle">80</text>
+<text class="u" x="454.9" y="619.0" text-anchor="middle">100</text>
+<text class="u" x="533.4" y="619.0" text-anchor="middle">120</text>
+<text class="u" x="612.0" y="619.0" text-anchor="middle">140</text>
+<text class="u" x="337.0" y="646.0" text-anchor="middle">Million read pairs in one run</text>
+<path class="a" fill="none" stroke-width="1.5" d="M93.4 592.0L93.4 196.0"/>
+<text class="u" x="102.4" y="418.8" text-anchor="start">measured only</text>
+<text class="u" x="102.4" y="441.8" text-anchor="start">up to 8 million</text>
+<path class="kf w" d="M62.0 589.1L612.0 285.4L612.0 218.2L62.0 588.9Z"/>
+<path class="cf w" d="M62.0 374.7L612.0 362.2L612.0 347.5L62.0 362.0Z"/>
+<path class="cf w" d="M62.0 590.1L612.0 577.5L612.0 575.5L62.0 589.9Z"/>
+<path class="l k" d="M62.0 589.0L93.4 570.8"/>
+<path class="l k d" d="M93.4 570.8L612.0 270.6"/>
+<path class="l c" d="M62.0 366.3L93.4 365.5"/>
+<path class="l c d" d="M93.4 365.5L612.0 352.0"/>
+<path class="l c" d="M62.0 590.1L93.4 589.2"/>
+<path class="l c d" d="M93.4 589.2L612.0 575.7"/>
+<path class="i" fill="none" stroke-width="1.5" d="M464.8 355.8L464.8 592.0"/>
+<path class="i" fill="none" stroke-width="6" d="M390.9 592.0L494.0 592.0"/>
+<path class="i" fill="none" stroke-width="1.5" d="M376.3 265.3L458.8 346.8"/>
+<circle class="if r" stroke-width="2" cx="464.8" cy="355.8" r="7"/>
+<text class="t b" x="109.1" y="228.2" text-anchor="start">Lines cross near 103 million pairs</text>
+<text class="t" x="109.1" y="252.2" text-anchor="start">(range 84–110 million, thick bar below)</text>
+<circle class="kf r" stroke-width="2" cx="93.4" cy="570.8" r="7"/>
+<circle class="cf r" stroke-width="2" cx="93.4" cy="589.2" r="7"/>
+<circle class="s c" stroke-width="3" cx="93.4" cy="365.5" r="6"/>
+<text class="t b" x="109.1" y="342.0" text-anchor="start">ReadRacer, first run</text>
+<text class="t b" x="246.6" y="515.3" text-anchor="start">Kraken 2, 16 threads</text>
+<text class="t b" x="152.4" y="564.8" text-anchor="start">ReadRacer, index already loaded</text>
+<path class="l i d" d="M22 684h46"/>
+<text class="t" x="78.0" y="690.0" text-anchor="start">dashed: extrapolated, not measured</text>
+<circle class="if" cx="30" cy="714" r="6"/><circle class="s i" stroke-width="2.5" cx="336" cy="714" r="6"/>
+<text class="u" x="46.0" y="720.0" text-anchor="start">measured (median of 3)</text>
+<text class="u" x="352.0" y="720.0" text-anchor="start">sum of measured parts</text>
+<rect class="if w" x="22" y="736" width="46" height="16"/>
+<text class="u" x="78.0" y="750.0" text-anchor="start">range between fastest and slowest runs</text>
+<text class="u" x="22.0" y="784.0" text-anchor="start">Not counted: programming the card, writing the</text>
+<text class="u" x="22.0" y="808.0" text-anchor="start">taxonomy, reading the table back to check it.</text>
+</svg>

@@ -1,0 +1,3 @@
+# labhost 2026-12-26T16:36:34 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD 2a6f39f7 dirty=25
+# verilator --lint-only -Wall --timing -GNLANE=4 -GNVOTE=2 -GNHM=1 --top-module km_top km_pkg.sv km_fifo.sv km_skid.sv km_rst.sv km_unpack.sv km_dispatch.sv km_lbuf.sv km_scan.sv km_events.sv km_mulc64.sv km_hash.sv km_tokq.sv km_replay.sv km_lane.sv km_home.sv km_net.sv km_probe.sv km_parent_ram.sv km_vote.sv km_rec.sv km_csr.sv km_top.sv
+LINT CLEAN (-Wall)

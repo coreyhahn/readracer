@@ -1,0 +1,139 @@
+kmer sizing (docs/arch.md section 11)  generated 2026-11-26T19:49:16Z by ref/sizing.py from 8 stats_*.json in evidence/gate0/sizing
+
+STATUS OF EVERY STATISTIC BELOW: **model** figures, pending the oracle comparison of Task 3 Step 4 (Kraken 2 is not
+installed on labhost yet). They are properties of the model's lookups and are re-run if that comparison changes the model.
+Every rate is a **derived** or **prediction** figure; a prediction is labelled a prediction. Engine rate = DDR4 lookups only,
+host path excluded; end-to-end rate = host path included (section 7).
+
+== 1. Rates quoted from cores/hbm_sweep (not re-measured) ==
+  random 64 B lines per second per channel: 80.41 M (derived from silicon: 5.146 GB/s / 64 B), over four: 321.6 M (RAND BURST 1, 256 MiB working set per channel, four channels, P0-P3 at ui_clk 299.9961-299.9974 MHz, K 24-96,
+  build002 sha256 0cb10c87..., sweep 2, host path excluded). The engine here is assumed to run at 250 MHz; the memory-side rate does not depend on it.
+  silicon cross-check: aggregate RAND BURST 1 20.583 GB/s (K 48, NID 128) / 64 B = 321.6 M/s (derived)
+  requests in flight per channel: 24 (silicon, figure 1 / S1): 5.079 GB/s = 98.7 % of the 5.146 GB/s plateau (K 24 row of figure 1;
+  the 321.6 M figure is built on the plateau, K >= 32); chase latency 291.0 ns at K 24 (silicon)
+  BURST 4 (RAND, P0 alone, ws_log2 28, nid_log2 0, K 16-128): 7.478 GB/s per channel (silicon, runs.csv of 2026-11-14_sweep2)
+  BURST 2 was not measured. PREDICTION by linear interpolation of the request time between BURST 1 and BURST 4:
+    t(B1) = 1 / 80.41 M = 12.436 ns; t(B4) = 4 x 64 B / 7.478 GB/s = 34.234 ns; extra per added line = (t(B4) - t(B1)) / 3 = 7.266 ns;
+    t(B2) = t(B1) + 7.266 = 19.702 ns -> 50.76 M requests/s per channel, 203.0 M over four (101.5 M lines/s per channel)
+  WORKING SET: the sweep's largest working set is 256 MiB per channel (ws_log2 28). hbm_sweep's rule (README, Sizing rule item 5: 'Size from the 256 MiB
+  figure for tables of 16 MiB and up') covers tables of 16 MiB and up, but the sweep stops at 256 MiB; the main index's slice is 3.725 GiB per channel,
+  so every rate that rests on it is an EXTRAPOLATION, labelled PREDICTION. The measured trend with working set (aggregate RAND B1 NID 1, K 48, figures.md:65-77):
+  2^20 = 1 MiB: 22.279 GB/s -> 2^24 = 16 MiB: 20.665 GB/s -> 2^28 = 256 MiB: 20.566 GB/s (silicon): falling with size and flattening: 0.5 % from 16 MiB to 256 MiB;
+  the extrapolation to 3.7 GiB is expected near the 256 MiB figure or slightly below it (an expectation from the trend, not a measurement).
+  The small index's slice (0.155 GiB) lies inside the measured working sets, and the trend is falling, so the 256 MiB rate is a conservative figure for it (derived).
+  Channels 1 and 2 need an end-to-end data check (hbm_sweep README line 6, item 6 of the Sizing rule).
+
+== 2a. Main index: lookups, lines and the ENGINE rates they imply (statistics: model; rates: PREDICTION, working set extrapolated) ==
+  engine rate = DDR4 lookups only, four channels, host path excluded, engine clock 250 MHz assumed
+  run | frags | lookups/frag | lk/base | skip%new | rep% | cells/lk | lines/lk B1 | win/lk B2 | reads/s B1 | reads/s B2 | Mbases/s B1 | choice
+  hmp_mock_main | 1000000 | 6.102 | 0.0302 | 86.40 | 66.36 | 1.3981 | 1.0250 | 1.0034 | 51.413 M | 33.158 M | 10385.5 | BURST 1
+  hmp_mock_main_se | 1000000 | 3.060 | 0.0303 | 86.40 | 66.36 | 1.3807 | 1.0239 | 1.0032 | 102.652 M | 66.144 M | 10367.9 | BURST 1
+  zymo_mock_main | 1000000 | 8.582 | 0.0335 | 86.37 | 66.56 | 1.4729 | 1.0296 | 1.0041 | 36.395 M | 23.559 M | 9334.4 | BURST 1
+  zymo_mock_main_se | 1000000 | 4.292 | 0.0335 | 86.37 | 66.57 | 1.4206 | 1.0263 | 1.0037 | 73.006 M | 47.127 M | 9360.7 | BURST 1
+
+== 2b. Small index (Viral): the same, rates DERIVED from the measured 256 MiB rate (the 0.155 GiB slice is inside the measured working sets) ==
+  run | frags | lookups/frag | lk/base | skip%new | rep% | cells/lk | lines/lk B1 | win/lk B2 | reads/s B1 | reads/s B2 | Mbases/s B1 | choice
+  hmp_mock_small | 1000000 | 44.862 | 0.2221 | 0.00 | 66.36 | 6.0557 | 1.3159 | 1.0450 | 5.448 M | 4.331 M | 1100.5 | BURST 1
+  hmp_mock_small_se | 1000000 | 22.497 | 0.2227 | 0.00 | 66.36 | 6.0581 | 1.3159 | 1.0451 | 10.863 M | 8.635 M | 1097.2 | BURST 1
+  zymo_mock_small | 1000000 | 62.961 | 0.2455 | 0.00 | 66.56 | 5.9799 | 1.3112 | 1.0442 | 3.895 M | 3.088 M | 999.1 | BURST 1
+  zymo_mock_small_se | 1000000 | 31.490 | 0.2456 | 0.00 | 66.57 | 5.9784 | 1.3112 | 1.0442 | 7.789 M | 6.175 M | 998.7 | BURST 1
+  arithmetic: lookups/s B1 = 321.6 M lines/s / lines per lookup; B2 = 4 x requests/s per channel / windows per lookup;
+  reads/s = lookups/s / lookups per fragment; Mbases/s = reads/s x bases per fragment (fragment = a pair, or one mate in the _se runs).
+  CAVEAT to every engine rate above (derived): they leave out the DDR4 traffic of the reads and CALL records themselves, which resident mode (or a host path that
+  writes the reads into DDR4) puts on the lookup channels. Per pair the mean padded fragment + its 16 B CALL record are read / written as 64 B lines, sequentially:
+    hmp_mock_main: (112.00 + 16) B / 64 = 2.000 sequential lines per pair beside 6.102 x 1.0250 = 6.255 random lookup lines;
+      a sequential line at 17.874 GB/s (hbm_sweep figure 6, silicon: LINEAR BURST 16/64, P0 alone, ws_log2 28; reads only) takes 64 B / 17.874 GB/s = 3.581 ns,
+      a random one 1 / 80.41 M = 12.436 ns (figure 1): if the two simply add, channel time grows by 2.000 x 3.581 / (6.255 x 12.436) = 9.2 %;
+      the same lines priced as random ones would be 2.000 / 6.255 = 32.0 %.
+    zymo_mock_main: (137.32 + 16) B / 64 = 2.396 sequential lines per pair beside 8.582 x 1.0296 = 8.836 random lookup lines;
+      a sequential line at 17.874 GB/s (hbm_sweep figure 6, silicon: LINEAR BURST 16/64, P0 alone, ws_log2 28; reads only) takes 64 B / 17.874 GB/s = 3.581 ns,
+      a random one 1 / 80.41 M = 12.436 ns (figure 1): if the two simply add, channel time grows by 2.396 x 3.581 / (8.836 x 12.436) = 7.8 %;
+      the same lines priced as random ones would be 2.396 / 8.836 = 27.1 %.
+  ESTIMATE, not a result (derived): figure 6 is read-only traffic of one stream and takes no account of the 16 B record writes or of read/write turnaround, so it is
+  neither a strict lower nor a strict upper bound; the sequential price is the favourable one for the added lines and the random price (the second figure above) the unfavourable one.
+  The headline engine rates are not changed by it; `OTHER_LINES` (MEASUREMENT.md) measures it on silicon.
+
+== 3. Choice of burst ==
+  BURST 1 is predicted faster than BURST 2 on every run: True
+  BURST 1 is measured; BURST 2 is an interpolation. Main index: a lookup touches 1.025-1.030 lines and 1.003-1.004 windows, so a 128 B request
+  saves almost no requests (the requests per lookup are about the same) and costs 1.58x the request time of a 64 B one. Small index: B2 needs 1.044-1.045
+  windows against 1.311-1.316 lines per lookup (fewer requests, 0.79x) but each costs 1.58x, so B1 is still faster (reads/s columns above).
+  Choice: BURST 1 (the measured rate; arch.md 11).
+
+== 4. Contexts: in-flight lookups (a PROPOSAL for Gate 1; the arithmetic is derived) ==
+  hbm_sweep's rule: 24 requests in flight per channel (silicon) = 96 over the four channels (derived: 4 x 24); 24 gives 5.079 GB/s = 98.7 % of the plateau.
+  Lookups go to the four local ports P0-P3, one engine per channel, never through the crossbar port P4 (hbm_sweep README, Sizing rule item 4).
+  A lookup's channel is chosen by its hash, so n lookups in flight put X ~ Binomial(n, 1/4) on a channel (mean n/4, sd sqrt(n x 3/16)).
+  Interpolation (derived): figure 1 (figures.md:19-41, silicon, P0 alone RAND B1 ws_log2 28 NID 1) is measured at K = 1, 2, 4, 8, 16, 24, 32, ...; the rows around the means (figures.md:28-31) are
+  K 8 -> 2.641, K 16 -> 4.379, K 24 -> 5.079, K 32 -> 5.146 GB/s. x in flight is read off the straight line between the two bracketing rows, e.g. x = 20: 4.379 + (5.079 - 4.379) x (20 - 16) / (24 - 16) =
+  4.729 GB/s; x = 28: 5.079 + (5.146 - 5.079) x (28 - 24) / (32 - 24) = 5.1125 GB/s; x >= 32: 5.146. Expected fraction = sum_x P(X = x) x curve(x) / 5.146. The curve between rows is not measured (prediction).
+  n | mean | sd | P(channel < 24 in flight) | P(channel < 16) | expected fraction of the 5.146 GB/s plateau (figure 1 curve, linear interpolation; prediction)
+  96 | 24.0 | 4.24 | 46.1 % | 1.89 % | 96.0 %
+  128 | 32.0 | 4.90 | 3.8 % | 0.02 % | 99.5 %
+  160 | 40.0 | 5.48 | 0.1 % | 0.00 % | 100.0 %
+  192 | 48.0 | 6.00 | 0.0 % | 0.00 % | 100.0 %
+  PROPOSAL: per-channel request queues with back-pressure, fed from a shared pool of fragment slots that issues lookups ahead (the lookups of one fragment
+  are independent of each other; only the replay of the taxa is in order), sized for 128 lookups in flight (mean 32 per channel). Gate 1 decides (arch.md section 12).
+
+== 5. T_MAX (Decision 5): smallest of 4 / 8 / 16 / 32 with <= 0.1 % of fragments escalated on every run ==
+  run | distinct taxa mean / p99 / p99.9 / max | escalated (> T) at T = 4 / 8 / 16 / 32
+  hmp_mock_main | 1.581 / 4 / 5 / 8 | 0.5543 % / 0.0000 % / 0.0000 % / 0.0000 %
+  hmp_mock_main_se | 1.217 / 3 / 4 / 7 | 0.0463 % / 0.0000 % / 0.0000 % / 0.0000 %
+  hmp_mock_small | 0.023 / 1 / 3 / 9 | 0.0102 % / 0.0004 % / 0.0000 % / 0.0000 %
+  hmp_mock_small_se | 0.016 / 1 / 2 / 8 | 0.0019 % / 0.0000 % / 0.0000 % / 0.0000 %
+  zymo_mock_main | 1.557 / 5 / 6 / 9 | 1.2127 % / 0.0002 % / 0.0000 % / 0.0000 %
+  zymo_mock_main_se | 1.340 / 4 / 5 / 7 | 0.2379 % / 0.0000 % / 0.0000 % / 0.0000 %
+  zymo_mock_small | 0.070 / 2 / 4 / 9 | 0.0769 % / 0.0001 % / 0.0000 % / 0.0000 %
+  zymo_mock_small_se | 0.059 / 2 / 4 / 8 | 0.0255 % / 0.0000 % / 0.0000 % / 0.0000 %
+  T_MAX = 8   (derived: smallest T with escalated fraction <= 0.1 % = 0.001 on all 8 runs)
+
+== 6. Vote engines at 250 MHz (assumed engine clock) ==
+  cycle model (assumption, labelled): per fragment 2 cycles if it has <= 1 distinct taxon, else 4 + distinct x (deepest taxon depth + 1)
+  (one tree node per cycle on each taxon's path to the root, 4 cycles of fixed overhead); an upper bound on the path walks.
+  run | vote cycles/frag | engine reads/s B1 | engines = ceil(reads/s x cycles / 250 MHz)
+  hmp_mock_main | 12.83 | 51.413 M | 3
+  hmp_mock_main_se | 7.45 | 102.652 M | 4
+  zymo_mock_main | 12.87 | 36.395 M | 2
+  zymo_mock_main_se | 9.72 | 73.006 M | 3
+  hmp_mock_small | 2.13 | 5.448 M | 1
+  hmp_mock_small_se | 2.08 | 10.863 M | 1
+  zymo_mock_small | 2.46 | 3.895 M | 1
+  zymo_mock_small_se | 2.35 | 7.789 M | 1
+
+== 7. Host path: engine rate against end-to-end rate ==
+  Units: GB = 10^9 bytes throughout, as in cores/lz4/README.md (lz4's GB/s are bytes / seconds / 1e9: sw/xdma_rate.py:48, sw/lz4_run.py:207-208), not GiB.
+  Engine rate = what the four DDR4 channels sustain for lookups (PREDICTION, section 2). End-to-end rate = host path included.
+  kmer's own host path is UNMEASURED. The only measured host-path figures in the lab are lz4's (cores/lz4/README.md:75-80, silicon, lz4's shell,
+  PCIe Gen3 x8, XDMA memory-mapped to DDR4, one queue each way): host-to-card 5.1-5.8 GB/s and card-to-host 1.7 GB/s measured, and the 1.16-1.19 GB/s of a whole
+  round trip (host -> DDR4 -> 64 engines -> DDR4 -> host, silicon), which is bound by the 1.7 GB/s card-to-host rate and by reading whole 68 KiB output slots back.
+  The round trip does NOT apply to kmer, whose traffic is almost all host-to-card (4-bit reads in, a 16 B CALL record out per fragment). The applicable bounds:
+    reads in: lz4's host-to-card rate 5.1-5.8 GB/s / bytes per fragment;  CALL records out: lz4's card-to-host rate 1.7 GB/s / 16 B = 106.25 M fragments/s.
+  End-to-end rate expected (PREDICTION from another core's silicon host-path rates): between min(engine, H2C 5.1 GB/s bound, C2H bound) and min(engine, H2C 5.8 GB/s bound, C2H bound).
+  run | bytes/frag | engine reads/s | H2C bound 5.1 / 5.8 GB/s | CALL out at engine rate GB/s (limit 1.7) | expected end-to-end rate | binds
+  hmp_mock_main | 112.00 | 51.41 M | 45.54 M / 51.79 M | 0.82 | 45.54 - 51.41 M | between
+  hmp_mock_main_se | 56.00 | 102.65 M | 91.07 M / 103.57 M | 1.64 | 91.07 - 102.65 M | between
+  zymo_mock_main | 137.32 | 36.39 M | 37.14 M / 42.24 M | 0.58 | 36.39 - 36.39 M | engine
+  zymo_mock_main_se | 69.96 | 73.01 M | 72.90 M / 82.90 M | 1.17 | 72.90 - 73.01 M | between
+  hmp_mock_small | 112.00 | 5.45 M | 45.54 M / 51.79 M | 0.09 | 5.45 - 5.45 M | engine
+  hmp_mock_small_se | 56.00 | 10.86 M | 91.07 M / 103.57 M | 0.17 | 10.86 - 10.86 M | engine
+  zymo_mock_small | 137.32 | 3.90 M | 37.14 M / 42.24 M | 0.06 | 3.90 - 3.90 M | engine
+  zymo_mock_small_se | 69.96 | 7.79 M | 72.90 M / 82.90 M | 0.12 | 7.79 - 7.79 M | engine
+  (1.16-1.19 GB/s is kept only as the named non-applicable reference: at 112 B per pair it would carry 10.4 M pairs/s, which is lz4's output-slot readback, not kmer's reads.)
+  Resident-read mode (reads held in the spare DDR4 of each channel, 294,966,208 B, runs_main.txt): the engine rate can be measured on silicon without the host path
+  in the loop; only the one-time load of the reads crosses the host path. Each resident fragment also needs its 16 B CALL record on the card (derived):
+  pairs per channel = floor(spare / (mean padded fragment bytes + 16)); without the records (the figure runs_main.txt gave before it counted them) = floor(spare / mean padded bytes):
+    hmp_mock_main: floor(294966208 / (112.00 + 16)) = 2304423 per channel with the records (floor(294966208 / 112.00) = 2633626 without them; four channels: 9217692 with)
+    zymo_mock_main: floor(294966208 / (137.32 + 16)) = 1923856 per channel with the records (floor(294966208 / 137.32) = 2148015 without them; four channels: 7695424 with)
+  The first 8,000,000 hmp_mock pairs fit resident: 2,000,000 per channel x (112 + 16) B = 256,000,000 B <= 294,966,208 B spare (derived; the 1 M-cut mean applied to the 8 M cut).
+
+== 8. End-to-end data check of channels 1 and 2 (hbm_sweep README line 6) ==
+  hbm_sweep's finding is single-bit READ-side flips with the stored image intact (README: 'with the stored data intact'). So:
+  (a) a whole-table readback of the four slices after loading and after each run (per-slice sha256 against sparse_image on the host) proves the STORED table;
+      it does not see transient read flips of a lookup.
+  (b) comparing every measured run's CALL records (and TRACE on the vector sets) with the model guards the correctness of the reported calls, not of every read:
+      a flip in a non-matching cell, or one that does not move the vote, changes no CALL.
+  (c) hbm_sweep's other option (README, Sizing rule item 6) is a check value per table line: one 4-byte value per 64 B line = 62,500,017 lines x 4 B = 250,000,068 B per
+      channel against 294,966,208 B spare (runs_main.txt), leaving 44,966,140 B = floor(44966140 / (112 + 16)) = 351,297 hmp_mock pairs with their records
+      per channel (derived): option (c) CANNOT coexist with the 8,000,000-pair resident batch (2,000,000 per channel); the choice is left to Gate 1 (arch.md section 12 item 14).
+  The build uses the hbm_sweep termination policy (launch_build.sh <name> dqterm).
+

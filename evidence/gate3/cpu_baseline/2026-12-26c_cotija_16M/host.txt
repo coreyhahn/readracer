@@ -1,0 +1,18 @@
+hostname: labhost
+kernel: 6.8.0-155-generic
+cpu: Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz
+nproc: 48
+nice: 0 (this process; the oracle runs inherit it)
+NUMA node0 CPU(s):                       0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,30,32,34,36,38,40,42,44,46
+NUMA node1 CPU(s):                       1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37,39,41,43,45,47
+numa node of the PCIe card: 1 (0000:82:00.0; this run does not use it)
+cpu affinity: 0-47 (inherited by the oracle; nothing is pinned here)
+agentctl own unit: none
+started: 2026-12-26T16:08:48Z
+db: data/index_main/db  (sha256 below as recorded by the download task, not re-hashed)
+5ad463b2aa9d197f0981eb6b5bb96f1130cf89b34ebe8495bee3f75c17742a79  ./hash.k2d
+983a6a5e10b38378c9936cf9e7c95aa368dc0621ab899ce67c96649fff2c5d59  ./opts.k2d
+cf96589f46d094b5930ae010e8d0d509830f723ba9da3f3fcd4ea7da4f226d64  ./taxo.k2d
+read cuts: first-n=all
+437e4bbda1742401fb4a66dbbc6f62d0e311e02a764e0a6d3e2d915f7945285e  cotija_16000000_1.fastq
+d0028305fa84b063f8fab09eb8224ecf8c9f2cf768d6f7f17c4b0833164e7362  cotija_16000000_2.fastq

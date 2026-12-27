@@ -1,0 +1,4 @@
+d599124d4bbb9ccf196c55f7072689c812c7da8242593b2255dfbbb79cf28944 opts.k2d
+d66bc68b8527af1633d5a1bf49787e0300e22c0310f1d0c0cfbc563da73e1e43 hash.k2d
+000ef849aaf2e2d0b8785fec1649c848476d73aed3d078cda677379ddf32b867 taxo.k2d
+capacity 4000000000, value bits 16, minimum acceptable hash 0xdd10e8c1ab6cb000, 125 taxonomy nodes

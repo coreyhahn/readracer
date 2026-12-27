@@ -1,0 +1,13 @@
+HEAD 4f6c3ee91cd2c5e65a21676e4be556e3c3300b04; dirty under ref/ tb/vectors sw/: 12 ( M cores/kmer/sw/km_card.py; M cores/kmer/sw/km_fake_card.py; M cores/kmer/sw/km_load.py; M cores/kmer/sw/tests/test_km_card.py; M cores/kmer/sw/tests/test_km_load.py;?? cores/kmer/sw/host/;?? cores/kmer/sw/km_check.py;?? cores/kmer/sw/km_escalate.py;?? cores/kmer/sw/km_session.py;?? cores/kmer/sw/tests/test_km_check.py;?? cores/kmer/sw/tests/test_km_host.py;?? cores/kmer/sw/tests/test_km_session.py;); 2026-12-21T21:44:11Z, labhost
+$ kmpy -m pytest ref/tests/test_expect_cut.py -q -m main_index
+..                                                                       [100%]
+2 passed, 16 deselected in 14.21s
+$ kmpy -m pytest ref/tests -q
+........................................................................ [ 18%]
+........................................................................ [ 36%]
+........................................................................ [ 54%]
+........................................................................ [ 72%]
+........................................................................ [ 90%]
+......................................                                   [100%]
+398 passed, 12 deselected in 250.49s (0:04:10)
+HEAD f0657ecacd288e9dbb98ff73a99cefb71358b841; dirty under ref/ tb/vectors sw/: 9 ( M cores/kmer/sw/km_card.py; M cores/kmer/sw/km_fake_card.py; M cores/kmer/sw/km_load.py; M cores/kmer/sw/tests/test_km_card.py; M cores/kmer/sw/tests/test_km_load.py;?? cores/kmer/sw/km_check.py;?? cores/kmer/sw/km_session.py;?? cores/kmer/sw/tests/test_km_check.py;?? cores/kmer/sw/tests/test_km_session.py;); 2026-12-21T21:48:37Z, labhost

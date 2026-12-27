@@ -1,0 +1,11 @@
+# labhost 2026-12-21T14:09:55 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD 7ed9be61 dirty=0
+TBPREP perf_hmp_se 20000 cases
+TBPREP perf_zymo_se 20000 cases
+TBPREP perf_hmp_se12 20000 cases
+TBPREP perf_zymo_se12 20000 cases
+TBPREP perf_hmp_se80k 80000 cases
+e2f2f0d3d984b1196eba7aa698abab9baf297a8f8beaa232b7185c196c1efcc0  perfp_hmp_se/MANIFEST.sha256
+10918e8c2708f8104f9d9e6c9e39de967a8e38fc0aa96c6498677d6cca990542  perfp_zymo_se/MANIFEST.sha256
+12531c5d54c9812158a3d03842ad81ab1bae13448e522372c2b8d1e80345031b  perfp_hmp_se12/MANIFEST.sha256
+cc86d1ef2b60e55a6c6a0d4e0a2d3eb3e83863f0c27e52b0c7930a3c24fdfd47  perfp_zymo_se12/MANIFEST.sha256
+11c51d26bf43d8a5971b18610d50d1736ea8853ae73af5ffd3a1c62995fb3294  perfp_hmp_se80k/MANIFEST.sha256

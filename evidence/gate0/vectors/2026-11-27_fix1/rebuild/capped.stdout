@@ -1,0 +1,6 @@
+830bd9d51c84c47c3cdded6893d469d4317f931dadfae10b196fbd12bdd82efb  data/synth_rebuild/capped/inputs/library.fna
+1cb012e8c387691b7e27fece75567601411bb2c48cf1eefb0057951f5e87757f  data/synth_rebuild/capped/inputs/taxonomy/names.dmp
+35723ce5c56a6f2e2c1a0f518c32e10ca5d7b0244ebdcccad21244b30274fa90  data/synth_rebuild/capped/inputs/taxonomy/nodes.dmp
+capped: build log evidence/gate0/vectors/2026-11-27_fix1/rebuild/capped.build.log
+capped: capacity 4500 (predicted 4500), hash.k2d 18032 B, minimum_acceptable_hash 13167866596336390144 (predicted 13167866596336390144)
+capped: occupied cells predicted by the replay 500, built 500, IDENTICAL; layout classes of the built table {'wrap': 0, 'ov3': 0, 'ov0': 1, 'ov1': 1, 'ov2': 0}

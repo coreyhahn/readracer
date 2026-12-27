@@ -1,0 +1,51 @@
+# labhost 2026-12-22T13:07:45 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD bd44e369
+a0a3e7e5cc1f93f0694a8f88fd7539d143281b1785cb49f2c589cbad5bbc38c5  synth/out_build001/proj/kmer.gen/sources_1/bd/bd/ip/bd_kmer_0_0/bd_kmer_0_0_sim_netlist.v
+abc049bd79d45c267dcf4c3bc52b3ef091d88a6ed79b25f81bdb46172104f89b  synth/out_build001/proj/kmer.gen/sources_1/bd/bd/ip/bd_kbuf_0_0/bd_kbuf_0_0_sim_netlist.v
+RAMS OK
+FAILED sets
+    DEDUP 404 modules -> 167, 3263370 lines -> 1547937
+    verilate 358.86 s, 9221848 KB
+    compile 327.11 s, 853592 KB
+    tb/netlist/top_lockstep.sh: line 7: 1039025 Aborted                 (core dumped
+    WRONG edge_m0: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 349: m0_arvalid: RTL 0.. netlist 000000
+    tb/netlist/top_lockstep.sh: line 7: 1039028 Aborted                 (core dumped
+    WRONG synth_m1: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 449: m0_arvalid: RTL 0.. netlist 00000
+    tb/netlist/top_lockstep.sh: line 7: 1039027 Aborted                 (core dumped
+    WRONG dir_malformed_mix: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 449: m0_arvalid: RTL 0.. netl
+    tb/netlist/top_lockstep.sh: line 7: 1039026 Aborted                 (core dumped
+    WRONG layout_m2: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 448: m0_arvalid: RTL 0.. netlist 0000
+    tb/netlist/top_lockstep.sh: line 7: 1039024 Aborted                 (core dumped
+    WRONG paired_m3: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 449: m1_araddr: RTL 0..10012ee80 netlist 00000
+    tb/netlist/top_lockstep.sh: line 7: 1039448 Aborted                 (core dumped
+    WRONG dir_probe_overrun: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 448: m0_arvalid: RTL 0.. netl
+    tb/netlist/top_lockstep.sh: line 7: 1039824 Aborted                 (core dumped
+    WRONG dir_taxon_err: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 449: m0_arvalid: RTL 0.. netlist 
+    tb/netlist/top_lockstep.sh: line 7: 1039029 Aborted                 (core dumped
+    WRONG real_m3: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 1286: m3_arvalid: RTL 0.. netlist 00000
+    tb/netlist/top_lockstep.sh: line 7: 1039888 Aborted                 (core dumped
+    WRONG dir_depth_err: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 449: m0_arvalid: RTL 0.. netlist 
+    tb/netlist/top_lockstep.sh: line 7: 1039949 Aborted                 (core dumped
+    WRONG dir_two_batches: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 671: m0_arvalid: RTL 0.. netlis
+    tb/netlist/top_lockstep.sh: line 7: 1040027 Aborted                 (core dumped
+    WRONG dir_csr: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 1053: m0_arvalid: RTL 0.. netlist 00000
+    tb/netlist/top_lockstep.sh: line 7: 1040094 Aborted                 (core dumped
+    WRONG dir_abort_hold: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 447: m0_arvalid: RTL 0.. netlist
+    tb/netlist/top_lockstep.sh: line 7: 1040230 Aborted                 (core dumped
+    WRONG dir_abort_drain: SHADOW TOP.tb_km_top.u_dut.u_shadow.bad: cycle 1497: m3_araddr: RTL 0..30012ba40 netlis
+FAILED batch
+    PREP perfp_hmp/db: 256 fragments, 1 batches, 896 beats, 360 parents
+    DEDUP 404 modules -> 167, 3263370 lines -> 1547937
+    verilate 320.12 s, 8653052 KB
+    compile 344.98 s, 1260776 KB
+    BATCH 0 (first 0, 256 fragments, trace 1) WRONG: 1542 words, want 3905; 254 wrong CALLs; LOOKUPS [406, 356, 383, 352] want [390, 363, 367, 402]; LINES [546, 472, 531, 476] want [395, 371, 373, 406]; STATUS 0x2
+       first wrong word 0: fragment 0 (perf_hmp_000000): got 0000004300000000 want 0000000300000000
+    JUDGE WRONG perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 1 batches wrong; ENG_CYC [1939]
+    BATCH 0 (first 0, 256 fragments, trace 1) WRONG: 1648 words, want 3905; 254 wrong CALLs; LOOKUPS [391, 337, 412, 381] want [390, 363, 367, 402]; LINES [502, 427, 549, 516] want [395, 371, 373, 406]; STATUS 0x2
+       first wrong word 0: fragment 0 (perf_hmp_000000): got 0000004300000000 want 0000000300000000
+    JUDGE WRONG perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 1 batches wrong; ENG_CYC [2741]
+OK buf
+    DEDUP 10 modules -> 10, 70098 lines -> 66776
+    PASS tb_km_buf 14 cases, 500 aborts, 2897 flushes, 6282494 cycles
+    SHADOW km_buf: 6282494 cycles, 3439396 payload comparisons, 0 differences
+    BUF NETLIST OK 1/1 seeds
+NETLIST_GATE FAILED: sets batch 735 s

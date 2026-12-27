@@ -1,0 +1,10 @@
+2026-12-22T17:21:49+00:00 f_aclk 250003581.8 Hz at the session's start
+2026-12-22T17:21:49+00:00 access: register read 2.77 us, pread 64 B 50.37 us, 4096 B 52.96 us (medians, information only)
+2026-12-22T17:22:54+00:00 loaded /dev/shm/km_session.vbscpid4/db0: 16000004352 B in 7.778 s
+2026-12-22T17:25:01+00:00 CHECK FAILED call in hmp_mock_100k_main_paired_first256 pass batch trace 1: 508 records differ from the model's; fragment 0: not located (locating had not run when this was written); its lookups read channels 0, 2 (known history of read errors, not a finding: channel 2 of the PCIe card, CARD0); got 00000000000000008600000000000800 want 00000000c55800008600000300000900
+2026-12-22T17:25:01+00:00 CHECK FAILED counts in hmp_mock_100k_main_paired_first256 pass batch trace 1: LOOKUPS[0] is 421, not 390; LOOKUPS[1] is 376, not 363; LOOKUPS[2] is 397, not 367; LOOKUPS[3] is 372, not 402; LINES[0] is 554, not 395; LINES[1] is 489, not 371; LINES[2] is 543, not 373; LINES[3] is 500, not 406
+2026-12-22T17:25:01+00:00 LOCATED in hmp_mock_100k_main_paired_first256 pass batch trace 1: fragment 0: located at channel 2 line 44420192 (lookup 0, first wrong k-mer 3); its lookups read channels 0, 2; got 00000000000000008600000000000800 want 00000000c55800008600000300000900; of 254 fragments with a wrong TRACE 100 were looked at, 100 located, 23 in channel 0, 21 in channel 1, 24 in channel 2, 32 in channel 3; locating ended early: the limit of 100 fragments was reached
+2026-12-22T17:25:01+00:00 hmp_mock_100k_main_paired_first256 pass batch trace 1: call counts
+2026-12-22T17:25:02+00:00 f_aclk 250002788.5 Hz at the session's end
+2026-12-22T17:25:02+00:00 SESSION bringup VOID: call counts rows=1
+2026-12-22T17:25:02+00:00 LEFT ON THE CARD: kmer 0x2e19e7e1 (sha256 c6234ede), programmed 2026-12-22T17:14:05+00:00; CALIB 0xf; engine idle (STATUS 0x2); rings empty; table: /path/to/readracer/data/index_main/db (full image, 16000004352 B), last readback ok

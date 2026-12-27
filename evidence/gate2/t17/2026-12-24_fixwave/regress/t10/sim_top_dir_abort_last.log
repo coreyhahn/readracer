@@ -1,0 +1,20 @@
+# labhost 2026-12-24T12:22:29 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ebc728c4 dirty=0
+# obj_dir_top_nl4/Vtb_km_top +gen=/path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen +run=dir +dir=abort_last +verilator+seed+7
+LOADED /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth: 240 fragments, 1 databases, 3156 trace records, 9445 lookups
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c0.txt: 1134 lines at line 0x00048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c1.txt: 1135 lines at line 0x40048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c2.txt: 1126 lines at line 0x80048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c3.txt: 1132 lines at line 0xc0048d1
+DB /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db: 41 parent rows, CSRs read back
+ABORT mode 4: 0 reads outstanding at the write, 60 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 28; exact: 0); closing beat 0
+ABORT mode 4: 0 reads outstanding at the write, 451 of 451 record words out, 82 of 82 beats in; counters frozen (FRAGS_IN 31, CALLS_OUT 31; exact: 0); closing beat 0
+ABORT mode 4: 0 reads outstanding at the write, 64 of 64 record words out, 85 of 85 beats in; counters frozen (FRAGS_IN 32, CALLS_OUT 32; exact: 0); closing beat 0
+ABORT mode 4: 0 reads outstanding at the write, 476 of 476 record words out, 86 of 86 beats in; counters frozen (FRAGS_IN 33, CALLS_OUT 33; exact: 0); closing beat 0
+ABORT mode 4: 0 reads outstanding at the write, 68 of 68 record words out, 88 of 88 beats in; counters frozen (FRAGS_IN 34, CALLS_OUT 34; exact: 0); closing beat 0
+ABORT mode 4: 0 reads outstanding at the write, 505 of 505 record words out, 92 of 92 beats in; counters frozen (FRAGS_IN 35, CALLS_OUT 35; exact: 0); closing beat 0
+ABORT mode 4: 0 reads outstanding at the write, 72 of 72 record words out, 95 of 95 beats in; counters frozen (FRAGS_IN 36, CALLS_OUT 36; exact: 0); closing beat 0
+ABORT mode 4: 0 reads outstanding at the write, 518 of 518 record words out, 97 of 97 beats in; counters frozen (FRAGS_IN 37, CALLS_OUT 36; exact: 0); closing beat 0
+ABORT mode 4: 0 reads outstanding at the write, 76 of 76 record words out, 99 of 99 beats in; counters frozen (FRAGS_IN 38, CALLS_OUT 36; exact: 0); closing beat 0
+ABORT mode 4: 0 reads outstanding at the write, 546 of 546 record words out, 103 of 103 beats in; counters frozen (FRAGS_IN 39, CALLS_OUT 38; exact: 0); closing beat 0
+PASS tb_km_top dir abort_last NL4 (ABORT with the batch's tlast beat held, alone and behind another beat, and ABORT accepted -2 .. +5 cycles after the cycle it was taken (offset mask 00000000000000000000001111111100, bit 4 = the same cycle, bit 5 = one cycle after): one tlast beat each time, no closing beat, ABORT_TAIL 0, DONE 0; each followed by a clean 60-fragment batch)
+- tb_km_top.sv:1574: Verilog $finish

@@ -1,0 +1,14 @@
+# labhost 2026-12-21T13:55:59 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD 7ed9be61 dirty=0
+# kmpy ref/perf_set.py --single-end mate1 --n 20000
+{"bytes": 40226341, "classified": 15281, "flags_histogram": {"0": 4719, "1": 15281}, "flags_names": {"0": "none", "1": "CLASSIFIED"}, "fragments": 20000, "lines_read_total": 62787, "lookups": 61088, "lookups_per_channel": {"0": 15385, "1": 15337, "2": 15145, "3": 15221}, "replay_mismatches": 0, "set": "perf_hmp_se", "stored_lines": 176343, "touched_lines_distinct": 59892}
+{"bytes": 53868438, "classified": 16754, "flags_histogram": {"0": 3246, "1": 16754}, "flags_names": {"0": "none", "1": "CLASSIFIED"}, "fragments": 20000, "lines_read_total": 91813, "lookups": 89587, "lookups_per_channel": {"0": 22499, "1": 22341, "2": 22252, "3": 22495}, "replay_mismatches": 0, "set": "perf_zymo_se", "stored_lines": 255058, "touched_lines_distinct": 86511}
+# kmpy ref/perf_set.py --single-end both --n 20000
+{"bytes": 39516574, "classified": 15276, "flags_histogram": {"0": 4724, "1": 15276}, "flags_names": {"0": "none", "1": "CLASSIFIED"}, "fragments": 20000, "lines_read_total": 62603, "lookups": 60923, "lookups_per_channel": {"0": 15183, "1": 15380, "2": 15159, "3": 15201}, "replay_mismatches": 0, "set": "perf_hmp_se12", "stored_lines": 171204, "touched_lines_distinct": 58149}
+{"bytes": 48523863, "classified": 16715, "flags_histogram": {"0": 3285, "1": 16715}, "flags_names": {"0": "none", "1": "CLASSIFIED"}, "fragments": 20000, "lines_read_total": 93651, "lookups": 91006, "lookups_per_channel": {"0": 23199, "1": 22597, "2": 22460, "3": 22750}, "replay_mismatches": 0, "set": "perf_zymo_se12", "stored_lines": 215910, "touched_lines_distinct": 73580}
+# kmpy ref/perf_set.py --name perf_hmp_se80k --single-end mate1 --n 80000
+{"bytes": 150961944, "classified": 61604, "flags_histogram": {"0": 18396, "1": 61604}, "flags_names": {"0": "none", "1": "CLASSIFIED"}, "fragments": 80000, "lines_read_total": 251133, "lookups": 244634, "lookups_per_channel": {"0": 61614, "1": 61344, "2": 60688, "3": 60988}, "replay_mismatches": 0, "set": "perf_hmp_se80k", "stored_lines": 627963, "touched_lines_distinct": 213518}
+68c06384feb9866173316ec8318ea1c2b40f50d55d274b10339c1304410666c8  perf_hmp_se/MANIFEST.sha256
+bf6deeaf7a70bafa81581ea9f4847105c638adb5001ec9f11740bcf599cc1ddc  perf_zymo_se/MANIFEST.sha256
+881e7d19ead6b815610e45f6596e3ab7992fb6ba1d5225374f34c9868d349b66  perf_hmp_se12/MANIFEST.sha256
+84e7105eb76084ead5414b5c5bc68ebc801fcb38e6cef432aa39ca34be4d9366  perf_zymo_se12/MANIFEST.sha256
+4ef87236cb5e0c5d3aca16d491e493ef5e9a716d76d574fc5acb9cf9527e7d6d  perf_hmp_se80k/MANIFEST.sha256

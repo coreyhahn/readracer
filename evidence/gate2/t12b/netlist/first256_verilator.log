@@ -1,0 +1,17 @@
+# labhost 2026-12-22 Verilator 5.020: the RTL alone, the old and the new netlist: records, counters and AR stream against the xsim runs
+== v_b002 lat 73
+DONE tb_net_batch 1 batches, 7235 cycles, 0 X
+JUDGE OK perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 0 batches wrong; ENG_CYC [4240]
+== v_b002 lat 170
+DONE tb_net_batch 1 batches, 7526 cycles, 0 X
+JUDGE OK perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 0 batches wrong; ENG_CYC [4531]
+== v_old3 lat 73
+DONE tb_net_batch 1 batches, 4934 cycles, 0 X
+BATCH 0 (first 0, 256 fragments, trace 1) WRONG: 1542 words, want 3905; 254 wrong CALLs; LOOKUPS [406, 356, 383, 352] want [390, 363, 367, 402]; LINES [546, 472, 531, 476] want [395, 371, 373, 406]; STATUS 0x2
+   first wrong word 0: fragment 0 (perf_hmp_000000): got 0000004300000000 want 0000000300000000
+JUDGE WRONG perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 1 batches wrong; ENG_CYC [1939]
+== v_old3 lat 170
+DONE tb_net_batch 1 batches, 5736 cycles, 0 X
+BATCH 0 (first 0, 256 fragments, trace 1) WRONG: 1648 words, want 3905; 254 wrong CALLs; LOOKUPS [391, 337, 412, 381] want [390, 363, 367, 402]; LINES [502, 427, 549, 516] want [395, 371, 373, 406]; STATUS 0x2
+   first wrong word 0: fragment 0 (perf_hmp_000000): got 0000004300000000 want 0000000300000000
+JUDGE WRONG perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 1 batches wrong; ENG_CYC [2741]

@@ -1,0 +1,31 @@
+# labhost 2026-12-17T15:35:27 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ef486aa9 dirty=0
+# kmer Gate 1 Task 11 mutant campaign: tb_km_top NL 4 / NV 2 / NHM 1, sets (5) x M0 / M3 + directed (12) = 22 runs per mutant
+# a mutant is killed when any run lacks its PASS line; per-mutant detail in results/<name>.txt
+# pinned: run in a git worktree of HEAD ef486aa9 (dirty above counts its core outside evidence/),
+#   so rtl/ (the mutants' base), tb/, ref/ and tb/gen/ are HEAD's; blobs: tb/tb_km_top.sv 7794d1f1 tb/km_mon.sv f6f0d7d3 tb/km_axi_rd_bfm.sv 4501d298 tb/mk/top.mk 5e7729ca ref/gen_directed.py 1c1c0807
+SUMMARY c00_control: killed by 0 of 22 runs; first: SURVIVED
+SUMMARY m00_canonical_le: killed by 0 of 22 runs; first: SURVIVED
+SUMMARY m01_window_5to4: killed by 22 of 22 runs; first: set_synth_m0
+SUMMARY m02_amb_34to35: killed by 15 of 22 runs; first: set_synth_m0
+SUMMARY m03_rep_across_mate: killed by 6 of 22 runs; first: set_edge_m0
+SUMMARY m04_last_reset_at_mate: killed by 0 of 22 runs; first: SURVIVED
+SUMMARY m05_skip_le: killed by 2 of 22 runs; first: set_edge_m0
+SUMMARY m06_barrett_nocorr: killed by 22 of 22 runs; first: set_synth_m0
+SUMMARY m07_keyfield_mask_off1: killed by 22 of 22 runs; first: set_synth_m0
+SUMMARY m08_cells_off1: killed by 20 of 22 runs; first: set_synth_m0
+SUMMARY m09_cont_off_kept: killed by 20 of 22 runs; first: set_synth_m0
+SUMMARY m10_trace_mate_merged: killed by 6 of 22 runs; first: set_edge_m0
+SUMMARY m11_ambig_merged_taxon0: killed by 12 of 22 runs; first: set_synth_m0
+SUMMARY m12_tie_max: killed by 2 of 22 runs; first: set_edge_m0
+SUMMARY m13_lca_deep1: killed by 2 of 22 runs; first: set_edge_m0
+SUMMARY m14_hitgroups_1: killed by 16 of 22 runs; first: set_synth_m0
+SUMMARY m15_tmax_9: killed by 4 of 22 runs; first: set_edge_m0
+SUMMARY m16_end_count_plus1: killed by 22 of 22 runs; first: set_synth_m0
+SUMMARY m17_overrun_gt: killed by 1 of 22 runs; first: dir_probe_overrun
+SUMMARY m18_oversize_off1: killed by 2 of 22 runs; first: dir_oversize
+SUMMARY m19_ord_lane_plus1: killed by 22 of 22 runs; first: set_synth_m0
+SUMMARY m20_go_clears_uptime: killed by 16 of 22 runs; first: set_synth_m0
+CONTROL PASS 22/22 (rtl/ unchanged)
+EQUIVALENT m00_canonical_le (killed by 0 of 22 runs; first: SURVIVED): l = 31 is odd: no 31-mer equals its reverse complement (the middle base would have to be its own complement), so f == r never holds and < / <= pick the same l-mer (rtl.md §9.4: equivalent by design)
+EQUIVALENT m04_last_reset_at_mate (killed by 0 of 22 runs; first: SURVIVED): equivalent at chain level (ruling T8-c): km_events clears the last minimizer at the MATE border, so mate 2's first clean item is always a GROUP, never a REP, and every GROUP's LOOKUP rewrites last_taxon before any REP can read it; killed at unit level by tb_km_replay's directed rep_across_mate (evidence/gate1/t8/mutants.log: last_reset_at_mate KILLED)
+KILLED 19/19 (+ 2 equivalent, listed above, not counted)

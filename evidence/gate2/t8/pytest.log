@@ -1,0 +1,11 @@
+HEAD 65b9bb65c9b16aed74144c51d66dbb40a891ed01, dirty files: 0 (the commit under test), 2026-12-21T21:15:34Z, labhost
+$ kmpy -m pytest ref/tests/test_expect_cut.py -q
+.............                                                            [100%]
+13 passed, 2 deselected in 60.17s (0:01:00)
+$ ... -m main_index (agentctl --mem 40G)
+..                                                                       [100%]
+2 passed, 13 deselected in 12.49s
+  524288 fragments, 40 s
+EXPECTED .scratch/t8g2/again: n 1000000 classified 11835 escalated 4 (classified by the unbounded vote 4) oracle_classified 11839 calls_sha256 3d8fb3c9e631e1e103420bc868a960ce28808ce06fe6c3fa1acc8b093b7ff310 in 63 s
+REGENERATED IDENTICAL (--jobs 7 against 12)
+DONE

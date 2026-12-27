@@ -1,0 +1,3 @@
+# xsim 2024.2, 2026-12-22 10:37, tb_rewritten.sv on the same netlists; the testbench's own lines of the log (sha256 of the whole log: 2265318bfb3b6fad47359d839baee3a8862ee5f569f8bfef75af52881b86b10b)
+STREAM v2 latency 1: 2979 of 2979 right
+END

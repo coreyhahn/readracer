@@ -1,0 +1,6 @@
+SPDX-License-Identifier: Apache-2.0. Reader test input (Task 3 review I2): FASTA whose last line has no newline
+>e1
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+>e2 two lines, no final newline
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+NCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC

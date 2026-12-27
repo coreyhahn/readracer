@@ -1,0 +1,10 @@
+6,7c6,7
+< PASS tb_km_shell full NL16 M3 (output ring full and the engine stopped twice: ABORT with the ring full recovered in 39 cycles, 11 beats dropped; then drained; 2 batches of 10800 fragments, 324792 record words bit-exact; input ring end passed 1 times, output ring end 2 times)
+< PASS tb_km_shell long NL16 M3 (ABORT with 65536 beats in the input ring before the GO and with 65532 while the engine ran, recovered; then batches of 142470 and 68861 input beats, 53400 fragments, 106800 record words bit-exact, exact counters; no space for the next pwrite 6048 times, none at all 347 times; ring end passed 3 times; 470971 cycles)
+---
+> PASS tb_km_shell full NL16 M3 (output ring full and the engine stopped twice: ABORT with the ring full recovered in 393 cycles, 11 beats dropped; then drained; 2 batches of 10800 fragments, 364752 record words bit-exact; input ring end passed 1 times, output ring end 2 times)
+> PASS tb_km_shell long NL16 M3 (ABORT with 65536 beats in the input ring before the GO and with 65530 while the engine ran, recovered; then batches of 142470 and 68861 input beats, 53400 fragments, 106800 record words bit-exact, exact counters; no space for the next pwrite 24568 times, none at all 4009 times; ring end passed 3 times; 959317 cycles)
+11c11
+< PASS tb_km_shell set real NL16 M3 (300 cases; 18 batches, 2 of them empty, 2400 fragments, 20444 record words, 42645 engine cycles; 82 pwrites ahead of the running batch)
+---
+> PASS tb_km_shell set real NL16 M3 (300 cases; 18 batches, 2 of them empty, 2400 fragments, 22664 record words, 92420 engine cycles; 140 pwrites ahead of the running batch)

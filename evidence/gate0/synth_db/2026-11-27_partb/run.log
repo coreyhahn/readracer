@@ -1,0 +1,24 @@
+2026-11-27T03:03:00Z start tiny
+3d13b9e77aa45c53919a70c587f49b585af100a802f95cda5e9d2f572fdd5922  data/synth/tiny/inputs/library.fna
+c74a8168d946cbf8cbc7390d04333707b3bff9c418a4d17abf6d17b60388a3ef  data/synth/tiny/inputs/taxonomy/names.dmp
+7bfe09d25f0eb3c564863b23f7dc324e08e42f15b560d31c500f9cdbb3005a3d  data/synth/tiny/inputs/taxonomy/nodes.dmp
+tiny: build log evidence/gate0/synth_db/2026-11-27_partb/tiny.build.log
+tiny: capacity 14994 (predicted 14994), hash.k2d 60008 B, minimum_acceptable_hash 0 (predicted 0)
+tiny: occupied cells predicted by the replay 1798, built 1798, IDENTICAL; layout classes of the built table {'wrap': 0, 'ov3': 0, 'ov0': 0, 'ov1': 0, 'ov2': 0}
+2026-11-27T03:03:02Z done tiny exit 0
+2026-11-27T03:03:02Z start small
+ad74d52b8c7a1387f37dd3f3ef9353beaade4314745030b9d1960b9a64d891d8  data/synth/small/inputs/library.fna
+882db590eb71a1abb4f570b57280117bc03b272c34934f301f931f96281b0066  data/synth/small/inputs/taxonomy/names.dmp
+8b651002aed353ca3a38a8684e48e82071a22c9ffa2236457a5a7004bf48a756  data/synth/small/inputs/taxonomy/nodes.dmp
+small: build log evidence/gate0/synth_db/2026-11-27_partb/small.build.log
+small: capacity 72411 (predicted 72411), hash.k2d 289676 B, minimum_acceptable_hash 0 (predicted 0)
+small: occupied cells predicted by the replay 41314, built 41314, IDENTICAL; layout classes of the built table {'wrap': 1, 'ov3': 1, 'ov0': 19, 'ov1': 6, 'ov2': 4}
+2026-11-27T03:03:05Z done small exit 0
+2026-11-27T03:03:05Z start capped
+830bd9d51c84c47c3cdded6893d469d4317f931dadfae10b196fbd12bdd82efb  data/synth/capped/inputs/library.fna
+1cb012e8c387691b7e27fece75567601411bb2c48cf1eefb0057951f5e87757f  data/synth/capped/inputs/taxonomy/names.dmp
+35723ce5c56a6f2e2c1a0f518c32e10ca5d7b0244ebdcccad21244b30274fa90  data/synth/capped/inputs/taxonomy/nodes.dmp
+capped: build log evidence/gate0/synth_db/2026-11-27_partb/capped.build.log
+capped: capacity 4500 (predicted 4500), hash.k2d 18032 B, minimum_acceptable_hash 13167866596336390144 (predicted 13167866596336390144)
+capped: occupied cells predicted by the replay 500, built 500, IDENTICAL; layout classes of the built table {'wrap': 0, 'ov3': 0, 'ov0': 1, 'ov1': 1, 'ov2': 0}
+2026-11-27T03:03:06Z done capped exit 0

@@ -1,0 +1,20 @@
+# compare_oracle zymo_mock_main_paired
+started 2026-11-27T03:17:15Z
+oracle check:
+ORACLE kraken2 Kraken version 2.17.1 /opt/kraken2-2.17.2/classify sha256=ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce
+ecf96c81d8928c0a4a7478fc77c0fadbc52f2bea92cc04d9bd903beb3f7ff3a9  /opt/kraken2-2.17.2/kraken2
+0ff617302e4c94d70e3ae89fccf48686cd33a3cf092fd08107ca821040a0f520  /opt/kraken2-2.17.2/kraken2-build
+ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce  /opt/kraken2-2.17.2/classify
+
+oracle --threads 1: bash /path/to/readracer/sw/oracle.sh run -- --db /path/to/readracer/data/index_main/db --threads 1 --minimum-hit-groups 2 --output /path/to/readracer/data/model_out/compare/zymo_mock_main_paired/oracle_t1.txt --paired /path/to/readracer/data/reads/zymo_mock/zymo_mock_1000000_1.fastq /path/to/readracer/data/reads/zymo_mock/zymo_mock_1000000_2.fastq
+  start 2026-11-27T03:17:15Z
+  end 2026-11-27T03:17:33Z exit 0 wall_s 18.3
+oracle --threads 8: bash /path/to/readracer/sw/oracle.sh run -- --db /path/to/readracer/data/index_main/db --threads 8 --minimum-hit-groups 2 --output /path/to/readracer/data/model_out/compare/zymo_mock_main_paired/oracle_t8.txt --paired /path/to/readracer/data/reads/zymo_mock/zymo_mock_1000000_1.fastq /path/to/readracer/data/reads/zymo_mock/zymo_mock_1000000_2.fastq
+  start 2026-11-27T03:17:33Z
+  end 2026-11-27T03:17:37Z exit 0 wall_s 4.3
+model: batch.classify_file(db=/path/to/readracer/data/index_main/db, paths=['/path/to/readracer/data/reads/zymo_mock/zymo_mock_1000000_1.fastq', '/path/to/readracer/data/reads/zymo_mock/zymo_mock_1000000_2.fastq'], Params(), paired=True)
+  start 2026-11-27T03:17:37Z
+  end 2026-11-27T03:19:16Z wall_s 98.6
+
+MODEL == ORACLE (1000000 lines, sha256 f3c81d8def3dafec7793b8449b66c5f14be612d6a4e36a703d082fa12c891d22)
+finished 2026-11-27T03:19:18Z

@@ -1,0 +1,52 @@
+[
+ {
+  "bytes": 40226341,
+  "classified": 15281,
+  "flags_histogram": {
+   "0": 4719,
+   "1": 15281
+  },
+  "flags_names": {
+   "0": "none",
+   "1": "CLASSIFIED"
+  },
+  "fragments": 20000,
+  "lines_read_total": 62787,
+  "lookups": 61088,
+  "lookups_per_channel": {
+   "0": 15385,
+   "1": 15337,
+   "2": 15145,
+   "3": 15221
+  },
+  "replay_mismatches": 0,
+  "set": "perf_hmp_se",
+  "stored_lines": 176343,
+  "touched_lines_distinct": 59892
+ },
+ {
+  "bytes": 53868438,
+  "classified": 16754,
+  "flags_histogram": {
+   "0": 3246,
+   "1": 16754
+  },
+  "flags_names": {
+   "0": "none",
+   "1": "CLASSIFIED"
+  },
+  "fragments": 20000,
+  "lines_read_total": 91813,
+  "lookups": 89587,
+  "lookups_per_channel": {
+   "0": 22499,
+   "1": 22341,
+   "2": 22252,
+   "3": 22495
+  },
+  "replay_mismatches": 0,
+  "set": "perf_zymo_se",
+  "stored_lines": 255058,
+  "touched_lines_distinct": 86511
+ }
+]

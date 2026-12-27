@@ -1,0 +1,6 @@
+3d13b9e77aa45c53919a70c587f49b585af100a802f95cda5e9d2f572fdd5922  data/synth_rebuild/tiny/inputs/library.fna
+c74a8168d946cbf8cbc7390d04333707b3bff9c418a4d17abf6d17b60388a3ef  data/synth_rebuild/tiny/inputs/taxonomy/names.dmp
+7bfe09d25f0eb3c564863b23f7dc324e08e42f15b560d31c500f9cdbb3005a3d  data/synth_rebuild/tiny/inputs/taxonomy/nodes.dmp
+tiny: build log evidence/gate0/vectors/2026-11-27_fix1/rebuild/tiny.build.log
+tiny: capacity 14994 (predicted 14994), hash.k2d 60008 B, minimum_acceptable_hash 0 (predicted 0)
+tiny: occupied cells predicted by the replay 1798, built 1798, IDENTICAL; layout classes of the built table {'wrap': 0, 'ov3': 0, 'ov0': 0, 'ov1': 0, 'ov2': 0}

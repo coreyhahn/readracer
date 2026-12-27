@@ -1,0 +1,6 @@
+DEDUP 10 modules -> 10, 70098 lines -> 66776
+PASS tb_km_buf 14 cases, 500 aborts, 2897 flushes, 6282494 cycles
+SHADOW km_buf: 6282494 cycles, 3439396 payload comparisons, 0 differences
+PASS tb_km_buf 14 cases, 500 aborts, 2874 flushes, 6309078 cycles
+SHADOW km_buf: 6309078 cycles, 3290938 payload comparisons, 0 differences
+BUF NETLIST OK 2/2 seeds

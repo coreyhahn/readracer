@@ -1,0 +1,305 @@
+# labhost 2026-12-17T15:28:28 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ef486aa9 dirty=0
+# obj_dir_tb_km_vote/Vtb_km_vote +dir=/path/to/readracer/.scratch/kmer_g1_reg/wt/cores/kmer/tb/gen/vote +vec_cases=702 +seed=1
+tb_km_vote: parent-RAM latency P 4
+PHASE dir_taxon_ok requests 6 parents 100 node_count 100 mhg 2: cycles mean 12.667 max 41, sticky e0 00 e1 00
+PHASE dir_taxon_err requests 6 parents 100 node_count 100 mhg 2: cycles mean 2.000 max 2, sticky e0 01 e1 01
+PHASE dir_taxon_ok_stress requests 6 parents 100 node_count 100 mhg 2: stress (gaps, back-pressure) ok, sticky e0 00 e1 00
+PHASE dir_taxon_err_stress requests 6 parents 100 node_count 100 mhg 2: stress (gaps, back-pressure) ok, sticky e0 01 e1 01
+PHASE dir_depth_ok requests 7 parents 46 node_count 46 mhg 2: cycles mean 115.857 max 249, sticky e0 00 e1 00
+PHASE dir_depth_err requests 7 parents 46 node_count 46 mhg 2: cycles mean 131.286 max 132, sticky e0 10 e1 10
+PHASE dir_depth_ok_stress requests 7 parents 46 node_count 46 mhg 2: stress (gaps, back-pressure) ok, sticky e0 00 e1 00
+PHASE dir_depth_err_stress requests 7 parents 46 node_count 46 mhg 2: stress (gaps, back-pressure) ok, sticky e0 10 e1 10
+PHASE vec_synth_db requests 240 parents 41 node_count 41 mhg 2: cycles mean 22.033 max 55, sticky e0 00 e1 00
+PHASE vec_synth_db_stress requests 240 parents 41 node_count 41 mhg 2: stress (gaps, back-pressure) ok, sticky e0 00 e1 00
+PHASE vec_edge_db_capped requests 6 parents 15 node_count 15 mhg 2: cycles mean 5.333 max 22, sticky e0 00 e1 00
+PHASE vec_edge_db_capped_stress requests 6 parents 15 node_count 15 mhg 2: stress (gaps, back-pressure) ok, sticky e0 00 e1 00
+PHASE vec_edge_db_tiny requests 64 parents 15 node_count 15 mhg 2: cycles mean 13.906 max 44, sticky e0 00 e1 00
+PHASE vec_edge_db_tiny_stress requests 64 parents 15 node_count 15 mhg 2: stress (gaps, back-pressure) ok, sticky e0 00 e1 00
+PHASE vec_layout_db requests 30 parents 41 node_count 41 mhg 2: cycles mean 7.033 max 39, sticky e0 00 e1 00
+PHASE vec_layout_db_stress requests 30 parents 41 node_count 41 mhg 2: stress (gaps, back-pressure) ok, sticky e0 00 e1 00
+PHASE vec_paired_db requests 62 parents 41 node_count 41 mhg 2: cycles mean 24.290 max 47, sticky e0 00 e1 00
+PHASE vec_paired_db_stress requests 62 parents 41 node_count 41 mhg 2: stress (gaps, back-pressure) ok, sticky e0 00 e1 00
+PHASE vec_real_db requests 300 parents 136 node_count 62382 mhg 2: cycles mean 23.993 max 86, sticky e0 00 e1 00
+PHASE vec_real_db_stress requests 300 parents 136 node_count 62382 mhg 2: stress (gaps, back-pressure) ok, sticky e0 00 e1 00
+PHASE rand_main_mhg2 requests 500000 parents 62382 node_count 62382 mhg 2: cycles mean 48.546 max 242, sticky e0 01 e1 01
+PHASE rand_small_mhg2 requests 400000 parents 32361 node_count 32361 mhg 2: cycles mean 47.371 max 141, sticky e0 01 e1 01
+PHASE rand_main_mhg5_stress requests 50000 parents 62382 node_count 62382 mhg 5: stress (gaps, back-pressure) ok, sticky e0 01 e1 01
+PHASE rand_small_mhg0_stress requests 50000 parents 32361 node_count 32361 mhg 0: stress (gaps, back-pressure) ok, sticky e0 01 e1 01
+CYCLES all_measured n 900728 mean 48.004 max 249
+HIST all_measured 2  317930
+HIST all_measured 14  47
+HIST all_measured 15  54
+HIST all_measured 18  114
+HIST all_measured 19  110
+HIST all_measured 20  35
+HIST all_measured 21  2
+HIST all_measured 22  193
+HIST all_measured 23  183
+HIST all_measured 24  66
+HIST all_measured 25  19
+HIST all_measured 26  252
+HIST all_measured 27  303
+HIST all_measured 28  168
+HIST all_measured 29  79
+HIST all_measured 30  471
+HIST all_measured 31  645
+HIST all_measured 32  343
+HIST all_measured 33  265
+HIST all_measured 34  717
+HIST all_measured 35  952
+HIST all_measured 36  661
+HIST all_measured 37  488
+HIST all_measured 38  1137
+HIST all_measured 39  1284
+HIST all_measured 40  747
+HIST all_measured 41  941
+HIST all_measured 42  2974
+HIST all_measured 43  3437
+HIST all_measured 44  1530
+HIST all_measured 45  2240
+HIST all_measured 46  5935
+HIST all_measured 47  7711
+HIST all_measured 48  5230
+HIST all_measured 49  8326
+HIST all_measured 50  16093
+HIST all_measured 51  20869
+HIST all_measured 52  12786
+HIST all_measured 53  13850
+HIST all_measured 54  18083
+HIST all_measured 55  20982
+HIST all_measured 56  15800
+HIST all_measured 57  21157
+HIST all_measured 58  21042
+HIST all_measured 59  23279
+HIST all_measured 60  15706
+HIST all_measured 61  15622
+HIST all_measured 62  14085
+HIST all_measured 63  18176
+HIST all_measured 64  14028
+HIST all_measured 65  9330
+HIST all_measured 66  6180
+HIST all_measured 67  9301
+HIST all_measured 68  7843
+HIST all_measured 69  5884
+HIST all_measured 70  4002
+HIST all_measured 71  4727
+HIST all_measured 72  4447
+HIST all_measured 73  3759
+HIST all_measured 74  3588
+HIST all_measured 75  3337
+HIST all_measured 76  3335
+HIST all_measured 77  2949
+HIST all_measured 78  3216
+HIST all_measured 79  2899
+HIST all_measured 80  3641
+HIST all_measured 81  3553
+HIST all_measured 82  4212
+HIST all_measured 83  3928
+HIST all_measured 84  4002
+HIST all_measured 85  3538
+HIST all_measured 86  4985
+HIST all_measured 87  4469
+HIST all_measured 88  5281
+HIST all_measured 89  5166
+HIST all_measured 90  6350
+HIST all_measured 91  5737
+HIST all_measured 92  5811
+HIST all_measured 93  5520
+HIST all_measured 94  7010
+HIST all_measured 95  6144
+HIST all_measured 96  6869
+HIST all_measured 97  6546
+HIST all_measured 98  6331
+HIST all_measured 99  5807
+HIST all_measured 100  5077
+HIST all_measured 101  4666
+HIST all_measured 102  4991
+HIST all_measured 103  4402
+HIST all_measured 104  3816
+HIST all_measured 105  3444
+HIST all_measured 106  2878
+HIST all_measured 107  2620
+HIST all_measured 108  1747
+HIST all_measured 109  1537
+HIST all_measured 110  2598
+HIST all_measured 111  2220
+HIST all_measured 112  1500
+HIST all_measured 113  1238
+HIST all_measured 114  2792
+HIST all_measured 115  2602
+HIST all_measured 116  2523
+HIST all_measured 117  2251
+HIST all_measured 118  4096
+HIST all_measured 119  3800
+HIST all_measured 120  4055
+HIST all_measured 121  3448
+HIST all_measured 122  2723
+HIST all_measured 123  2495
+HIST all_measured 124  2842
+HIST all_measured 125  2548
+HIST all_measured 126  2300
+HIST all_measured 127+ 12675
+CYCLES       random n 900000 mean 48.024 max 242
+HIST       random 2  317647
+HIST       random 14  39
+HIST       random 15  28
+HIST       random 18  86
+HIST       random 19  81
+HIST       random 20  15
+HIST       random 22  174
+HIST       random 23  170
+HIST       random 24  55
+HIST       random 25  16
+HIST       random 26  240
+HIST       random 27  293
+HIST       random 28  163
+HIST       random 29  73
+HIST       random 30  452
+HIST       random 31  637
+HIST       random 32  337
+HIST       random 33  255
+HIST       random 34  709
+HIST       random 35  944
+HIST       random 36  658
+HIST       random 37  483
+HIST       random 38  1125
+HIST       random 39  1270
+HIST       random 40  744
+HIST       random 41  937
+HIST       random 42  2953
+HIST       random 43  3432
+HIST       random 44  1524
+HIST       random 45  2238
+HIST       random 46  5902
+HIST       random 47  7689
+HIST       random 48  5225
+HIST       random 49  8325
+HIST       random 50  16086
+HIST       random 51  20868
+HIST       random 52  12783
+HIST       random 53  13847
+HIST       random 54  18082
+HIST       random 55  20980
+HIST       random 56  15799
+HIST       random 57  21156
+HIST       random 58  21041
+HIST       random 59  23278
+HIST       random 60  15706
+HIST       random 61  15622
+HIST       random 62  14085
+HIST       random 63  18176
+HIST       random 64  14027
+HIST       random 65  9330
+HIST       random 66  6177
+HIST       random 67  9300
+HIST       random 68  7839
+HIST       random 69  5883
+HIST       random 70  4002
+HIST       random 71  4726
+HIST       random 72  4445
+HIST       random 73  3757
+HIST       random 74  3587
+HIST       random 75  3335
+HIST       random 76  3335
+HIST       random 77  2948
+HIST       random 78  3215
+HIST       random 79  2899
+HIST       random 80  3640
+HIST       random 81  3553
+HIST       random 82  4212
+HIST       random 83  3926
+HIST       random 84  4002
+HIST       random 85  3537
+HIST       random 86  4984
+HIST       random 87  4469
+HIST       random 88  5281
+HIST       random 89  5166
+HIST       random 90  6350
+HIST       random 91  5737
+HIST       random 92  5811
+HIST       random 93  5520
+HIST       random 94  7010
+HIST       random 95  6144
+HIST       random 96  6869
+HIST       random 97  6546
+HIST       random 98  6331
+HIST       random 99  5807
+HIST       random 100  5077
+HIST       random 101  4666
+HIST       random 102  4991
+HIST       random 103  4402
+HIST       random 104  3816
+HIST       random 105  3444
+HIST       random 106  2878
+HIST       random 107  2620
+HIST       random 108  1747
+HIST       random 109  1537
+HIST       random 110  2598
+HIST       random 111  2220
+HIST       random 112  1500
+HIST       random 113  1238
+HIST       random 114  2792
+HIST       random 115  2602
+HIST       random 116  2523
+HIST       random 117  2251
+HIST       random 118  4096
+HIST       random 119  3800
+HIST       random 120  4055
+HIST       random 121  3448
+HIST       random 122  2723
+HIST       random 123  2495
+HIST       random 124  2842
+HIST       random 125  2548
+HIST       random 126  2300
+HIST       random 127+ 12663
+CYCLES         real n 300 mean 23.993 max 86
+HIST         real 2  164
+HIST         real 26  1
+HIST         real 38  6
+HIST         real 39  5
+HIST         real 42  19
+HIST         real 43  4
+HIST         real 44  3
+HIST         real 45  1
+HIST         real 46  32
+HIST         real 47  21
+HIST         real 48  4
+HIST         real 49  1
+HIST         real 50  4
+HIST         real 52  3
+HIST         real 53  2
+HIST         real 55  1
+HIST         real 56  1
+HIST         real 57  1
+HIST         real 58  1
+HIST         real 59  1
+HIST         real 64  1
+HIST         real 66  3
+HIST         real 67  1
+HIST         real 68  4
+HIST         real 69  1
+HIST         real 71  1
+HIST         real 72  2
+HIST         real 73  2
+HIST         real 74  1
+HIST         real 75  2
+HIST         real 77  1
+HIST         real 78  1
+HIST         real 80  1
+HIST         real 83  2
+HIST         real 85  1
+HIST         real 86  1
+BYCAT random D0 n 38537 mean 2.000 max 2
+BYCAT random D1 n 131255 mean 2.000 max 2
+BYCAT random D2 n 98935 mean 54.320 max 142
+BYCAT random D3 n 109329 mean 57.295 max 144
+BYCAT random D4 n 111341 mean 58.711 max 145
+BYCAT random D5 n 79500 mean 83.324 max 234
+BYCAT random D6 n 69246 mean 92.803 max 200
+BYCAT random D7 n 57389 mean 97.152 max 217
+BYCAT random D8 n 56613 mean 102.188 max 242
+BYCAT random overflow n 124766 mean 2.000 max 2
+BYCAT random taxon_or_depth_err n 5048 mean 2.000 max 2
+BYCAT random malformed_or_oversize n 18041 mean 2.000 max 2
+PASS tb_km_vote 1001456 tallies, mean 48.004 cycles (24 phases, 702 vector-set cases; random 900000 mean 48.024 max 242; real 300 mean 23.993 max 86)
+- tb_km_vote.sv:290: Verilog $finish

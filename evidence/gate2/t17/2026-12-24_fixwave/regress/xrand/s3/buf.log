@@ -1,0 +1,19 @@
+# labhost 2026-12-24T12:39:37 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ebc728c4 dirty=0
+# obj_dir_xrand_buf/Vtb_km_buf +verilator+rand+reset+2 +verilator+seed+3
+CASE ptr_wrap       ok  32922    cycles  20000 beats each way, PTR_INIT FFFFF000
+CASE random         ok  1183800  cycles  300 batches, 760333 beats in, 761937 out
+CASE out_full       ok  195139   cycles  first R beat <= 7 cycles, B <= 3
+CASE count_late     ok  3088     cycles  500 cycles without a count, streams and loopback
+CASE abort_full     ok  182883   cycles  4 aborts with 32768 beats unread
+ABORT coverage: h2c in progress 310, c2h 200, ring full 37, o_t beat held 131, batch running 429, idle 71; closing beats 412, held tlast 20; eng_aborting 0..4 cycles late 216 209 208 213 174
+CASE abort_random   ok  3536149  cycles  500 aborts, FLUSHING falls <= 25 cycles after eng_aborting
+CASE errors         ok  88914    cycles  23 refusals, one sticky bit each
+CASE wr_lag         ok  3340     cycles  early return flagged, exact doorbell not, one beat ahead flagged; a lag behind rewritten beats is not
+CASE loopback       ok  221349   cycles  1 MiB, then 43590 beats in 4 batches; 30000 beats: write 30007, stream 30016, read 30009 cycles
+CASE abort_loopback ok  210642   cycles  4 aborts, 2 with the output ring full; LOOPBACK 0 after each
+CASE flush_race     ok  269140   cycles  48 delays: 14 dropped, 34 judged after the flush; 6 writes to 4 registers x 144: 72 across an end, 39 across a start
+CASE tlast_order    ok  87679    cycles  DONE before the beat is in the ring; 100 polled batches
+CASE credits        ok  96280    cycles  8 B, 16 R, 16 stream beats exactly; in traffic at the limit for 44315 / 74459 / 51173 cycles
+CASE flush_traffic  ok  352456   cycles  16 flushes: 33449 W and 24639 R beats in them, at the B / R limit for 22197 / 23157 cycles
+PASS tb_km_buf 14 cases, 500 aborts, 2916 flushes, 6463881 cycles
+- tb_km_buf.sv:1393: Verilog $finish

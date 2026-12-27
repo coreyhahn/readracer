@@ -1,0 +1,18 @@
+$ sw/oracle.sh build -- --db /path/to/readracer/data/index_ncbi22/db --threads 1 --no-masking --add-to-library /path/to/readracer/data/index_ncbi22/inputs/library.fna
+Added "/path/to/readracer/data/index_ncbi22/inputs/library.fna" to library (/path/to/readracer/data/index_ncbi22/db)
+[exit 0]
+$ sw/oracle.sh build -- --db /path/to/readracer/data/index_ncbi22/db --threads 1 --no-masking --max-db-size 16000000000 --load-factor 0.000833 --minimum-bits-for-taxid 16 --build
+Creating sequence ID to taxonomy ID map (step 1)...
+Sequence ID to taxonomy ID map complete. [0.052s]
+Estimating required capacity (step 2)...
+Estimated hash table requirement: 117249843936 bytes
+Specifying lower maximum hash table size of 16000000000 bytes
+Capacity estimation complete. [4.301s]
+Building database files (step 3)...
+Taxonomy parsed and converted.
+CHT created with 16 bits reserved for taxid.
+Completed processing of 43 sequences, 76557528 bp
+Writing data to disk...  complete.
+Database files completed. [1m28.735s]
+Database construction complete. [Total: 1m33.133s]
+[exit 0]

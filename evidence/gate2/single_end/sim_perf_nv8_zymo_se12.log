@@ -1,0 +1,62 @@
+# labhost 2026-12-21T14:12:50 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD 7ed9be61 dirty=0
+# obj_dir_perf_se_nv8/Vtb_km_top +gen=/path/to/readracer/.scratch/se_wt/cores/kmer/tb/gen +run=perf +set=perfp_zymo_se12 +frags=20000 +se=1
+LOADED /path/to/readracer/.scratch/se_wt/cores/kmer/tb/gen/perfp_zymo_se12: 20000 fragments, 1 databases, 181072 trace records, 91006 lookups
+RATE_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/.scratch/se_wt/cores/kmer/tb/gen/perfp_zymo_se12/db/img_c0.txt: 54738 lines at line 0x00048d1
+RATE_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/.scratch/se_wt/cores/kmer/tb/gen/perfp_zymo_se12/db/img_c1.txt: 53634 lines at line 0x40048d1
+RATE_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/.scratch/se_wt/cores/kmer/tb/gen/perfp_zymo_se12/db/img_c2.txt: 53408 lines at line 0x80048d1
+RATE_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/.scratch/se_wt/cores/kmer/tb/gen/perfp_zymo_se12/db/img_c3.txt: 54130 lines at line 0xc0048d1
+DB /path/to/readracer/.scratch/se_wt/cores/kmer/tb/gen/perfp_zymo_se12/db: 317 parent rows, CSRs read back
+PERF SE single-end set, one read per fragment: 'pair' in the PERF lines below means one READ
+PERF SE reads 20000 engine_cycles 75286 cycles_per_read 3.764300 reads_per_s_at_250MHz 66.413410 M lines_per_read 4.682550
+PERF SE votes 20000 cycles_per_vote 15.243600 vote_busy_mean 50.618973 % vote_bound_reads_per_s 131.202603 M (derived: NV 8 x 250 MHz / cycles_per_vote)
+PERF SE unpack words 60692 words_per_read 3.034600 first_cycle 5 last_cycle 72383 busy_between 83.853051 % stalled_by_dispatch 11687 drain_after_last 2903 unpack_bound_reads_per_s 82.383181 M (derived: 250 MHz / words_per_read)
+PERF set perfp_zymo_se12 NL 16 NV 8 NHM 4 TAGS 32 KCTX 64
+PERF pairs 20000 engine_cycles 75286 cycles_per_pair 3.764300 pairs_per_s_at_250MHz 66.413410 M
+PERF input_stall_cycles 27006 (35.871211 %) input_starve_cycles 0 (0.000000 %) unpack_stall_cycles 11687 out_stall_cycles 0
+PERF lines_read 93651 lines_per_pair 4.682550
+PERF ch0 lines 23870 line_rate_M_per_s 79.264405 of_bucket_rate 98.575308 % mean_in_flight 58.021279 max_in_flight 64
+PERF ch1 lines 23280 line_rate_M_per_s 77.305209 of_bucket_rate 96.138800 % mean_in_flight 44.673884 max_in_flight 64
+PERF ch2 lines 23082 line_rate_M_per_s 76.647717 of_bucket_rate 95.321125 % mean_in_flight 44.156669 max_in_flight 64
+PERF ch3 lines 23419 line_rate_M_per_s 77.766783 of_bucket_rate 96.712825 % mean_in_flight 45.962569 max_in_flight 64
+PERF memory_bound busiest_channel_lines 23870 min_cycles 74213.406293 (derived: lines / 0.32164 per cycle) engine_cycles_over_bound 101.445283 % bound_pairs_per_s 67.373272 M
+PERF ch0 in_flight_hist_pct(bins of 8): 0-7:1.0 8-15:0.2 16-23:1.2 24-31:2.8 32-39:3.9 40-47:4.6 48-55:8.7 56-63:30.5 64-71:47.2 72-79:0.0 80-87:0.0 88-95:0.0 96-103:0.0 104-111:0.0 112-119:0.0 120-127:0.0 128-135:0.0
+PERF ch1 in_flight_hist_pct(bins of 8): 0-7:1.0 8-15:0.8 16-23:7.6 24-31:15.5 32-39:17.0 40-47:13.6 48-55:10.1 56-63:16.7 64-71:17.9 72-79:0.0 80-87:0.0 88-95:0.0 96-103:0.0 104-111:0.0 112-119:0.0 120-127:0.0 128-135:0.0
+PERF ch2 in_flight_hist_pct(bins of 8): 0-7:0.9 8-15:1.2 16-23:9.9 24-31:18.5 32-39:14.5 40-47:10.5 48-55:7.1 56-63:15.3 64-71:22.0 72-79:0.0 80-87:0.0 88-95:0.0 96-103:0.0 104-111:0.0 112-119:0.0 120-127:0.0 128-135:0.0
+PERF ch3 in_flight_hist_pct(bins of 8): 0-7:0.9 8-15:0.7 16-23:6.3 24-31:14.5 32-39:16.4 40-47:12.5 48-55:10.5 56-63:18.6 64-71:19.7 72-79:0.0 80-87:0.0 88-95:0.0 96-103:0.0 104-111:0.0 112-119:0.0 120-127:0.0 128-135:0.0
+PERF all_lanes in_flight mean 320.736671 max 427 at_cap(512)_cycles 0
+PERF lane_cycles total 1204576  F_IDLE 0.801444 %  F_WAIT 40.739231 %  FETCH 17.002082 %  EXEC 17.002082 %  END 1.660335 %  VOTE 22.794826 %
+PERF tokens_fetched 204803 tokens_per_pair 10.240150 busy_lane_cycles_per_pair 35.209350 (FETCH+EXEC+END+VOTE, all lanes; 2 per token + FEND overhead)
+PERF FEND fetch+exec 40000 + END 20000 + VOTE 274581 = 334581 lane-cycles = 27.775831 % of lane-cycles = 16.729050 cycles per pair per lane; vote_wait_no_credit 2882 vote_wait_engine_busy 251699
+PERF lane_blocks iss_not_accepted 25.285744 % token_fifo_blocked 69.402761 % scanner_blocked 41.858546 % of lane-cycles
+PERF lane0 F_IDLE 0.929788 F_WAIT 40.451080 FETCH 17.258189 EXEC 17.258189 END 1.696198 VOTE 22.406556 (% of window)
+PERF lane1 F_IDLE 0.761098 F_WAIT 41.059427 FETCH 16.981909 EXEC 16.981909 END 1.655022 VOTE 22.560635 (% of window)
+PERF lane2 F_IDLE 0.690699 F_WAIT 40.060569 FETCH 17.418909 EXEC 17.418909 END 1.704168 VOTE 22.706745 (% of window)
+PERF lane3 F_IDLE 0.580453 F_WAIT 42.022421 FETCH 16.558191 EXEC 16.558191 END 1.600563 VOTE 22.680180 (% of window)
+PERF lane4 F_IDLE 0.976277 F_WAIT 41.516351 FETCH 16.904869 EXEC 16.904869 END 1.653694 VOTE 22.043939 (% of window)
+PERF lane5 F_IDLE 0.677417 F_WAIT 43.526021 FETCH 16.628590 EXEC 16.628590 END 1.595250 VOTE 20.944133 (% of window)
+PERF lane6 F_IDLE 0.588423 F_WAIT 41.435327 FETCH 17.024414 EXEC 17.024414 END 1.661664 VOTE 22.265760 (% of window)
+PERF lane7 F_IDLE 0.951040 F_WAIT 41.169673 FETCH 17.255532 EXEC 17.255532 END 1.670961 VOTE 21.697261 (% of window)
+PERF lane8 F_IDLE 0.511383 F_WAIT 39.771007 FETCH 17.027070 EXEC 17.027070 END 1.659007 VOTE 24.004463 (% of window)
+PERF lane9 F_IDLE 0.605690 F_WAIT 39.174614 FETCH 17.108094 EXEC 17.108094 END 1.688229 VOTE 24.315278 (% of window)
+PERF lane10 F_IDLE 0.668119 F_WAIT 40.706107 FETCH 16.859708 EXEC 16.859708 END 1.649709 VOTE 23.256648 (% of window)
+PERF lane11 F_IDLE 1.216694 F_WAIT 38.819967 FETCH 16.935420 EXEC 16.935420 END 1.673618 VOTE 24.418883 (% of window)
+PERF lane12 F_IDLE 0.966979 F_WAIT 40.298329 FETCH 17.278113 EXEC 17.278113 END 1.705496 VOTE 22.472970 (% of window)
+PERF lane13 F_IDLE 1.008156 F_WAIT 39.679356 FETCH 17.132003 EXEC 17.132003 END 1.677603 VOTE 23.370879 (% of window)
+PERF lane14 F_IDLE 0.932444 F_WAIT 40.951837 FETCH 16.730866 EXEC 16.730866 END 1.617831 VOTE 23.036155 (% of window)
+PERF lane15 F_IDLE 0.758441 F_WAIT 41.185612 FETCH 16.931435 EXEC 16.931435 END 1.656350 VOTE 22.536727 (% of window)
+PERF vote0 busy 52.147810 % votes 2523 cycles_per_vote 15.560840 requests_waiting 30.554153 % result_stall 0
+PERF vote1 busy 49.638711 % votes 2488 cycles_per_vote 15.020498 requests_waiting 29.581861 % result_stall 0
+PERF vote2 busy 49.090136 % votes 2446 cycles_per_vote 15.109567 requests_waiting 29.168770 % result_stall 0
+PERF vote3 busy 49.843264 % votes 2509 cycles_per_vote 14.956158 requests_waiting 29.783758 % result_stall 0
+PERF vote4 busy 51.724092 % votes 2520 cycles_per_vote 15.452778 requests_waiting 32.623595 % result_stall 0
+PERF vote5 busy 50.731876 % votes 2502 cycles_per_vote 15.265388 requests_waiting 31.801397 % result_stall 0
+PERF vote6 busy 50.413091 % votes 2547 cycles_per_vote 14.901453 requests_waiting 30.984512 % result_stall 0
+PERF vote7 busy 51.362803 % votes 2465 cycles_per_vote 15.687221 requests_waiting 31.216959 % result_stall 0
+PERF order_fifo head_waiting 46.859974 % head_of_line_blocked 46.595649 % (head's CALL missing while another lane's CALL is ready) order_empty 0.009298 %
+PERF ch0 min_AR_to_R_latency_cycles 74 (296 ns at 250 MHz; AR handshake to R handshake)
+PERF ch1 min_AR_to_R_latency_cycles 74 (296 ns at 250 MHz; AR handshake to R handshake)
+PERF ch2 min_AR_to_R_latency_cycles 74 (296 ns at 250 MHz; AR handshake to R handshake)
+PERF ch3 min_AR_to_R_latency_cycles 74 (296 ns at 250 MHz; AR handshake to R handshake)
+PERF end
+PASS tb_km_top perf perfp_zymo_se12 NL16 NV 8 NHM 4: 20000 fragments, 40000 record words, 91006 lookups, 75286 engine cycles, every record, lookup and line checked (km_rate_bfm)
+- tb_km_top.sv:1224: Verilog $finish

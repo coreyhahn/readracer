@@ -1,0 +1,27 @@
+# batch.model_identity(): sha256 over name + NUL + bytes of the six model modules, in the order above (ref/kmer/batch.py)
+# computed 2026-11-27T06:00:56Z on labhost; HEAD = 0b33343777390ecd0b9aec0083845f0785c65e54
+
+## 6316e1f8 (6316e1f839e5e417dbc69eb102d85f829df386c3)
+blob 999423dff87ccf710beccbb188b6d58ff7044c13  cores/kmer/ref/kmer/reads.py
+blob d2324c59cc4295c88fc3485a9ee6c474a3192399  cores/kmer/ref/kmer/scanner.py
+blob 37e0cebaa6e4003bfcf3cbb81d0d9bdc685d1428  cores/kmer/ref/kmer/cht.py
+blob 9ec1d59e1a9fb51b4238f8e529290799def2d016  cores/kmer/ref/kmer/k2db.py
+blob 25b049a680b2a5d45c1aeedd0e33631d0af22812  cores/kmer/ref/kmer/classify.py
+blob 333ea38259f6050af70f2e95c74ebb3735ff0589  cores/kmer/ref/kmer/batch.py
+command: git archive 6316e1f8 cores/kmer/ref/kmer | tar -x -C T; kmpy -c 'import sys; sys.path.insert(0, "T/cores/kmer/ref"); from kmer import batch; print(batch.model_identity())'
+model_identity 0fe48014b544be9d94cbeb983069966dfa16498019b8eff29610ffa94037c589
+
+## HEAD (0b33343777390ecd0b9aec0083845f0785c65e54)
+blob 999423dff87ccf710beccbb188b6d58ff7044c13  cores/kmer/ref/kmer/reads.py
+blob d2324c59cc4295c88fc3485a9ee6c474a3192399  cores/kmer/ref/kmer/scanner.py
+blob 37e0cebaa6e4003bfcf3cbb81d0d9bdc685d1428  cores/kmer/ref/kmer/cht.py
+blob 9ec1d59e1a9fb51b4238f8e529290799def2d016  cores/kmer/ref/kmer/k2db.py
+blob 25b049a680b2a5d45c1aeedd0e33631d0af22812  cores/kmer/ref/kmer/classify.py
+blob 333ea38259f6050af70f2e95c74ebb3735ff0589  cores/kmer/ref/kmer/batch.py
+command: git archive HEAD cores/kmer/ref/kmer | tar -x -C T; kmpy -c 'import sys; sys.path.insert(0, "T/cores/kmer/ref"); from kmer import batch; print(batch.model_identity())'
+model_identity 0fe48014b544be9d94cbeb983069966dfa16498019b8eff29610ffa94037c589
+
+## working tree
+command: kmpy -c 'import sys; sys.path.insert(0, "ref"); from kmer import batch; print(batch.model_identity())'
+model_identity 0fe48014b544be9d94cbeb983069966dfa16498019b8eff29610ffa94037c589
+git status of the six modules: 0 changed

@@ -1,0 +1,27 @@
+[
+ {
+  "bytes": 150961944,
+  "classified": 61604,
+  "flags_histogram": {
+   "0": 18396,
+   "1": 61604
+  },
+  "flags_names": {
+   "0": "none",
+   "1": "CLASSIFIED"
+  },
+  "fragments": 80000,
+  "lines_read_total": 251133,
+  "lookups": 244634,
+  "lookups_per_channel": {
+   "0": 61614,
+   "1": 61344,
+   "2": 60688,
+   "3": 60988
+  },
+  "replay_mismatches": 0,
+  "set": "perf_hmp_se80k",
+  "stored_lines": 627963,
+  "touched_lines_distinct": 213518
+ }
+]

@@ -1,0 +1,1 @@
+KM_HOST fragments=8000000 seconds=0.333872 fragments_per_s=23961285 threads=32 batch_frags=262144 ramp=0 reader=fast first_sized_ms=19.350 first_packed_ms=19.423 load1=3.79 model_lines=2

@@ -1,0 +1,4 @@
+threads,rep,sequences,mbp,oracle_s,wall_s,kseq_per_min,mbp_per_min,loadavg_before,loadavg_after,db_in_page_cache,waited_s,quiet,max_heartbeat_gap_s,frozen,nice
+16,1,133229485,26912.36,125.645,140.009,63622.0,12851.64,7.79,15.63,yes,135,yes,0.11,no,0
+16,2,133229485,26912.36,119.566,122.369,66856.3,13504.98,7.74,17.43,yes,70,yes,0.11,no,0
+16,3,133229485,26912.36,119.935,121.342,66650.7,13463.44,7.72,19.91,yes,170,yes,0.11,no,0

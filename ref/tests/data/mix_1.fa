@@ -1,0 +1,5 @@
+SPDX-License-Identifier: Apache-2.0. Reader test input (Task 3 review I2): FASTA mate 1 of mix_2.fq
+>m1
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+>m2
+CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC

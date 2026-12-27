@@ -1,0 +1,11 @@
+# kmer Gate 0: the oracle identity (ruling K-21), recorded 2026-11-27T05:50:47Z on labhost by the final fix wave (S3)
+sw/oracle.sh check: ORACLE kraken2 Kraken version 2.17.1 /opt/kraken2-2.17.2/classify sha256=ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce (exit 0)
+source: the owner's clone /home/user/src/kraken2-2.17.2 (github.com/DerrickWood/kraken2, cloned by the owner with --branch 2.17.2 --depth 1, 2026-11-27)
+git -C /home/user/src/kraken2-2.17.2 rev-parse HEAD: 8c190b1b668825935dbf6dee5f969227dc8269bb
+git -C /home/user/src/kraken2-2.17.2 describe --tags: 2.17.2
+git -C /home/user/src/kraken2-2.17.2 status --porcelain (tracked files changed): 0
+VERSION at that commit: "2.17.1" (so the binary reports "Kraken version 2.17.1": tag 2.17.2, the binary reports 2.17.1)
+install: install_kraken2.sh into ~/opt/kraken2-2.17.2 by the owner (2026-11-27T02:58Z ledger entry); 32 files, sha256 of each in oracle_files_2026-11-27.sha256
+pinned classify sha256 (sw/oracle.sh PIN_CLASSIFY_SHA256): ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce
+git -C /home/user/src/kraken2-2.17.2 rev-parse --is-shallow-repository: true (a --depth 1 clone); commit date 2026-09-08T08:36:05-04:00
+LICENSE at that commit (git show HEAD:LICENSE | sha256sum): ef3803fed10bf0eae6919db5e12204af4460e73234953373b22bc6de04ed840a (its text is copied into cores/kmer/NOTICE)

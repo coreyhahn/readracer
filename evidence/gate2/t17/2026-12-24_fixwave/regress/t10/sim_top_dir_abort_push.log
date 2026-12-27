@@ -1,0 +1,37 @@
+# labhost 2026-12-24T12:22:31 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ebc728c4 dirty=0
+# obj_dir_top_nl4/Vtb_km_top +gen=/path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen +run=dir +dir=abort_push +verilator+seed+7
+LOADED /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth: 240 fragments, 1 databases, 3156 trace records, 9445 lookups
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c0.txt: 1134 lines at line 0x00048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c1.txt: 1135 lines at line 0x40048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c2.txt: 1126 lines at line 0x80048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c3.txt: 1132 lines at line 0xc0048d1
+DB /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db: 41 parent rows, CSRs read back
+ABORT mode 7: 0 reads outstanding at the write, 52 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 56 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 28; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 56 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 28; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 56 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 28; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 56 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 28; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 60 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 30; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 60 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 30; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 60 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 30; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 60 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 30; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 436 of 441 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 29; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 436 of 441 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 29; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 436 of 441 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 29; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 436 of 441 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 29; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 440 of 441 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 29; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 441 of 441 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 29; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 441 of 441 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 29; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 441 of 441 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 29; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 441 of 441 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 29; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 52 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 56 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 56 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 56 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 56 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 1
+ABORT mode 7: 0 reads outstanding at the write, 60 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 60 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 60 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 0
+ABORT mode 7: 0 reads outstanding at the write, 60 of 60 record words out, 80 of 80 beats in; counters frozen (FRAGS_IN 30, CALLS_OUT 26; exact: 0); closing beat 0
+PASS tb_km_top dir abort_push NL4 (ab_req -4 .. +4 cycles around the push of the batch's tlast beat into u_mout, each offset hit exactly; output ready: 4 own tlast beats, 5 closing beats; not ready for the last beat: 4, 5; not ready for the last two: 4, 5; closing beat for -4 .. 0, own tlast for +1 .. +4, exactly one tlast beat each time, ABORT_TAIL as read; 14 aborts held in AB_TAIL with BUSY 1; each followed by a clean 30-fragment batch)
+- tb_km_top.sv:1574: Verilog $finish

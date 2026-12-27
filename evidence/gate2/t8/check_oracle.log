@@ -1,0 +1,15 @@
+HEAD c0b5b4ee0608fc968af294d8fb9c15ce00789550, dirty files under ref/: 0; host labhost
+data/expect/hmp_mock_1M_small_paired kept, written by expect_cut.py blob 3f408b73c8aeeda6b981795e85e266a5a9cab2ae
+data/expect/hmp_mock_1M_main_paired kept, written by expect_cut.py blob 3f408b73c8aeeda6b981795e85e266a5a9cab2ae
+data/expect/hmp_mock_1M_main_single kept, written by expect_cut.py blob 3f408b73c8aeeda6b981795e85e266a5a9cab2ae
+data/expect/zymo_mock_1M_main_paired kept, written by expect_cut.py blob 3f408b73c8aeeda6b981795e85e266a5a9cab2ae
+data/expect/zymo_mock_1M_main_single kept, written by expect_cut.py blob 3f408b73c8aeeda6b981795e85e266a5a9cab2ae
+data/expect/hmp_mock_8M_main_paired kept, written by expect_cut.py blob 3f408b73c8aeeda6b981795e85e266a5a9cab2ae
+OK   hmp_mock_1M_small_paired: 1000000 fragments, 0 mismatches; 4075668 TRACE/END records; classified 11835 + 4 of 4 escalated = oracle 11839; Gate 0 statistics equal; 11 s
+OK   hmp_mock_1M_main_paired: 1000000 fragments, 0 mismatches; 13439865 TRACE/END records; classified 965505 + 0 of 0 escalated = oracle 965505; Gate 0 statistics equal; 21 s
+OK   hmp_mock_1M_main_single: 1000000 fragments, 0 mismatches; 6750218 TRACE/END records; classified 775965 + 0 of 0 escalated = oracle 775965; Gate 0 statistics equal; 11 s
+OK   zymo_mock_1M_main_paired: 1000000 fragments, 0 mismatches; 17236396 TRACE/END records; classified 906803 + 2 of 2 escalated = oracle 906805; Gate 0 statistics equal; 25 s
+OK   zymo_mock_1M_main_single: 1000000 fragments, 0 mismatches; 8690126 TRACE/END records; classified 809466 + 0 of 0 escalated = oracle 809466; Gate 0 statistics equal; 11 s
+OK   hmp_mock_8M_main_paired: 8000000 fragments, 0 mismatches; 107624294 TRACE/END records; classified 7725205 + 2 of 2 escalated = oracle 7725207; no Gate 0 statistics for this cut; 133 s
+ORACLE CHECK 6/6 PASS (records decoded from calls.bin, trace.bin)
+2026-12-21T21:38:37Z GENERATE DONE

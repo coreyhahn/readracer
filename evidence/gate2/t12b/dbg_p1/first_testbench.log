@@ -1,0 +1,6 @@
+# xsim 2024.2, 2026-12-22 10:36, tb_first.sv on the netlists of variants.sv; the testbench's own lines of the log (sha256 of the whole log: 44b1d85a888823b384a1508ac9ecc62bb7ca8bdbe2f7c2d852d74dd4e487af92)
+held a 1c94bd7225a6f01a want 6a07998b3c9e7cd2 orig 6a07998b3c9e7cd2
+held a a31605864e90b05b want 25d93a3fd785fcdf orig 25d93a3fd785fcdf
+held a 237a56a641f434cb want 3e0765a6d3d44a8f orig 3e0765a6d3d44a8f
+HELD wrong: orig 0 areg 0 nopipe 0 of 3000
+STREAM wrong: orig 2999 areg 2999 nopipe 2999

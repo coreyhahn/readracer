@@ -1,0 +1,14 @@
+hostname: labhost
+kernel: 6.8.0-155-generic
+cpu: Intel(R) Xeon(R) CPU E5-2650 v4 @ 2.20GHz
+nproc: 48
+nice: 19 (this process; the oracle runs inherit it)
+agentctl own unit: none
+started: 2026-12-24T03:38:00Z
+db: data/index_main/db  (sha256 below as recorded by the download task, not re-hashed)
+5ad463b2aa9d197f0981eb6b5bb96f1130cf89b34ebe8495bee3f75c17742a79  ./hash.k2d
+983a6a5e10b38378c9936cf9e7c95aa368dc0621ab899ce67c96649fff2c5d59  ./opts.k2d
+cf96589f46d094b5930ae010e8d0d509830f723ba9da3f3fcd4ea7da4f226d64  ./taxo.k2d
+read cuts: first-n=all
+89bb200a918ab0fd3b1743f0e9b4a4fdf0bcf601250ff003b2f4bfa7a2efb11c  hmp_mock_8000000_1.fastq
+fceb88873814b9bb5251b7c57705f8c515c5a2505347bb66b119e8d95bd8fae1  hmp_mock_8000000_2.fastq

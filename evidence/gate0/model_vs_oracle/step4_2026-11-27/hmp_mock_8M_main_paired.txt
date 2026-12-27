@@ -1,0 +1,20 @@
+# compare_oracle hmp_mock_8M_main_paired
+started 2026-11-27T03:19:19Z
+oracle check:
+ORACLE kraken2 Kraken version 2.17.1 /opt/kraken2-2.17.2/classify sha256=ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce
+ecf96c81d8928c0a4a7478fc77c0fadbc52f2bea92cc04d9bd903beb3f7ff3a9  /opt/kraken2-2.17.2/kraken2
+0ff617302e4c94d70e3ae89fccf48686cd33a3cf092fd08107ca821040a0f520  /opt/kraken2-2.17.2/kraken2-build
+ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce  /opt/kraken2-2.17.2/classify
+
+oracle --threads 1: bash /path/to/readracer/sw/oracle.sh run -- --db /path/to/readracer/data/index_main/db --threads 1 --minimum-hit-groups 2 --output /path/to/readracer/data/model_out/compare/hmp_mock_8M_main_paired/oracle_t1.txt --paired /path/to/readracer/data/reads/hmp_mock/hmp_mock_8000000_1.fastq /path/to/readracer/data/reads/hmp_mock/hmp_mock_8000000_2.fastq
+  start 2026-11-27T03:19:19Z
+  end 2026-11-27T03:21:17Z exit 0 wall_s 118.3
+oracle --threads 8: bash /path/to/readracer/sw/oracle.sh run -- --db /path/to/readracer/data/index_main/db --threads 8 --minimum-hit-groups 2 --output /path/to/readracer/data/model_out/compare/hmp_mock_8M_main_paired/oracle_t8.txt --paired /path/to/readracer/data/reads/hmp_mock/hmp_mock_8000000_1.fastq /path/to/readracer/data/reads/hmp_mock/hmp_mock_8000000_2.fastq
+  start 2026-11-27T03:21:17Z
+  end 2026-11-27T03:21:36Z exit 0 wall_s 18.4
+model: batch.classify_file(db=/path/to/readracer/data/index_main/db, paths=['/path/to/readracer/data/reads/hmp_mock/hmp_mock_8000000_1.fastq', '/path/to/readracer/data/reads/hmp_mock/hmp_mock_8000000_2.fastq'], Params(), paired=True)
+  start 2026-11-27T03:21:36Z
+  end 2026-11-27T03:31:55Z wall_s 619.2
+
+MODEL == ORACLE (8000000 lines, sha256 725ef09296e14cc538f3311a4784d77b0e8d5fc2881679c4437276b058e75e80)
+finished 2026-11-27T03:32:12Z

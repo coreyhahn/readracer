@@ -1,0 +1,18 @@
+# labhost 2026-12-17T15:22:40 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ef486aa9 dirty=0
+Using CPython 3.13.12
+Creating virtual environment at: /path/to/readracer/.scratch/kmer_g1_reg/wt/cores/kmer/.venv-labhost
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 6 packages in 3.41s
+TBPREP synth 240 cases
+TBPREP edge 70 cases
+TBPREP layout 30 cases
+TBPREP paired 62 cases
+TBPREP real 300 cases
+7ce873bd8e68092041f98dc4f4fe15f344c358ad3eb1c6910970d73f7eddef24  synth/MANIFEST.sha256
+3f858ee093c019c5fc18976e222f94816f74a1aeec8abc54ec67407940eaf23f  edge/MANIFEST.sha256
+9cd39a0a4ac2570299c60e9d58d0127c2af9d2dda978b5421a3485a63286321e  layout/MANIFEST.sha256
+02e6b1de8acef28b53e91ced10d26f07ca0b677664a88328d46a69f616df8611  paired/MANIFEST.sha256
+73d71897456974eaaa0dd8432b2033f7523de345cdfc6f74a0efc5e21f8f8cc7  real/MANIFEST.sha256
+PREP OK 5 sets 702 cases

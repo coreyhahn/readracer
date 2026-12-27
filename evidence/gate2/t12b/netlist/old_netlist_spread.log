@@ -1,0 +1,19 @@
+# build001's netlist (km_hash of c922bd51) in Verilator with prims_vl.v, first 256 pairs, 16 memory timings (l<latency>_o in order, _r out of order with 10 % stalls), against the card's session p1b
+card       LOOKUPS [421, 376, 397, 372] sum 1566  LINES [554, 489, 543, 500] sum 2086  ENG_CYC 2766 HWM [64, 64, 64, 64]  with hit group 37, with taxon 14, in fragments 128-255 36, also in the card's 37, equal 37
+expected   LOOKUPS [390, 363, 367, 402] sum 1522  LINES [395, 371, 373, 406] sum 1545
+l150_o     LOOKUPS [402, 366, 394, 374] sum 1536  LINES [517, 474, 539, 508] sum 2038  ENG_CYC 2539 HWM [64, 64, 64, 64]  with hit group 40, with taxon 9, in fragments 128-255 37, also in the card's 14, equal 8
+l150_r     LOOKUPS [420, 344, 393, 361] sum 1518  LINES [536, 449, 542, 489] sum 2016  ENG_CYC 2442 HWM [64, 64, 64, 64]  with hit group 42, with taxon 17, in fragments 128-255 39, also in the card's 17, equal 7
+l155_o     LOOKUPS [409, 349, 382, 354] sum 1494  LINES [535, 446, 516, 477] sum 1974  ENG_CYC 2374 HWM [64, 64, 64, 64]  with hit group 33, with taxon 8, in fragments 128-255 30, also in the card's 12, equal 6
+l155_r     LOOKUPS [406, 366, 379, 357] sum 1508  LINES [525, 478, 509, 485] sum 1997  ENG_CYC 2674 HWM [64, 64, 64, 64]  with hit group 37, with taxon 9, in fragments 128-255 34, also in the card's 13, equal 8
+l160_o     LOOKUPS [419, 341, 393, 362] sum 1515  LINES [533, 443, 540, 483] sum 1999  ENG_CYC 2766 HWM [64, 64, 64, 64]  with hit group 35, with taxon 11, in fragments 128-255 31, also in the card's 11, equal 5
+l160_r     LOOKUPS [413, 343, 402, 363] sum 1521  LINES [528, 448, 549, 488] sum 2013  ENG_CYC 2544 HWM [64, 64, 64, 64]  with hit group 31, with taxon 10, in fragments 128-255 27, also in the card's 11, equal 5
+l165_o     LOOKUPS [399, 354, 397, 373] sum 1523  LINES [512, 464, 528, 502] sum 2006  ENG_CYC 2537 HWM [64, 64, 64, 64]  with hit group 37, with taxon 14, in fragments 128-255 32, also in the card's 16, equal 8
+l165_r     LOOKUPS [394, 343, 417, 367] sum 1521  LINES [513, 443, 552, 490] sum 1998  ENG_CYC 2834 HWM [64, 64, 64, 64]  with hit group 48, with taxon 16, in fragments 128-255 43, also in the card's 16, equal 9
+l170_o     LOOKUPS [391, 337, 412, 381] sum 1521  LINES [502, 427, 549, 516] sum 1994  ENG_CYC 2741 HWM [64, 64, 64, 64]  with hit group 40, with taxon 14, in fragments 128-255 35, also in the card's 12, equal 6
+l170_r     LOOKUPS [402, 355, 407, 366] sum 1530  LINES [523, 458, 543, 494] sum 2018  ENG_CYC 2742 HWM [64, 64, 64, 64]  with hit group 41, with taxon 15, in fragments 128-255 36, also in the card's 14, equal 7
+l175_o     LOOKUPS [419, 361, 381, 375] sum 1536  LINES [550, 460, 516, 504] sum 2030  ENG_CYC 2775 HWM [64, 64, 64, 64]  with hit group 43, with taxon 14, in fragments 128-255 38, also in the card's 11, equal 7
+l175_r     LOOKUPS [415, 357, 377, 357] sum 1506  LINES [543, 452, 509, 482] sum 1986  ENG_CYC 2771 HWM [64, 64, 64, 64]  with hit group 38, with taxon 13, in fragments 128-255 33, also in the card's 12, equal 7
+l180_o     LOOKUPS [413, 357, 390, 384] sum 1544  LINES [520, 456, 527, 532] sum 2035  ENG_CYC 3249 HWM [64, 64, 64, 64]  with hit group 45, with taxon 14, in fragments 128-255 39, also in the card's 15, equal 10
+l180_r     LOOKUPS [410, 358, 415, 370] sum 1553  LINES [522, 466, 558, 513] sum 2059  ENG_CYC 3274 HWM [64, 64, 64, 64]  with hit group 45, with taxon 15, in fragments 128-255 39, also in the card's 13, equal 7
+l185_o     LOOKUPS [408, 347, 404, 365] sum 1524  LINES [522, 446, 531, 493] sum 1992  ENG_CYC 2862 HWM [64, 64, 64, 64]  with hit group 44, with taxon 15, in fragments 128-255 38, also in the card's 13, equal 7
+l185_r     LOOKUPS [410, 362, 409, 370] sum 1551  LINES [524, 468, 549, 496] sum 2037  ENG_CYC 2922 HWM [64, 64, 64, 64]  with hit group 50, with taxon 19, in fragments 128-255 44, also in the card's 15, equal 10

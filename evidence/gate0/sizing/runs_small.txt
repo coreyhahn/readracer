@@ -1,0 +1,40 @@
+Thu Nov 26 12:32:40 PM 2026
+kmer DDR4 layout run, index small (data/index_small/db)
+date: 2026-11-26T19:32:41Z  host: labhost  max_run walk: 1.4 s, one pass over 166112914 cells in chunks of 2^24 cells
+labels: model = computed from the table / the layout formulas; derived = arithmetic on model figures
+
+capacity            166112914 cells   (model: hash.k2d header)
+size                116395863 occupied cells by the header   (model: hash.k2d header)
+load factor         0.700703   (derived: size / capacity)
+key_bits/value_bits 17/15
+max_run             268 cells   (model: longest cyclic run of cells with nonzero value field)
+max_run first cell  54783326  (line 3423957, channel 1)
+OV                  18 lines   (derived: ceil((268 + 17) / 16) = ceil(285 / 16))
+n_lines             10382058   (derived: ceil(166112914 / 16))
+
+slice  first_line   own_lines   lines(+OV)        GiB      limit_2^26   spare_lines   spare_bytes
+    0           0     2595514     2595532     0.154706     67108864      64513332    4128853248
+    1     2595514     2595515     2595533     0.154706     67108864      64513331    4128853184
+    2     5191029     2595514     2595532     0.154706     67108864      64513332    4128853248
+    3     7786543     2595515     2595533     0.154706     67108864      64513331    4128853184
+(derived: lines(+OV) = L_{c+1} - L_c + OV, L_c = floor(c * n_lines / 4); GiB = lines * 64 / 2^30; spare = 2^26 - lines, bytes = spare * 64)
+
+fits                yes   (derived: every slice <= 2^26 lines)
+largest slice       2595533 lines against 67108864
+space left per channel after its slice: 4128853248, 4128853184, 4128853248, 4128853184 bytes  (derived)
+
+Resident reads: 4-bit-packed fragments (arch.md 10.1: 4-byte header + ceil(n/2) bytes, padded to 8; n = len1 + 1 + len2) that the smallest spare space holds, per read set (first 1,000,000 pairs).
+Each resident fragment also needs its 16 B CALL record on the card (arch.md 10.2): 'with records' = floor(spare / (padded + 16)) is the capacity;
+'without records' = floor(spare / padded) is kept to show the earlier, too-high figure:
+  hmp_mock: 1000000 pairs of hmp_mock_1000000_1.fastq; mean n = 203.000 symbols (derived), frag bytes at the mean n (203) = 112, mean of the per-pair padded bytes = 112.000
+    fragments per channel in 4128853184 bytes, with records: 32256665 (derived: floor(4128853184 / (112.000 + 16)), the mean of the per-pair padded sizes plus the CALL record, the binding figure); four channels: 129026660
+    without records: 36864760 (derived: floor(4128853184 / 112.000)); four channels: 147459040
+    upper estimate from the padded size at the mean length: 36864760 per channel (floor(4128853184/112)), 147459040 over four (derived; not binding, the padding is not linear)
+  zymo_mock: 1000000 pairs of zymo_mock_1000000_1.fastq; mean n = 257.475 symbols (derived), frag bytes at the mean n (257) = 136, mean of the per-pair padded bytes = 137.320
+    fragments per channel in 4128853184 bytes, with records: 26929590 (derived: floor(4128853184 / (137.320 + 16)), the mean of the per-pair padded sizes plus the CALL record, the binding figure); four channels: 107718360
+    without records: 30067315 (derived: floor(4128853184 / 137.320)); four channels: 120269260
+    upper estimate from the padded size at the mean length: 30359214 per channel (floor(4128853184/136)), 121436856 over four (derived; not binding, the padding is not linear)
+
+real	0m5.402s
+user	0m8.392s
+sys	0m1.013s

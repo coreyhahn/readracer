@@ -1,0 +1,15 @@
+# labhost 2026-12-24T12:42:32 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ebc728c4 dirty=0
+# obj_dir_xrand_top4/Vtb_km_top +gen=/path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen +run=set +set=real +model=3 +seeds=2 +cases=300 +verilator+rand+reset+2 +verilator+seed+5
+LOADED /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real: 300 fragments, 1 databases, 4466 trace records, 2259 lookups
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c0.txt: 1486 lines at line 0x00048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c1.txt: 1538 lines at line 0x40048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c2.txt: 1605 lines at line 0x80048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c3.txt: 1612 lines at line 0xc0048d1
+DB /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db: 136 parent rows, CSRs read back
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c0.txt: 1486 lines at line 0x00048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c1.txt: 1538 lines at line 0x40048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c2.txt: 1605 lines at line 0x80048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c3.txt: 1612 lines at line 0xc0048d1
+DB /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db: 136 parent rows, CSRs read back
+PASS tb_km_top NL4 real M3 300 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 16 batches, 2400 fragments, 22664 record words, 18072 lookups, 187065 engine cycles)
+- tb_km_top.sv:1574: Verilog $finish

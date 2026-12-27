@@ -1,0 +1,10 @@
+# labhost 2026-12-26T16:38:45 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD 2a6f39f7 dirty=27
+# obj_dir_top_nl4/Vtb_km_top +gen=/path/to/readracer/tb/gen +run=dir +dir=late_tlast +verilator+seed+7
+LOADED /path/to/readracer/tb/gen/synth: 240 fragments, 1 databases, 3156 trace records, 9445 lookups
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/tb/gen/synth/db/img_c0.txt: 1134 lines at line 0x00048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/tb/gen/synth/db/img_c1.txt: 1135 lines at line 0x40048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/tb/gen/synth/db/img_c2.txt: 1126 lines at line 0x80048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/tb/gen/synth/db/img_c3.txt: 1132 lines at line 0xc0048d1
+DB /path/to/readracer/tb/gen/synth/db: 41 parent rows, CSRs read back
+PASS tb_km_top dir late_tlast 80 + 80 + 80 fragments (batch 1 last beat tlast 0: FRAMING_ERR, drain; GO 2 during the drain, 3 drain beats ahead of batch 2's stream, ENG_CYC / IN_STARVE / OUT_STALL equal to km_mon's window opened after them; batch 3 clean; 74 AXI-Lite writes and 1155 reads with random AW / W skew and B / R back-pressure)
+- tb_km_top.sv:1574: Verilog $finish

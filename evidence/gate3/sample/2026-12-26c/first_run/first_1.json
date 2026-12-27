@@ -1,0 +1,42 @@
+{
+ "utc": "2026-12-26T16:40:54+00:00",
+ "whole_s": 81.90479754999978,
+ "host_looks_s": 1.5700433710007928,
+ "at_s": {
+  "python": 7.2881152629852295,
+  "open": 9.019118025025818,
+  "loaded": 73.19703324598959,
+  "classified": 83.46827825298533,
+  "closed": 83.47484092100058
+ },
+ "trace": false,
+ "first": true,
+ "bitstream_sha256": "ebe251d9380461677189aa2e3069d9252d85af97e4e8415aa11555558f6c0995",
+ "version": "0x13030e34",
+ "identity": "hashed",
+ "prepared": "full",
+ "prepare_s": 56.658452045,
+ "load_s": 7.372555183,
+ "km_host_exit": 0,
+ "loadavg": [
+  6.54,
+  7.77
+ ],
+ "others": [
+  "OTHERS=1",
+  "OTHERS=0"
+ ],
+ "quiet": false,
+ "nice": 0,
+ "quiet_load": 8.0,
+ "threads": 32,
+ "reads": [
+  "cotija_133229485_1.fastq",
+  "cotija_133229485_2.fastq"
+ ],
+ "pairs": 133229485,
+ "e2e_s": 4.606169277,
+ "readback_s": 15.306837536,
+ "valid": true,
+ "failed": {}
+}

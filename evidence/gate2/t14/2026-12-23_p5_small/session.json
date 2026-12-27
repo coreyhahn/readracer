@@ -1,0 +1,255 @@
+{
+ "session_id": "2026-12-23_p5_small",
+ "command": "measure",
+ "label": "silicon",
+ "valid": 1,
+ "closed": true,
+ "failed_checks": [],
+ "failures": [],
+ "bit": "synth/out_build002_r_Explore/kmer.bit",
+ "bitstream_sha256": "ebe251d9380461677189aa2e3069d9252d85af97e4e8415aa11555558f6c0995",
+ "programmed_utc": "2026-12-24T04:45:49+00:00",
+ "nice": 19,
+ "git": "df785dc341a6682e5212bcddc9af5e1c4f1689a8",
+ "git_dirty": [],
+ "f_aclk_hz": [
+  250002976.3768784,
+  250002788.30899116
+ ],
+ "start": {
+  "utc": "2026-12-24T04:45:49+00:00",
+  "monotonic_ns": 131697515349827,
+  "boot_id": "<boot-1>",
+  "magic": 1263337473,
+  "version": 318967348,
+  "uptime": 3365655389,
+  "go_count": 0,
+  "cleanup": {
+   "status": 0,
+   "kb_status": 12,
+   "aborts": 0,
+   "busy": 0,
+   "abort_tail": 0,
+   "calls_out": 0,
+   "seconds": 0.000144646,
+   "n_frags": 0,
+   "natural_end": false,
+   "status_before": 0,
+   "status_after": 0,
+   "kb_status_after": 12
+  }
+ },
+ "end": {
+  "utc": "2026-12-24T04:51:22+00:00",
+  "monotonic_ns": 132030512221424,
+  "boot_id": "<boot-1>",
+  "magic": 1263337473,
+  "version": 318967348,
+  "uptime": 86615117875,
+  "go_count": 16,
+  "cardctl_history": [],
+  "kernel_matches": 0,
+  "kernel_excerpt": []
+ },
+ "end_state": {
+  "utc": "2026-12-24T04:51:23+00:00",
+  "table": "/path/to/readracer/data/index_small/db (full image, 664456320 B), last readback ok",
+  "errors": [],
+  "calib": "0xf",
+  "status": {
+   "raw": 2,
+   "BUSY": 0,
+   "DONE": 1,
+   "FRAMING_ERR": 0,
+   "TAXON_ERR": 0,
+   "DEPTH_ERR": 0,
+   "BUSY_ERR": 0,
+   "READ_ERR": 0,
+   "CFG_ERR": 0,
+   "ABORT_TAIL": 0,
+   "CALIB_ERR": 0,
+   "AB_ST": 0
+  },
+  "km_buf": {
+   "raw": 12,
+   "FLUSHING": 0,
+   "IN_ACTIVE": 0,
+   "IN_EMPTY": 1,
+   "OUT_EMPTY": 1,
+   "DB_ERR": 0,
+   "BATCH_ERR": 0,
+   "AXI_ERR": 0,
+   "WR_LAG": 0,
+   "CTRL_ERR": 0,
+   "LOOPBACK": 0,
+   "IN_HEAD": 14000000,
+   "IN_TAIL": 14000000,
+   "IN_WR": 14000000,
+   "BATCHES": 16,
+   "QUEUED": 0,
+   "OUT_HEAD": 3018918,
+   "OUT_TAIL": 3018918,
+   "LAST_HEAD": 3018918,
+   "LAST_BYTES": 32,
+   "TLASTS": 16
+  },
+  "csr_c": 166112914,
+  "go_count": 16,
+  "dead_link": false,
+  "left": "kmer 0x13030e34 (sha256 ebe251d9), programmed 2026-12-24T04:45:49+00:00; CALIB 0xf; engine idle (STATUS 0x2); rings empty; table: /path/to/readracer/data/index_small/db (full image, 664456320 B), last readback ok"
+ },
+ "accepted_gos": 16,
+ "aborts_after_first_go": 0,
+ "aborts_of_recoveries": 0,
+ "rows": 4,
+ "cases": 0,
+ "steps_planned": [
+  "load /path/to/readracer/data/index_small/db",
+  "hmp_mock_1M_small_paired pass 1 trace 0",
+  "hmp_mock_1M_small_paired pass 2 trace 0",
+  "hmp_mock_1M_small_paired pass 3 trace 0",
+  "hmp_mock_1M_small_paired pass output trace 1"
+ ],
+ "steps_done": [
+  "load /path/to/readracer/data/index_small/db",
+  "hmp_mock_1M_small_paired pass 1 trace 0",
+  "hmp_mock_1M_small_paired pass 2 trace 0",
+  "hmp_mock_1M_small_paired pass 3 trace 0",
+  "hmp_mock_1M_small_paired pass output trace 1"
+ ],
+ "checks_run": {
+  "model": 1,
+  "layout": 1,
+  "bitstream": 1,
+  "calib": 5,
+  "clock": 2,
+  "host": 5,
+  "readback": 5,
+  "oracle": 4,
+  "status": 4,
+  "buffer": 4,
+  "call": 4,
+  "overrun": 4,
+  "malformed": 4,
+  "oversize": 4,
+  "framing": 4,
+  "counts": 4,
+  "freeze": 4,
+  "aborted": 5,
+  "output": 1,
+  "identity": 1,
+  "kernel": 1
+ },
+ "kept_records": [],
+ "stalls": [],
+ "batch_ramp": [],
+ "host_tool": [
+  {
+   "run": "hmp_mock_1M_small_paired pass 1 trace 0",
+   "io_threads": 2,
+   "batch_ramp": [],
+   "reader": "fast",
+   "in_starve": 0,
+   "out_stall": 0,
+   "largest_c2h_read": null,
+   "largest_c2h_read_why": "km_host writes the size of no C2H read into its stamps or counters"
+  },
+  {
+   "run": "hmp_mock_1M_small_paired pass 2 trace 0",
+   "io_threads": 2,
+   "batch_ramp": [],
+   "reader": "fast",
+   "in_starve": 0,
+   "out_stall": 0,
+   "largest_c2h_read": null,
+   "largest_c2h_read_why": "km_host writes the size of no C2H read into its stamps or counters"
+  },
+  {
+   "run": "hmp_mock_1M_small_paired pass 3 trace 0",
+   "io_threads": 2,
+   "batch_ramp": [],
+   "reader": "fast",
+   "in_starve": 175940,
+   "out_stall": 0,
+   "largest_c2h_read": null,
+   "largest_c2h_read_why": "km_host writes the size of no C2H read into its stamps or counters"
+  },
+  {
+   "run": "hmp_mock_1M_small_paired pass output trace 1",
+   "io_threads": 2,
+   "batch_ramp": [],
+   "reader": "fast",
+   "in_starve": 0,
+   "out_stall": 0,
+   "largest_c2h_read": null,
+   "largest_c2h_read_why": "km_host writes the size of no C2H read into its stamps or counters"
+  }
+ ],
+ "no_rate": [],
+ "steps": {
+  "vector_session": "/path/to/readracer/evidence/gate2/t14/2026-12-22_p3/session.json",
+  "load_readbacks": [
+   {
+    "path": "/dev/shm/km_session.1qmox0vf/db0",
+    "load": {
+     "kind": "full",
+     "path": "/dev/shm/km_session.1qmox0vf/db0",
+     "image_sha256": [
+      "85e7448e6d490f38b381979eb6ef8a7e02bcc8f671d2cc032abf34f999208c34",
+      "3ba68fef1583bc88db63b115bee1c5df0976e30a8ece124a47276b54b8ca912c",
+      "af1dbb53521188209717254c30fca465125bff3e8947eb0c39fe43de952ea43c",
+      "b4b3ecaa9170bee0507ef7d829dc036ec05374a5357c3e35d89226c1b2116419"
+     ],
+     "csr": {
+      "M": 111049427943,
+      "MAH": 0,
+      "VMASK": 32767,
+      "L1": 2595514,
+      "L2": 5191029,
+      "L3": 7786543,
+      "S0": 2595532,
+      "S1": 2595533,
+      "S2": 2595532,
+      "S3": 2595533,
+      "NODE_COUNT": 32361,
+      "MIN_HIT_GROUPS": 2,
+      "BASE0": 0,
+      "BASE1": 0,
+      "BASE2": 0,
+      "BASE3": 0,
+      "C": 166112914
+     },
+     "lines": [
+      2595532,
+      2595533,
+      2595532,
+      2595533
+     ],
+     "bytes": 664456320,
+     "nodes": 32361,
+     "prepare_s": 1.933215722,
+     "load_s": 0.407007449,
+     "dma_s": 0.265346551,
+     "max_run": 268
+    },
+    "ok": true,
+    "sha256": [
+     "85e7448e6d490f38b381979eb6ef8a7e02bcc8f671d2cc032abf34f999208c34",
+     "3ba68fef1583bc88db63b115bee1c5df0976e30a8ece124a47276b54b8ca912c",
+     "af1dbb53521188209717254c30fca465125bff3e8947eb0c39fe43de952ea43c",
+     "b4b3ecaa9170bee0507ef7d829dc036ec05374a5357c3e35d89226c1b2116419"
+    ],
+    "n_diff": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "diffs": [],
+    "bytes": 664456320,
+    "read_s": 0.542984469,
+    "dma_s": 0.399686631
+   }
+  ]
+ }
+}

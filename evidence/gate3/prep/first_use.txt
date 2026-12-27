@@ -1,0 +1,13 @@
+labhost, /dev/shm/kmfirst.IxKrmV/db, 2026-12-25T05:24:24Z; provisional: other jobs were running
+no cache, 1                whole process   24.23 s  prepare_s  22.957  prepared full     identity None  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 40.10
+first use, 1               whole process   79.90 s  prepare_s  78.890  prepared full     identity hashed  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 41.49
+second use, 1              whole process    0.39 s  prepare_s   0.027  prepared cached   identity remembered  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 44.00
+third use, 1               whole process    0.45 s  prepare_s   0.046  prepared cached   identity remembered  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 44.00
+no cache, 2                whole process   19.53 s  prepare_s  18.602  prepared full     identity None  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 43.36
+first use, 2               whole process   85.01 s  prepare_s  83.968  prepared full     identity hashed  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 42.32
+second use, 2              whole process    0.45 s  prepare_s   0.044  prepared cached   identity remembered  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 44.02
+third use, 2               whole process    0.43 s  prepare_s   0.046  prepared cached   identity remembered  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 43.06
+no cache, 3                whole process   24.10 s  prepare_s  23.162  prepared full     identity None  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 43.06
+first use, 3               whole process   83.30 s  prepare_s  82.279  prepared full     identity hashed  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 41.34
+second use, 3              whole process    0.43 s  prepare_s   0.047  prepared cached   identity remembered  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 38.44
+third use, 3               whole process    0.43 s  prepare_s   0.044  prepared cached   identity remembered  max_run 254 images ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']  load 38.44

@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 24 1216 442" width="1216" height="442" role="img" aria-labelledby="t d" font-family="system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif">
+<!-- SPDX-License-Identifier: Apache-2.0. Written by make_figure.py; do not edit. -->
+<title id="t">A read's path through ReadRacer</title><desc id="d">A read's path through ReadRacer: reads go from the host over PCIe into the FPGA's input ring, through 16 lanes that cut and hash them, 4 lookup engines that search a 16 GB table on four DDR4 channels, and 8 vote engines; the result returns to the host. The transfer to the card limits the speed today.</desc>
+<rect x="-8" y="24" width="1216" height="442" fill="#191919"/>
+<text x="60" y="74" font-size="19" font-weight="700" text-anchor="middle" fill="#efefef">Host</text>
+<rect x="8" y="92" width="104" height="190" rx="8" fill="#333333" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="60" y="136" font-size="17" font-weight="700" text-anchor="middle" fill="#efefef">DNA reads</text>
+<text x="60" y="166" font-size="17" text-anchor="middle" fill="#efefef">FASTQ file,</text>
+<text x="60" y="189" font-size="17" text-anchor="middle" fill="#efefef">packed by</text>
+<text x="60" y="212" font-size="17" text-anchor="middle" fill="#efefef">32 threads</text>
+<circle cx="10" cy="92" r="13" fill="#efefef"/>
+<text x="10" y="98" font-size="16" font-weight="700" text-anchor="middle" fill="#191919">1</text>
+<text x="1140" y="74" font-size="19" font-weight="700" text-anchor="middle" fill="#efefef">Host</text>
+<rect x="1088" y="92" width="104" height="190" rx="8" fill="#333333" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="1140" y="136" font-size="17" font-weight="700" text-anchor="middle" fill="#efefef">Result</text>
+<text x="1140" y="166" font-size="17" text-anchor="middle" fill="#efefef">one line</text>
+<text x="1140" y="189" font-size="17" text-anchor="middle" fill="#efefef">for each</text>
+<text x="1140" y="212" font-size="17" text-anchor="middle" fill="#efefef">read pair</text>
+<rect x="196" y="40" width="808" height="260" rx="12" fill="#1b2530" stroke="#338ced" stroke-width="2"/>
+<text x="212" y="70" font-size="19" font-weight="700" fill="#efefef">ReadRacer on the FPGA, 250 MHz</text>
+<rect x="210" y="92" width="72" height="190" rx="8" fill="#17324f" stroke="#338ced" stroke-width="1.5"/>
+<text x="246" y="146" font-size="17" font-weight="700" text-anchor="middle" fill="#efefef">Input</text>
+<text x="246" y="168" font-size="17" font-weight="700" text-anchor="middle" fill="#efefef">ring</text>
+<text x="246" y="200" font-size="17" text-anchor="middle" fill="#efefef">2 MiB</text>
+<circle cx="212" cy="92" r="13" fill="#efefef"/>
+<text x="212" y="98" font-size="16" font-weight="700" text-anchor="middle" fill="#191919">2</text>
+<rect x="918" y="92" width="72" height="190" rx="8" fill="#17324f" stroke="#338ced" stroke-width="1.5"/>
+<text x="954" y="146" font-size="17" font-weight="700" text-anchor="middle" fill="#efefef">Output</text>
+<text x="954" y="168" font-size="17" font-weight="700" text-anchor="middle" fill="#efefef">ring</text>
+<text x="954" y="200" font-size="17" text-anchor="middle" fill="#efefef">1 MiB</text>
+<circle cx="920" cy="92" r="13" fill="#efefef"/>
+<text x="920" y="98" font-size="16" font-weight="700" text-anchor="middle" fill="#191919">6</text>
+<rect x="310" y="92" width="170" height="190" rx="8" fill="#17324f" stroke="#338ced" stroke-width="1.5"/>
+<text x="395.0" y="125" font-size="19" font-weight="700" text-anchor="middle" fill="#efefef">Cut and hash</text>
+<text x="395.0" y="152" font-size="16.5" text-anchor="middle" fill="#efefef">35-letter k-mers,</text>
+<text x="395.0" y="174" font-size="16.5" text-anchor="middle" fill="#efefef">31-letter minimizers</text>
+<text x="395.0" y="217" font-size="17" font-weight="700" text-anchor="middle" fill="#efefef">16 lanes</text>
+<circle cx="312" cy="92" r="13" fill="#efefef"/>
+<text x="312" y="98" font-size="16" font-weight="700" text-anchor="middle" fill="#191919">3</text>
+<rect x="508" y="92" width="212" height="190" rx="8" fill="#17324f" stroke="#338ced" stroke-width="1.5"/>
+<text x="614.0" y="125" font-size="19" font-weight="700" text-anchor="middle" fill="#efefef">Look up</text>
+<text x="614.0" y="152" font-size="16.5" text-anchor="middle" fill="#efefef">up to 256 lookups</text>
+<text x="614.0" y="174" font-size="16.5" text-anchor="middle" fill="#efefef">in flight at once</text>
+<text x="614.0" y="217" font-size="17" font-weight="700" text-anchor="middle" fill="#efefef">4 lookup engines</text>
+<circle cx="510" cy="92" r="13" fill="#efefef"/>
+<text x="510" y="98" font-size="16" font-weight="700" text-anchor="middle" fill="#191919">4</text>
+<rect x="748" y="92" width="142" height="190" rx="8" fill="#17324f" stroke="#338ced" stroke-width="1.5"/>
+<text x="819.0" y="125" font-size="19" font-weight="700" text-anchor="middle" fill="#efefef">Vote</text>
+<text x="819.0" y="152" font-size="16.5" text-anchor="middle" fill="#efefef">over the</text>
+<text x="819.0" y="174" font-size="16.5" text-anchor="middle" fill="#efefef">taxonomy tree</text>
+<text x="819.0" y="217" font-size="17" font-weight="700" text-anchor="middle" fill="#efefef">8 vote engines</text>
+<circle cx="750" cy="92" r="13" fill="#efefef"/>
+<text x="750" y="98" font-size="16" font-weight="700" text-anchor="middle" fill="#191919">5</text>
+<rect x="321.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="340.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="359.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="378.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="397.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="416.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="435.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="454.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="321.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="340.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="359.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="378.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="397.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="416.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="435.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="454.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="783.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="802.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="821.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="840.5" y="232" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="783.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="802.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="821.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<rect x="840.5" y="251" width="14" height="14" rx="3" fill="#338ced"/>
+<path d="M284 187L300 187" stroke="#b4b4b4" stroke-width="2.5"/>
+<path d="M308 187L297.6 180.6L297.6 193.4Z" fill="#b4b4b4"/>
+<path d="M482 187L498 187" stroke="#b4b4b4" stroke-width="2.5"/>
+<path d="M506 187L495.6 180.6L495.6 193.4Z" fill="#b4b4b4"/>
+<path d="M722 187L738 187" stroke="#b4b4b4" stroke-width="2.5"/>
+<path d="M746 187L735.6 180.6L735.6 193.4Z" fill="#b4b4b4"/>
+<path d="M892 187L908 187" stroke="#b4b4b4" stroke-width="2.5"/>
+<path d="M916 187L905.6 180.6L905.6 193.4Z" fill="#b4b4b4"/>
+<rect x="468" y="334" width="292" height="122" rx="8" fill="#191919" stroke="#338ced" stroke-width="1.5"/>
+<rect x="522.0" y="232" width="34" height="33" rx="3" fill="#338ced"/>
+<path d="M539.0 275L539.0 339" stroke="#b4b4b4" stroke-width="2"/>
+<path d="M539.0 346L533.4 336.9L544.6 336.9Z" fill="#b4b4b4"/>
+<path d="M539.0 268L544.6 277.1L533.4 277.1Z" fill="#b4b4b4"/>
+<rect x="520.0" y="348" width="38" height="32" rx="4" fill="#17324f" stroke="#338ced" stroke-width="1.5"/>
+<rect x="572.0" y="232" width="34" height="33" rx="3" fill="#338ced"/>
+<path d="M589.0 275L589.0 339" stroke="#b4b4b4" stroke-width="2"/>
+<path d="M589.0 346L583.4 336.9L594.6 336.9Z" fill="#b4b4b4"/>
+<path d="M589.0 268L594.6 277.1L583.4 277.1Z" fill="#b4b4b4"/>
+<rect x="570.0" y="348" width="38" height="32" rx="4" fill="#17324f" stroke="#338ced" stroke-width="1.5"/>
+<rect x="622.0" y="232" width="34" height="33" rx="3" fill="#338ced"/>
+<path d="M639.0 275L639.0 339" stroke="#b4b4b4" stroke-width="2"/>
+<path d="M639.0 346L633.4 336.9L644.6 336.9Z" fill="#b4b4b4"/>
+<path d="M639.0 268L644.6 277.1L633.4 277.1Z" fill="#b4b4b4"/>
+<rect x="620.0" y="348" width="38" height="32" rx="4" fill="#17324f" stroke="#338ced" stroke-width="1.5"/>
+<rect x="672.0" y="232" width="34" height="33" rx="3" fill="#338ced"/>
+<path d="M689.0 275L689.0 339" stroke="#b4b4b4" stroke-width="2"/>
+<path d="M689.0 346L683.4 336.9L694.6 336.9Z" fill="#b4b4b4"/>
+<path d="M689.0 268L694.6 277.1L683.4 277.1Z" fill="#b4b4b4"/>
+<rect x="670.0" y="348" width="38" height="32" rx="4" fill="#17324f" stroke="#338ced" stroke-width="1.5"/>
+<text x="614" y="407" font-size="18" font-weight="700" text-anchor="middle" fill="#efefef">Kraken 2's 16 GB table</text>
+<text x="614" y="432" font-size="17" text-anchor="middle" fill="#efefef">split over 4 DDR4 channels</text>
+<path d="M114 187L180 187" stroke="#e76624" stroke-width="9"/>
+<path d="M194 187L175.8 175.8L175.8 198.2Z" fill="#e76624"/>
+<text x="154" y="148" font-size="18" font-weight="700" text-anchor="middle" fill="#efefef">PCIe</text>
+<text x="154" y="168" font-size="16" text-anchor="middle" fill="#efefef">Gen3 x8</text>
+<path d="M1006 187L1078 187" stroke="#b4b4b4" stroke-width="2.5"/>
+<path d="M1086 187L1075.6 180.6L1075.6 193.4Z" fill="#b4b4b4"/>
+<text x="1046" y="148" font-size="18" font-weight="700" text-anchor="middle" fill="#efefef">PCIe</text>
+<path d="M154 200V334" stroke="#e76624" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="8" y="334" width="420" height="122" rx="8" fill="#3a2417" stroke="#e76624" stroke-width="2"/>
+<text x="26" y="364" font-size="19" font-weight="700" fill="#efefef">Speed limit today: this transfer</text>
+<text x="26" y="392" font-size="17" fill="#efefef">The reads do not arrive fast enough:</text>
+<text x="26" y="415" font-size="17" fill="#efefef">the FPGA waited for input 47 % of its time</text>
+<text x="26" y="438" font-size="17" fill="#b4b4b4">(8 million read pairs, 16 GB index).</text>
+<rect x="800" y="352" width="16" height="16" rx="3" fill="#338ced"/>
+<text x="826" y="366" font-size="17" fill="#efefef">One square is one copy of a unit.</text>
+<text x="826" y="390" font-size="17" fill="#efefef">All copies work at the same time.</text>
+</svg>

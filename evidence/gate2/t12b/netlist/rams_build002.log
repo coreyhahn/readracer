@@ -1,0 +1,10 @@
+synth/out_build002/proj/kmer.gen/sources_1/bd/bd/ip/bd_kbuf_0_0/bd_kbuf_0_0_sim_netlist.v
+    72 URAM288, A may write, one clock
+    24 URAM288, A no write, one clock
+synth/out_build002/proj/kmer.gen/sources_1/bd/bd/ip/bd_kmer_0_0/bd_kmer_0_0_sim_netlist.v
+    16 RAMB18E2, A READ_FIRST no write, B READ_FIRST writes, one clock
+     1 RAMB18E2, A READ_FIRST writes, B WRITE_FIRST no write, one clock
+    64 RAMB36E2, A READ_FIRST no write, B READ_FIRST writes, one clock
+    32 RAMB36E2, A READ_FIRST writes, B WRITE_FIRST no write, one clock
+    64 URAM288, A may write, one clock
+RAMS OK

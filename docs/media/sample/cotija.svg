@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 811" width="640" height="811" role="img" aria-labelledby="t d">
+<!-- SPDX-License-Identifier: Apache-2.0. Written by composition.py; do not edit. -->
+<title id="t">What lives in a Cotija cheese</title>
+<desc id="d">Two bar charts of read shares. What lives in a Cotija cheese. 133,229,485 read pairs: 86.6 % classified, 13.4 % unclassified. By group: Bacillota 79.0 %, Actinomycetota 3.1 %, Human 0.3 %, Other groups 0.06 %, Classified, above phylum level 4.2 %, Unclassified 13.4 %. By genus: Lactiplantibacillus 24.2 %, Weissella 16.2 %, Leuconostoc 10.5 %, Aerococcus 5.6 %, Enterococcus 2.6 %, Ligilactobacillus 2.5 %, Lactococcus 2.3 %, Rothia 1.6 %, Companilactobacillus 1.4 %, Staphylococcus 0.7 %, Other genera (2230) 3.8 %, Classified, above genus level 15.1 %, Unclassified 13.4 %. Read shares under this index, not abundances: larger genomes give more reads, and organisms that the index lacks end up unclassified or with a relative.</desc>
+<style>
+  svg { color-scheme: light dark; --surface: #ffffff; --ink: #191919; --ink2: #595959; --grid: #e7e7e7; --axis: #c2c2c2;
+        --bar: #257de0; --rest: #8a8a8a; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #191919; --ink: #efefef; --ink2: #b0b0b0; --grid: #303030; --axis: #5a5a5a; --bar: #338ced; --rest: #8f8f8f; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 16px; fill: var(--ink); }
+  .title { font-size: 22px; font-weight: 650; }
+  .head { font-weight: 650; }
+  .soft { fill: var(--ink2); }
+  .note { font-size: 14.5px; fill: var(--ink2); }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+  .grid { stroke: var(--grid); }
+  .axis { stroke: var(--axis); }
+  .bar { fill: var(--bar); }
+  .rest { fill: var(--rest); }
+</style>
+<rect x="0.5" y="0.5" width="639" height="810" rx="8" fill="var(--surface)" class="axis"/>
+<text x="24" y="40" class="title" text-anchor="start">What lives in a Cotija cheese</text>
+<text x="24" y="66" class="soft" text-anchor="start">133,229,485 read pairs: 86.6 % classified, 13.4 % unclassified</text>
+<text x="24" y="104" class="head" text-anchor="start">By group, share of all read pairs</text>
+<path class="axis" d="M250.00 118V280"/>
+<text x="250" y="298" class="soft" text-anchor="middle">0</text>
+<path class="grid" d="M327.50 118V280"/>
+<text x="327.5" y="298" class="soft" text-anchor="middle">20 %</text>
+<path class="grid" d="M405.00 118V280"/>
+<text x="405" y="298" class="soft" text-anchor="middle">40 %</text>
+<path class="grid" d="M482.50 118V280"/>
+<text x="482.5" y="298" class="soft" text-anchor="middle">60 %</text>
+<path class="grid" d="M560.00 118V280"/>
+<text x="560" y="298" class="soft" text-anchor="middle">80 %</text>
+<text x="240" y="137" class="" text-anchor="end">Bacillota</text>
+<path class="bar" d="M250 122h302.10q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Bacillota: 105,243,356 read pairs, 79.0 %</title></path>
+<text x="564.1" y="137" class="halo" text-anchor="start">79.0 %</text>
+<text x="240" y="164" class="" text-anchor="end">Actinomycetota</text>
+<path class="bar" d="M250 149h7.85q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Actinomycetota: 4,072,817 read pairs, 3.1 %</title></path>
+<text x="269.85" y="164" class="halo" text-anchor="start">3.1 %</text>
+<text x="240" y="191" class="" text-anchor="end">Human</text>
+<path class="bar" d="M250 176h0.51q0.51 0 0.51 0.51v17.97q0 0.51 -0.51 0.51H250z"><title>Human: 352,503 read pairs, 0.3 %</title></path>
+<text x="259.03" y="191" class="halo" text-anchor="start">0.3 %</text>
+<text x="240" y="218" class="soft" text-anchor="end">Other groups</text>
+<path class="rest" d="M250 203h0.13q0.13 0 0.13 0.13v18.75q0 0.13 -0.13 0.13H250z"><title>Other groups: 86,375 read pairs, 0.06 %</title></path>
+<text x="258.25" y="218" class="halo" text-anchor="start">0.06 %</text>
+<text x="240" y="245" class="soft" text-anchor="end">Classified, above phylum level</text>
+<path class="rest" d="M250 230h12.31q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Classified, above phylum level: 5,607,932 read pairs, 4.2 %</title></path>
+<text x="274.31" y="245" class="halo" text-anchor="start">4.2 %</text>
+<text x="240" y="272" class="soft" text-anchor="end">Unclassified</text>
+<path class="rest" d="M250 257h47.96q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Unclassified: 17,866,502 read pairs, 13.4 %</title></path>
+<text x="309.96" y="272" class="halo" text-anchor="start">13.4 %</text>
+<text x="24" y="338" class="head" text-anchor="start">By genus, share of all read pairs</text>
+<path class="axis" d="M250.00 352V703"/>
+<text x="250" y="721" class="soft" text-anchor="middle">0</text>
+<path class="grid" d="M327.50 352V703"/>
+<text x="327.5" y="721" class="soft" text-anchor="middle">20 %</text>
+<path class="grid" d="M405.00 352V703"/>
+<text x="405" y="721" class="soft" text-anchor="middle">40 %</text>
+<path class="grid" d="M482.50 352V703"/>
+<text x="482.5" y="721" class="soft" text-anchor="middle">60 %</text>
+<path class="grid" d="M560.00 352V703"/>
+<text x="560" y="721" class="soft" text-anchor="middle">80 %</text>
+<text x="240" y="371" class="" text-anchor="end">Lactiplantibacillus</text>
+<path class="bar" d="M250 356h89.90q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Lactiplantibacillus: 32,284,890 read pairs, 24.2 %</title></path>
+<text x="351.9" y="371" class="halo" text-anchor="start">24.2 %</text>
+<text x="240" y="398" class="" text-anchor="end">Weissella</text>
+<path class="bar" d="M250 383h58.81q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Weissella: 21,593,728 read pairs, 16.2 %</title></path>
+<text x="320.81" y="398" class="halo" text-anchor="start">16.2 %</text>
+<text x="240" y="425" class="" text-anchor="end">Leuconostoc</text>
+<path class="bar" d="M250 410h36.57q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Leuconostoc: 13,948,283 read pairs, 10.5 %</title></path>
+<text x="298.57" y="425" class="halo" text-anchor="start">10.5 %</text>
+<text x="240" y="452" class="" text-anchor="end">Aerococcus</text>
+<path class="bar" d="M250 437h17.70q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Aerococcus: 7,461,097 read pairs, 5.6 %</title></path>
+<text x="279.7" y="452" class="halo" text-anchor="start">5.6 %</text>
+<text x="240" y="479" class="" text-anchor="end">Enterococcus</text>
+<path class="bar" d="M250 464h6.25q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Enterococcus: 3,522,614 read pairs, 2.6 %</title></path>
+<text x="268.25" y="479" class="halo" text-anchor="start">2.6 %</text>
+<text x="240" y="506" class="" text-anchor="end">Ligilactobacillus</text>
+<path class="bar" d="M250 491h5.66q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Ligilactobacillus: 3,320,771 read pairs, 2.5 %</title></path>
+<text x="267.66" y="506" class="halo" text-anchor="start">2.5 %</text>
+<text x="240" y="533" class="" text-anchor="end">Lactococcus</text>
+<path class="bar" d="M250 518h5.02q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Lactococcus: 3,100,536 read pairs, 2.3 %</title></path>
+<text x="267.02" y="533" class="halo" text-anchor="start">2.3 %</text>
+<text x="240" y="560" class="" text-anchor="end">Rothia</text>
+<path class="bar" d="M250 545h3.15q3.15 0 3.15 3.15v12.71q0 3.15 -3.15 3.15H250z"><title>Rothia: 2,162,865 read pairs, 1.6 %</title></path>
+<text x="264.29" y="560" class="halo" text-anchor="start">1.6 %</text>
+<text x="240" y="587" class="" text-anchor="end">Companilactobacillus</text>
+<path class="bar" d="M250 572h2.68q2.68 0 2.68 2.68v13.65q0 2.68 -2.68 2.68H250z"><title>Companilactobacillus: 1,840,489 read pairs, 1.4 %</title></path>
+<text x="263.35" y="587" class="halo" text-anchor="start">1.4 %</text>
+<text x="240" y="614" class="" text-anchor="end">Staphylococcus</text>
+<path class="bar" d="M250 599h1.35q1.35 0 1.35 1.35v16.29q0 1.35 -1.35 1.35H250z"><title>Staphylococcus: 931,420 read pairs, 0.7 %</title></path>
+<text x="260.71" y="614" class="halo" text-anchor="start">0.7 %</text>
+<text x="240" y="641" class="soft" text-anchor="end">Other genera (2230)</text>
+<path class="rest" d="M250 626h10.77q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Other genera (2230): 5,078,715 read pairs, 3.8 %</title></path>
+<text x="272.77" y="641" class="halo" text-anchor="start">3.8 %</text>
+<text x="240" y="668" class="soft" text-anchor="end">Classified, above genus level</text>
+<path class="rest" d="M250 653h54.51q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Classified, above genus level: 20,117,575 read pairs, 15.1 %</title></path>
+<text x="316.51" y="668" class="halo" text-anchor="start">15.1 %</text>
+<text x="240" y="695" class="soft" text-anchor="end">Unclassified</text>
+<path class="rest" d="M250 680h47.96q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Unclassified: 17,866,502 read pairs, 13.4 %</title></path>
+<text x="309.96" y="695" class="halo" text-anchor="start">13.4 %</text>
+<text x="24" y="755" class="note" text-anchor="start">Read shares under this index, not abundances: larger genomes give more reads,</text>
+<text x="24" y="775" class="note" text-anchor="start">and organisms that the index lacks end up unclassified or with a relative.</text>
+<text x="24" y="795" class="note" text-anchor="start">Reads: SRR2081070, 133,229,485 pairs.</text>
+</svg>

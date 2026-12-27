@@ -1,0 +1,13 @@
+# labhost 2026-12-26T16:45:31 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD 2a6f39f7 dirty=27
+# obj_dir_shell_nl16/Vtb_km_shell +gen=/path/to/readracer/tb/gen +run=set +set=layout +verilator+seed+10 
+LOADED /path/to/readracer/tb/gen/layout: 30 fragments, 1 databases
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[0].u_mem load_img /path/to/readracer/tb/gen/layout/db/img_c0.txt: 463 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[1].u_mem load_img /path/to/readracer/tb/gen/layout/db/img_c1.txt: 493 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[2].u_mem load_img /path/to/readracer/tb/gen/layout/db/img_c2.txt: 450 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[3].u_mem load_img /path/to/readracer/tb/gen/layout/db/img_c3.txt: 481 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[0].u_mem load_img /path/to/readracer/tb/gen/layout/db/img_c0.txt: 463 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[1].u_mem load_img /path/to/readracer/tb/gen/layout/db/img_c1.txt: 493 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[2].u_mem load_img /path/to/readracer/tb/gen/layout/db/img_c2.txt: 450 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[3].u_mem load_img /path/to/readracer/tb/gen/layout/db/img_c3.txt: 481 lines at line 0x0000000
+PASS tb_km_shell set layout NL16 M3 (30 cases; 18 batches, 2 of them empty, 240 fragments, 848 record words, 19025 engine cycles; 11 pwrites ahead of the running batch)
+- tb_km_shell.sv:1224: Verilog $finish

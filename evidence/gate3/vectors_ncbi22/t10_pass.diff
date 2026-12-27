@@ -1,0 +1,10 @@
+31,34c31,34
+< PASS tb_km_top NL4 real M0 300 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 16 batches, 2400 fragments, 20444 record words, 18104 lookups, 39295 engine cycles)
+< PASS tb_km_top NL4 real M1 300 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 16 batches, 2400 fragments, 20444 record words, 18104 lookups, 66385 engine cycles)
+< PASS tb_km_top NL4 real M2 300 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 16 batches, 2400 fragments, 20444 record words, 18104 lookups, 64748 engine cycles)
+< PASS tb_km_top NL4 real M3 300 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 16 batches, 2400 fragments, 20444 record words, 18104 lookups, 64897 engine cycles)
+---
+> PASS tb_km_top NL4 real M0 300 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 16 batches, 2400 fragments, 22664 record words, 18072 lookups, 47410 engine cycles)
+> PASS tb_km_top NL4 real M1 300 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 16 batches, 2400 fragments, 22664 record words, 18072 lookups, 227576 engine cycles)
+> PASS tb_km_top NL4 real M2 300 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 16 batches, 2400 fragments, 22664 record words, 18072 lookups, 190296 engine cycles)
+> PASS tb_km_top NL4 real M3 300 cases x 2 seeds x 4 batchings (NV 2, NHM 1; 16 batches, 2400 fragments, 22664 record words, 18072 lookups, 192870 engine cycles)

@@ -1,0 +1,19 @@
+2026-12-24T04:13:31+00:00 program: /opt/board_tools/program_fpga.sh --expect-sha256 ebe251d9380461677189aa2e3069d9252d85af97e4e8415aa11555558f6c0995 synth/out_build002_r_Explore/kmer.bit
+2026-12-24T04:14:37+00:00 f_aclk 250002639.0 Hz at the session's start
+2026-12-24T04:16:11+00:00 loaded /dev/shm/km_session.b5bc5ae4/db0: 16000004352 B in 7.580 s
+2026-12-24T04:18:36+00:00 hmp_mock_8M_main_paired pass 1 trace 0: ok e2e_s=0.292894
+2026-12-24T04:23:53+00:00 hmp_mock_8M_main_paired pass 2 trace 0: ok e2e_s=0.397753
+2026-12-24T04:25:12+00:00 hmp_mock_8M_main_paired pass 3 trace 0: ok e2e_s=0.366728
+2026-12-24T04:26:28+00:00 zymo_mock_1M_main_paired pass 1 trace 0: ok e2e_s=0.079099
+2026-12-24T04:27:45+00:00 zymo_mock_1M_main_paired pass 2 trace 0: ok e2e_s=0.069118
+2026-12-24T04:29:01+00:00 zymo_mock_1M_main_paired pass 3 trace 0: ok e2e_s=0.080164
+2026-12-24T04:30:17+00:00 hmp_mock_1M_main_single pass 1 trace 0: ok e2e_s=0.038979
+2026-12-24T04:36:53+00:00 hmp_mock_1M_main_single pass 2 trace 0: ok e2e_s=0.036955
+2026-12-24T04:38:39+00:00 hmp_mock_1M_main_single pass 3 trace 0: ok e2e_s=0.031218
+2026-12-24T04:39:55+00:00 zymo_mock_1M_main_single pass 1 trace 0: ok e2e_s=0.043162
+2026-12-24T04:41:12+00:00 zymo_mock_1M_main_single pass 2 trace 0: ok e2e_s=0.039683
+2026-12-24T04:42:29+00:00 zymo_mock_1M_main_single pass 3 trace 0: ok e2e_s=0.044337
+2026-12-24T04:43:53+00:00 hmp_mock_8M_main_paired pass output trace 1: ok e2e_s=1.217207
+2026-12-24T04:43:54+00:00 f_aclk 250002385.9 Hz at the session's end
+2026-12-24T04:43:55+00:00 SESSION measure PASS rows=13
+2026-12-24T04:43:55+00:00 LEFT ON THE CARD: kmer 0x13030e34 (sha256 ebe251d9), programmed 2026-12-24T04:14:36+00:00; CALIB 0xf; engine idle (STATUS 0x2); rings empty; table: /path/to/readracer/data/index_main/db (full image, 16000004352 B), last readback ok

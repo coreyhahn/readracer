@@ -1,0 +1,4 @@
+Loading database information... done.
+1000000 sequences (202.00 Mbp) processed in 3.419s (17547.1 Kseq/m, 3544.52 Mbp/m).
+  11839 sequences classified (1.18%)
+  988161 sequences unclassified (98.82%)

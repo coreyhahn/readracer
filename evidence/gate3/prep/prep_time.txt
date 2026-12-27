@@ -1,0 +1,20 @@
+labhost, /dev/shm/kmprep.hStWCw/db in tmpfs, 2026-12-25T04:29:42Z; provisional: other jobs were running
+identify (sha256 of the three files, one thread; km_session does it while it stages them): 71.17 s, load 38.25
+entry made: full, 21.365 s
+Gate 2 (two passes)          run 1: prepare_s   58.526  cpu   110.5 s  -         load before 38.23 after 40.14
+one pass, threads, no cache  run 1: prepare_s   20.463  cpu    99.9 s  full      load before 40.14 after 40.04
+cache, verify                run 1: prepare_s   19.747  cpu    92.7 s  verified  load before 40.04 after 38.91
+cache, use                   run 1: prepare_s    0.025  cpu     0.5 s  cached    load before 38.91 after 38.91
+Gate 2 (two passes)          run 2: prepare_s   55.359  cpu   110.2 s  -         load before 38.91 after 39.47
+one pass, threads, no cache  run 2: prepare_s   18.017  cpu    90.5 s  full      load before 39.47 after 40.22
+cache, verify                run 2: prepare_s   16.920  cpu    85.8 s  verified  load before 40.22 after 39.00
+cache, use                   run 2: prepare_s    0.018  cpu     0.5 s  cached    load before 39.00 after 39.00
+Gate 2 (two passes)          run 3: prepare_s   49.422  cpu    93.3 s  -         load before 39.00 after 33.16
+one pass, threads, no cache  run 3: prepare_s   15.052  cpu    81.4 s  full      load before 33.16 after 32.68
+cache, verify                run 3: prepare_s   14.959  cpu    82.0 s  verified  load before 32.68 after 32.39
+cache, use                   run 3: prepare_s    0.017  cpu     0.5 s  cached    load before 32.39 after 32.39
+Gate 2 (two passes)          median 55.359 s (49.422-58.526)
+one pass, threads, no cache  median 18.017 s (15.052-20.463)
+cache, verify                median 16.920 s (14.959-19.747)
+cache, use                   median 0.018 s (0.017-0.025)
+all 12 results equal: max_run 254, lines [62500017, 62500017, 62500017, 62500017], image sha256 ['6090703f', 'be1ffc77', '6449c4ee', '2e4f90b5']

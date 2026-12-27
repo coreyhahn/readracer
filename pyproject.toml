@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0
+[project]
+name = "readracer"
+version = "0.0.0"
+description = "Model, vectors and tools for ReadRacer (Kraken 2 classification on an FPGA)"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.5.4",   # BSD-3; same exact pin as hbm_sweep
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["ref", "sw"]
+# Ruling K-9: tests that open data/index_main (16 GB hash.k2d) are marked main_index and left out of the standard
+# command; run them on labhost with agentctl run --group fpga --mem 40G -- ... kmpy -m pytest ref/tests -q -m main_index
+markers = [
+    "main_index: opens the 16 GB main index; run under agentctl --mem 40G with -m main_index",
+    "oracle: runs the installed Kraken 2 through sw/oracle.sh; skipped ('oracle absent') while sw/oracle.sh check is nonzero",
+]
+addopts = "-m 'not main_index'"

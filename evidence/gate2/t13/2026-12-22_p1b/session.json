@@ -1,0 +1,488 @@
+{
+ "session_id": "2026-12-22_p1b",
+ "command": "bringup",
+ "label": "silicon, bring-up",
+ "valid": 0,
+ "closed": true,
+ "failed_checks": [
+  "call",
+  "counts"
+ ],
+ "failures": [
+  {
+   "check": "call",
+   "run": "hmp_mock_100k_main_paired_first256 pass batch trace 1",
+   "detail": "508 records differ from the model's; fragment 0: located at channel 2 line 44420192 (lookup 0, first wrong k-mer 3); its lookups read channels 0, 2; got 00000000000000008600000000000800 want 00000000c55800008600000300000900; of 254 fragments with a wrong TRACE 100 were looked at, 100 located, 23 in channel 0, 21 in channel 1, 24 in channel 2, 32 in channel 3; locating ended early: the limit of 100 fragments was reached"
+  },
+  {
+   "check": "counts",
+   "run": "hmp_mock_100k_main_paired_first256 pass batch trace 1",
+   "detail": "LOOKUPS[0] is 421, not 390; LOOKUPS[1] is 376, not 363; LOOKUPS[2] is 397, not 367; LOOKUPS[3] is 372, not 402; LINES[0] is 554, not 395; LINES[1] is 489, not 371; LINES[2] is 543, not 373; LINES[3] is 500, not 406"
+  }
+ ],
+ "bit": "synth/out_build001_r_ExtraNetDelay_high/kmer.bit",
+ "bitstream_sha256": "c6234edef513b1cdf7d2d50ce5dab1e602459270f464257be3b73903910e0083",
+ "programmed_utc": "2026-12-22T17:14:05+00:00",
+ "nice": 19,
+ "git": "10b329136e797282c6c933cba33af80681ed7b54",
+ "git_dirty": [
+  " M cores/kmer/sw/km_session.py",
+  " M cores/kmer/sw/tests/test_km_session_ends.py"
+ ],
+ "f_aclk_hz": [
+  250003581.75151107,
+  250002788.486028
+ ],
+ "start": {
+  "utc": "2026-12-22T17:21:48+00:00",
+  "monotonic_ns": 4256215251554,
+  "boot_id": "<boot-1>",
+  "magic": 1263337473,
+  "version": 773449697,
+  "uptime": 125235225679,
+  "go_count": 0,
+  "cleanup": {
+   "status": 0,
+   "kb_status": 12,
+   "aborts": 0,
+   "busy": 0,
+   "abort_tail": 0,
+   "calls_out": 0,
+   "seconds": 0.000127162,
+   "n_frags": 0,
+   "natural_end": false,
+   "status_before": 0,
+   "status_after": 0,
+   "kb_status_after": 12
+  }
+ },
+ "end": {
+  "utc": "2026-12-22T17:25:01+00:00",
+  "monotonic_ns": 4449513537200,
+  "boot_id": "<boot-1>",
+  "magic": 1263337473,
+  "version": 773449697,
+  "uptime": 173560100067,
+  "go_count": 1,
+  "cardctl_history": [],
+  "kernel_matches": 0,
+  "kernel_excerpt": []
+ },
+ "end_state": {
+  "utc": "2026-12-22T17:25:02+00:00",
+  "table": "/path/to/readracer/data/index_main/db (full image, 16000004352 B), last readback ok",
+  "errors": [],
+  "calib": "0xf",
+  "status": {
+   "raw": 2,
+   "BUSY": 0,
+   "DONE": 1,
+   "FRAMING_ERR": 0,
+   "TAXON_ERR": 0,
+   "DEPTH_ERR": 0,
+   "BUSY_ERR": 0,
+   "READ_ERR": 0,
+   "CFG_ERR": 0,
+   "ABORT_TAIL": 0,
+   "CALIB_ERR": 0,
+   "AB_ST": 0
+  },
+  "km_buf": {
+   "raw": 12,
+   "FLUSHING": 0,
+   "IN_ACTIVE": 0,
+   "IN_EMPTY": 1,
+   "OUT_EMPTY": 1,
+   "DB_ERR": 0,
+   "BATCH_ERR": 0,
+   "AXI_ERR": 0,
+   "WR_LAG": 0,
+   "CTRL_ERR": 0,
+   "LOOPBACK": 0,
+   "IN_HEAD": 4195200,
+   "IN_TAIL": 4195200,
+   "IN_WR": 4195200,
+   "BATCHES": 3,
+   "QUEUED": 0,
+   "OUT_HEAD": 4194715,
+   "OUT_TAIL": 4194715,
+   "LAST_HEAD": 4194715,
+   "LAST_BYTES": 8,
+   "TLASTS": 3
+  },
+  "csr_c": 4000000000,
+  "go_count": 1,
+  "dead_link": false,
+  "left": "kmer 0x2e19e7e1 (sha256 c6234ede), programmed 2026-12-22T17:14:05+00:00; CALIB 0xf; engine idle (STATUS 0x2); rings empty; table: /path/to/readracer/data/index_main/db (full image, 16000004352 B), last readback ok"
+ },
+ "accepted_gos": 1,
+ "aborts_after_first_go": 0,
+ "aborts_of_recoveries": 0,
+ "rows": 1,
+ "cases": 0,
+ "steps_planned": [
+  "access",
+  "loopback",
+  "loopback both ways",
+  "load /path/to/readracer/data/index_main/db",
+  "readback 1",
+  "readback 2",
+  "readback 3",
+  "hmp_mock_100k_main_paired_first256 pass batch trace 1",
+  "hmp_mock_100k_main_paired_first256 pass host trace 0",
+  "hmp_mock_100k_main_paired pass 1 trace 0",
+  "hmp_mock_100k_main_paired pass 2 trace 0",
+  "hmp_mock_100k_main_paired pass 3 trace 0",
+  "hmp_mock_100k_main_paired pass 4 trace 0",
+  "hmp_mock_100k_main_paired pass 5 trace 0",
+  "hmp_mock_100k_main_paired pass 6 trace 0",
+  "hmp_mock_100k_main_paired pass 7 trace 0",
+  "hmp_mock_100k_main_paired pass 8 trace 0",
+  "hmp_mock_100k_main_paired pass 9 trace 0",
+  "hmp_mock_100k_main_paired pass 10 trace 0",
+  "hmp_mock_100k_main_paired pass output trace 1",
+  "zymo_mock_100k_main_paired pass 1 trace 0",
+  "zymo_mock_100k_main_paired pass 2 trace 0",
+  "zymo_mock_100k_main_paired pass 3 trace 0",
+  "zymo_mock_100k_main_paired pass 4 trace 0",
+  "zymo_mock_100k_main_paired pass 5 trace 0",
+  "zymo_mock_100k_main_paired pass 6 trace 0",
+  "zymo_mock_100k_main_paired pass 7 trace 0",
+  "zymo_mock_100k_main_paired pass 8 trace 0",
+  "zymo_mock_100k_main_paired pass 9 trace 0",
+  "zymo_mock_100k_main_paired pass 10 trace 0",
+  "zymo_mock_100k_main_paired pass output trace 1"
+ ],
+ "steps_done": [
+  "access",
+  "loopback",
+  "loopback both ways",
+  "load /path/to/readracer/data/index_main/db",
+  "readback 1",
+  "readback 2",
+  "readback 3"
+ ],
+ "checks_run": {
+  "model": 1,
+  "layout": 1,
+  "bitstream": 1,
+  "calib": 2,
+  "clock": 2,
+  "host": 4,
+  "readback": 5,
+  "status": 1,
+  "buffer": 1,
+  "call": 1,
+  "overrun": 1,
+  "malformed": 1,
+  "oversize": 1,
+  "framing": 1,
+  "counts": 1,
+  "freeze": 1,
+  "aborted": 2,
+  "identity": 1,
+  "kernel": 1
+ },
+ "kept_records": [],
+ "stalls": [],
+ "batch_ramp": [],
+ "host_tool": [],
+ "no_rate": [],
+ "steps": {
+  "access": {
+   "basis": "monotonic clock around single calls from Python; a pread is of the DDR4 (channel 0, line 0) and includes the CALIB read before it",
+   "register_read": {
+    "n": 1000,
+    "median_us": 2.774,
+    "max_us": 11.851,
+    "median_cycles": 693.5099357786917
+   },
+   "short_pread": {
+    "64": {
+     "n": 200,
+     "median_us": 50.3715,
+     "max_us": 3123.355,
+     "median_cycles": 12593.05541819624
+    },
+    "4096": {
+     "n": 200,
+     "median_us": 52.9605,
+     "max_us": 1575.125,
+     "median_cycles": 13240.314691350903
+    }
+   }
+  },
+  "loopback": {
+   "bytes": 67108864,
+   "chunk": 524288,
+   "equal": true,
+   "write_lag": 0,
+   "ring": [],
+   "sticky": [],
+   "tlasts": 1,
+   "write_calls": 128,
+   "write_gb_s": 2.0414844200555953,
+   "write_call_us_median": 203.4035,
+   "read_calls": 256,
+   "read_gb_s": 1.7307477743550521,
+   "read_call_us_median": 184.186
+  },
+  "loopback_both_ways": {
+   "bytes": 67108864,
+   "chunk": 524288,
+   "equal": true,
+   "write_lag": 0,
+   "ring": [],
+   "sticky": [],
+   "tlasts": 2,
+   "write_calls": 128,
+   "read_calls": 128
+  },
+  "readbacks": [
+   {
+    "path": "/dev/shm/km_session.vbscpid4/db0",
+    "load": {
+     "kind": "full",
+     "path": "/dev/shm/km_session.vbscpid4/db0",
+     "image_sha256": [
+      "6090703fadaa6d1a9656ead3a8bc1d89443f3ee021f4ceac1e64143c6adc4162",
+      "be1ffc7785dd16b556294b65db349a4557e80557c1d41a9c303e74aa35a8dcbc",
+      "6449c4ee7446db2d6b35e691014bd9ac7be1ee0c81fd38542b35854f11a6b2f4",
+      "2e4f90b5770d0fb61c8c713893aebf2fbf93c93bdaea27eb798c1b8e5efdefeb"
+     ],
+     "csr": {
+      "M": 4611686018,
+      "MAH": 15933699944139253760,
+      "VMASK": 65535,
+      "L1": 62500000,
+      "L2": 125000000,
+      "L3": 187500000,
+      "S0": 62500017,
+      "S1": 62500017,
+      "S2": 62500017,
+      "S3": 62500017,
+      "NODE_COUNT": 62382,
+      "MIN_HIT_GROUPS": 2,
+      "BASE0": 0,
+      "BASE1": 0,
+      "BASE2": 0,
+      "BASE3": 0,
+      "C": 4000000000
+     },
+     "lines": [
+      62500017,
+      62500017,
+      62500017,
+      62500017
+     ],
+     "bytes": 16000004352,
+     "nodes": 62382,
+     "prepare_s": 56.495040811,
+     "load_s": 7.777701212,
+     "dma_s": 5.524288756,
+     "max_run": 254
+    },
+    "ok": true,
+    "sha256": [
+     "6090703fadaa6d1a9656ead3a8bc1d89443f3ee021f4ceac1e64143c6adc4162",
+     "be1ffc7785dd16b556294b65db349a4557e80557c1d41a9c303e74aa35a8dcbc",
+     "6449c4ee7446db2d6b35e691014bd9ac7be1ee0c81fd38542b35854f11a6b2f4",
+     "2e4f90b5770d0fb61c8c713893aebf2fbf93c93bdaea27eb798c1b8e5efdefeb"
+    ],
+    "n_diff": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "diffs": [],
+    "bytes": 16000004352,
+    "read_s": 25.013598248,
+    "dma_s": 8.489680127
+   },
+   {
+    "path": "/dev/shm/km_session.vbscpid4/db0",
+    "load": {
+     "kind": "full",
+     "path": "/dev/shm/km_session.vbscpid4/db0",
+     "image_sha256": [
+      "6090703fadaa6d1a9656ead3a8bc1d89443f3ee021f4ceac1e64143c6adc4162",
+      "be1ffc7785dd16b556294b65db349a4557e80557c1d41a9c303e74aa35a8dcbc",
+      "6449c4ee7446db2d6b35e691014bd9ac7be1ee0c81fd38542b35854f11a6b2f4",
+      "2e4f90b5770d0fb61c8c713893aebf2fbf93c93bdaea27eb798c1b8e5efdefeb"
+     ],
+     "csr": {
+      "M": 4611686018,
+      "MAH": 15933699944139253760,
+      "VMASK": 65535,
+      "L1": 62500000,
+      "L2": 125000000,
+      "L3": 187500000,
+      "S0": 62500017,
+      "S1": 62500017,
+      "S2": 62500017,
+      "S3": 62500017,
+      "NODE_COUNT": 62382,
+      "MIN_HIT_GROUPS": 2,
+      "BASE0": 0,
+      "BASE1": 0,
+      "BASE2": 0,
+      "BASE3": 0,
+      "C": 4000000000
+     },
+     "lines": [
+      62500017,
+      62500017,
+      62500017,
+      62500017
+     ],
+     "bytes": 16000004352,
+     "nodes": 62382,
+     "prepare_s": 56.495040811,
+     "load_s": 7.777701212,
+     "dma_s": 5.524288756,
+     "max_run": 254
+    },
+    "ok": true,
+    "sha256": [
+     "6090703fadaa6d1a9656ead3a8bc1d89443f3ee021f4ceac1e64143c6adc4162",
+     "be1ffc7785dd16b556294b65db349a4557e80557c1d41a9c303e74aa35a8dcbc",
+     "6449c4ee7446db2d6b35e691014bd9ac7be1ee0c81fd38542b35854f11a6b2f4",
+     "2e4f90b5770d0fb61c8c713893aebf2fbf93c93bdaea27eb798c1b8e5efdefeb"
+    ],
+    "n_diff": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "diffs": [],
+    "bytes": 16000004352,
+    "read_s": 25.177836857,
+    "dma_s": 8.49914883
+   },
+   {
+    "path": "/dev/shm/km_session.vbscpid4/db0",
+    "load": {
+     "kind": "full",
+     "path": "/dev/shm/km_session.vbscpid4/db0",
+     "image_sha256": [
+      "6090703fadaa6d1a9656ead3a8bc1d89443f3ee021f4ceac1e64143c6adc4162",
+      "be1ffc7785dd16b556294b65db349a4557e80557c1d41a9c303e74aa35a8dcbc",
+      "6449c4ee7446db2d6b35e691014bd9ac7be1ee0c81fd38542b35854f11a6b2f4",
+      "2e4f90b5770d0fb61c8c713893aebf2fbf93c93bdaea27eb798c1b8e5efdefeb"
+     ],
+     "csr": {
+      "M": 4611686018,
+      "MAH": 15933699944139253760,
+      "VMASK": 65535,
+      "L1": 62500000,
+      "L2": 125000000,
+      "L3": 187500000,
+      "S0": 62500017,
+      "S1": 62500017,
+      "S2": 62500017,
+      "S3": 62500017,
+      "NODE_COUNT": 62382,
+      "MIN_HIT_GROUPS": 2,
+      "BASE0": 0,
+      "BASE1": 0,
+      "BASE2": 0,
+      "BASE3": 0,
+      "C": 4000000000
+     },
+     "lines": [
+      62500017,
+      62500017,
+      62500017,
+      62500017
+     ],
+     "bytes": 16000004352,
+     "nodes": 62382,
+     "prepare_s": 56.495040811,
+     "load_s": 7.777701212,
+     "dma_s": 5.524288756,
+     "max_run": 254
+    },
+    "ok": true,
+    "sha256": [
+     "6090703fadaa6d1a9656ead3a8bc1d89443f3ee021f4ceac1e64143c6adc4162",
+     "be1ffc7785dd16b556294b65db349a4557e80557c1d41a9c303e74aa35a8dcbc",
+     "6449c4ee7446db2d6b35e691014bd9ac7be1ee0c81fd38542b35854f11a6b2f4",
+     "2e4f90b5770d0fb61c8c713893aebf2fbf93c93bdaea27eb798c1b8e5efdefeb"
+    ],
+    "n_diff": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "diffs": [],
+    "bytes": 16000004352,
+    "read_s": 25.084171982,
+    "dma_s": 8.394929297
+   },
+   {
+    "path": "/dev/shm/km_session.vbscpid4/db0",
+    "load": {
+     "kind": "full",
+     "path": "/dev/shm/km_session.vbscpid4/db0",
+     "image_sha256": [
+      "6090703fadaa6d1a9656ead3a8bc1d89443f3ee021f4ceac1e64143c6adc4162",
+      "be1ffc7785dd16b556294b65db349a4557e80557c1d41a9c303e74aa35a8dcbc",
+      "6449c4ee7446db2d6b35e691014bd9ac7be1ee0c81fd38542b35854f11a6b2f4",
+      "2e4f90b5770d0fb61c8c713893aebf2fbf93c93bdaea27eb798c1b8e5efdefeb"
+     ],
+     "csr": {
+      "M": 4611686018,
+      "MAH": 15933699944139253760,
+      "VMASK": 65535,
+      "L1": 62500000,
+      "L2": 125000000,
+      "L3": 187500000,
+      "S0": 62500017,
+      "S1": 62500017,
+      "S2": 62500017,
+      "S3": 62500017,
+      "NODE_COUNT": 62382,
+      "MIN_HIT_GROUPS": 2,
+      "BASE0": 0,
+      "BASE1": 0,
+      "BASE2": 0,
+      "BASE3": 0,
+      "C": 4000000000
+     },
+     "lines": [
+      62500017,
+      62500017,
+      62500017,
+      62500017
+     ],
+     "bytes": 16000004352,
+     "nodes": 62382,
+     "prepare_s": 56.495040811,
+     "load_s": 7.777701212,
+     "dma_s": 5.524288756,
+     "max_run": 254
+    },
+    "ok": true,
+    "sha256": [
+     "6090703fadaa6d1a9656ead3a8bc1d89443f3ee021f4ceac1e64143c6adc4162",
+     "be1ffc7785dd16b556294b65db349a4557e80557c1d41a9c303e74aa35a8dcbc",
+     "6449c4ee7446db2d6b35e691014bd9ac7be1ee0c81fd38542b35854f11a6b2f4",
+     "2e4f90b5770d0fb61c8c713893aebf2fbf93c93bdaea27eb798c1b8e5efdefeb"
+    ],
+    "n_diff": [
+     0,
+     0,
+     0,
+     0
+    ],
+    "diffs": [],
+    "bytes": 16000004352,
+    "read_s": 25.111246603,
+    "dma_s": 8.989935241
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+2026-11-26T17:43:39Z
+host labhost
+reads 1500 from zymo_mock_1000000_1.fastq; index data/index_main/db
+distinct consecutive minimizers below minimum_acceptable_hash_value (not looked up): 43386
+looked up: 6888
+linear walk, hits by cells read (10 = 10 or more): [(1, 6352), (2, 50), (3, 3), (4, 3), (5, 1), (7, 1), (9, 1)]  total 6411
+linear walk, misses by cells read: [(1, 164), (2, 64), (3, 47), (4, 33), (5, 33), (6, 12), (7, 21), (8, 12), (9, 9), (10, 82)]  total 477
+linear walk, cells read past home over all lookups: 2206; expected chance matches there: 0.0337
+double-hash walk, hits by cells read: [(1, 6352)]  total 6352
+small index: occupied cells (value != 0) = 116395863; header size = 116395863; equal = True
+2026-11-26T17:43:40Z

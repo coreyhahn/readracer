@@ -1,0 +1,39 @@
+HEAD 54598705ef9c9d909c34d5d359f05fa18bc2f4c2, dirty: 0, 2026-12-21T21:38:38Z
+== 1. unit tests
+no mutation: 13 passed, 5 deselected in 4.93s
+KILLED lines_without_the_home_offset: FAILED ref/tests/test_expect_cut.py::test_equals_committed_cases - AssertionE...|1 failed, 5 deselected in 0.28s
+KILLED lines_one_cell_too_many: FAILED ref/tests/test_expect_cut.py::test_equals_committed_cases - AssertionE...|1 failed, 5 deselected in 0.43s
+KILLED lines_physical_wrap: FAILED ref/tests/test_expect_cut.py::test_lines_are_counted_on_the_extended_layout|1 failed, 8 passed, 5 deselected in 11.61s
+KILLED mask_keeps_the_last_channel: FAILED ref/tests/test_expect_cut.py::test_equals_committed_cases - AssertionE...|1 failed, 5 deselected in 0.27s
+KILLED unbounded_call_in_the_record: FAILED ref/tests/test_expect_cut.py::test_equals_committed_cases - AssertionE...|1 failed, 5 deselected in 0.79s
+KILLED oversize_without_the_boundary: FAILED ref/tests/test_expect_cut.py::test_oversize_fragment - AssertionError:...|1 failed, 4 passed, 5 deselected in 6.09s
+KILLED no_last_cumulative_row: FAILED ref/tests/test_expect_cut.py::test_jobs_do_not_change_output[True] - a...|1 failed, 2 passed, 5 deselected in 3.36s
+KILLED read_index_restarts: FAILED ref/tests/test_expect_cut.py::test_jobs_do_not_change_output[True] - A...|1 failed, 2 passed, 5 deselected in 4.65s
+== 2. record writing, hmp_mock_1M_small_paired
+no_mutation, first check:   ORACLE CHECK 1/1 PASS
+no_mutation, present check:
+    OK   hmp_mock_1M_small_paired: 1000000 fragments, 0 mismatches; 4075668 TRACE/END records; classified 11835 + 4 of 4 escalated = oracle 11839; Gate 0 statistics equal; 9 s
+    ORACLE CHECK 1/1 PASS (records decoded from calls.bin, trace.bin)
+taxon_lost_in_the_last_blocks, unit tests: 13 passed, 5 deselected in 7.75s
+taxon_lost_in_the_last_blocks, first check:   ORACLE CHECK 1/1 PASS
+taxon_lost_in_the_last_blocks, present check:
+    FAIL hmp_mock_1M_small_paired: 1000000 fragments, 1206 mismatches; 4075668 TRACE/END records; classified 11835 + 4 of 4 escalated = oracle 11839; see below; 6 s
+      fragment 901128: taxon: CALL 08c00d00000000008600002700000900 trace '2843429:42 0:25 |:| 2843429:67'; oracle b'C\tSRR2822457.901129\t2843429\t101|101\t2843429:42 0:25 |:| 2843429:67\n'
+      cut: Gate 0 call where not escalated per fragment
+    ORACLE CHECK 0/1 FAIL (records decoded from calls.bin, trace.bin)
+two_records_swapped_when_written, unit tests: 13 passed, 5 deselected in 4.45s
+two_records_swapped_when_written, first check:   ORACLE CHECK 1/1 PASS
+two_records_swapped_when_written, present check:
+    FAIL hmp_mock_1M_small_paired: 1000000 fragments, 2 mismatches; 4075668 TRACE/END records; classified 11835 + 4 of 4 escalated = oracle 11839; see below; 11 s
+      cut: read_index is not 0 .. n - 1
+      fragment 950272: flags: CALL 01800e00df2000008600001000000900 trace '0:67 |:| 0:67'; oracle b'U\tSRR2822457.950273\t0\t101|101\t0:67 |:| 0:67\n'
+      cut: Gate 0 hit_groups per fragment
+      cut: Gate 0 call where not escalated per fragment
+    ORACLE CHECK 0/1 FAIL (records decoded from calls.bin, trace.bin)
+ambiguous_run_written_as_a_miss, unit tests: 13 passed, 5 deselected in 7.44s
+ambiguous_run_written_as_a_miss, first check:   ORACLE CHECK 1/1 PASS
+ambiguous_run_written_as_a_miss, present check:
+    FAIL hmp_mock_1M_small_paired: 1000000 fragments, 1128 mismatches; 4075108 TRACE/END records; classified 11835 + 4 of 4 escalated = oracle 11839; see below; 7 s
+      fragment 901257: column 5: CALL 89c00d00000000008600000000000800 trace '0:67 |:| 0:67'; oracle b'U\tSRR2822457.901258\t0\t101|101\t0:67 |:| A:67 \n'
+    ORACLE CHECK 0/1 FAIL (records decoded from calls.bin, trace.bin)
+MUTANTS 11/11 KILLED

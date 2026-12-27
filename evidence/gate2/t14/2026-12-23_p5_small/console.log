@@ -1,0 +1,10 @@
+program: /opt/board_tools/program_fpga.sh --expect-sha256 ebe251d9380461677189aa2e3069d9252d85af97e4e8415aa11555558f6c0995 synth/out_build002_r_Explore/kmer.bit
+f_aclk 250002976.4 Hz at the session's start
+loaded /dev/shm/km_session.1qmox0vf/db0: 664456320 B in 0.407 s
+hmp_mock_1M_small_paired pass 1 trace 0: ok e2e_s=0.208617
+hmp_mock_1M_small_paired pass 2 trace 0: ok e2e_s=0.201514
+hmp_mock_1M_small_paired pass 3 trace 0: ok e2e_s=0.215958
+hmp_mock_1M_small_paired pass output trace 1: ok e2e_s=0.215235
+f_aclk 250002788.3 Hz at the session's end
+SESSION measure PASS rows=4
+LEFT ON THE CARD: kmer 0x13030e34 (sha256 ebe251d9), programmed 2026-12-24T04:45:49+00:00; CALIB 0xf; engine idle (STATUS 0x2); rings empty; table: /path/to/readracer/data/index_small/db (full image, 664456320 B), last readback ok

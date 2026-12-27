@@ -1,0 +1,12 @@
+# labhost 2026-12-24T12:22:29 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ebc728c4 dirty=0
+# obj_dir_top_nl4/Vtb_km_top +gen=/path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen +run=dir +dir=abort +verilator+seed+7
+LOADED /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth: 240 fragments, 1 databases, 3156 trace records, 9445 lookups
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c0.txt: 1134 lines at line 0x00048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c1.txt: 1135 lines at line 0x40048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c2.txt: 1126 lines at line 0x80048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c3.txt: 1132 lines at line 0xc0048d1
+DB /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db: 41 parent rows, CSRs read back
+ABORT mode 1: 0 reads outstanding at the write, 648 of 1446 record words out, 120 of 120 beats in; counters frozen (FRAGS_IN 46, CALLS_OUT 45; exact: 1); closing beat 1
+ABORT mode 2: 84 reads outstanding at the write, 12 of 3636 record words out, 393 of 622 beats in; counters frozen (FRAGS_IN 149, CALLS_OUT 1; exact: 0); closing beat 1
+PASS tb_km_top dir abort NL4 (1: stream cut short; stuck state reached 10834 cycles after the last beat (no read outstanding and the output unchanged for 2,000 cycles, every whole fragment's records out), BUSY held, GO refused, ABORT -> idle with every counter frozen and exact; 2: ABORT mid-batch with 84 reads outstanding, counters frozen; a second ABORT during it dropped without a flag, a third after it clears ABORT_TAIL and sends no beat; each followed by a clean 240-fragment batch)
+- tb_km_top.sv:1574: Verilog $finish

@@ -1,0 +1,20 @@
+# dsp_extract.py on the hash unit of lane 0, synthesised netlist of build001 (sha256 73cb425c0b770ed19a7fb32de014f53f7b88267bd893c5db3fc7ac67108a47cb, Vivado 2024.2)
+__0: AREG 2 BREG 2 MREG 1 PREG 0 | A 17 bits k1[16] .. k1[0] from FDRE, whose D is xs33_return1_out[0] .. xs33_return1_out[9] | B constant 0x6bf5 | PCIN \m1_reg[2]__0
+__1: AREG 2 BREG 2 MREG 1 PREG 1 | A constant 0x1ec53 | B 13 bits \m2_reg[0][12]__0_n_0 .. \m2_reg[0][0]__0_n_0 from FDRE, whose D is k2[51] .. k2[63] | PCIN \m2_reg[2]
+__2: AREG 2 BREG 2 MREG 1 PREG 0 | A 17 bits k2[16] .. k2[0] from FDRE, whose D is xs33_return[0] .. xs33_return[9] | B constant 0x1ae7f | PCIN \m2_reg[2]__0
+\m1_reg[0]: AREG 1 BREG 0 MREG 0 PREG 1 | A 17 bits xs33_return1_out[16] .. xs33_return1_out[0] from port | B constant 0x1fea | PCIN -
+\m1_reg[0]__0: AREG 1 BREG 0 MREG 0 PREG 1 | A 17 bits xs33_return1_out[16] .. xs33_return1_out[0] from port | B constant 0x18ccd | PCIN -
+\m1_reg[1]: AREG 1 BREG 0 MREG 1 PREG 1 | A 17 bits D[4] .. xs33_return1_out[17] from port | B constant 0x6bf5 | PCIN \m1_reg[0]
+\m1_reg[1]__0: AREG 1 BREG 0 MREG 1 PREG 1 | A 17 bits xs33_return1_out[16] .. xs33_return1_out[0] from port | B constant 0x1f6aa | PCIN \m1_reg[0]__0
+\m1_reg[2]: AREG 2 BREG 1 MREG 1 PREG 1 | A 17 bits D[21] .. D[5] from port | B constant 0x1f6aa | PCIN \m1_reg[1]
+\m1_reg[2]__0: AREG 2 BREG 1 MREG 1 PREG 1 | A 17 bits D[4] .. xs33_return1_out[17] from port | B constant 0x18ccd | PCIN \m1_reg[1]__0
+\m1_reg[3]: AREG 2 BREG 2 MREG 1 PREG 1 | A 17 bits k1[33] .. k1[17] from FDRE, whose D is D[0] .. xs33_return1_out[28] | B constant 0x1f6aa | PCIN __0
+\m1_reg[4]: AREG 2 BREG 2 MREG 1 PREG 1 | A 17 bits \m1_reg[0][16]__0_n_0 .. \m1_reg[0][0]__2_n_0 from FDRE, whose D is k1[34] .. k1[50] | B constant 0x18ccd | PCIN \m1_reg[3]
+\m2_reg[0]: AREG 1 BREG 0 MREG 0 PREG 1 | A 17 bits xs33_return[16] .. xs33_return[0] from LUT2 | B constant 0x1899 | PCIN -
+\m2_reg[0]__0: AREG 1 BREG 0 MREG 0 PREG 1 | A 17 bits xs33_return[16] .. xs33_return[0] from LUT2 | B constant 0x1ec53 | PCIN -
+\m2_reg[1]: AREG 1 BREG 0 MREG 1 PREG 1 | A 17 bits \m1_reg[5]_20[33] .. xs33_return[17] from FDRE/LUT2, whose D is \m1_reg[4][14]__3_srl2_n_0 .. \m1_reg[4][16]__3_srl2_n_0 | B constant 0x1ae7f | PCIN \m2_reg[0]
+\m2_reg[1]__0: AREG 1 BREG 0 MREG 1 PREG 1 | A 17 bits xs33_return[16] .. xs33_return[0] from LUT2 | B constant 0x10d42 | PCIN \m2_reg[0]__0
+\m2_reg[2]: AREG 2 BREG 1 MREG 1 PREG 1 | A 17 bits \m1_reg[5]_20[50] .. \m1_reg[5]_20[34] from FDRE, whose D is \m1_reg[5][57]_0 [0] .. \m1_reg_n_99_[4] | B constant 0x10d42 | PCIN \m2_reg[1]
+\m2_reg[2]__0: AREG 2 BREG 1 MREG 1 PREG 1 | A 17 bits \m1_reg[5]_20[33] .. xs33_return[17] from FDRE/LUT2, whose D is \m1_reg[4][14]__3_srl2_n_0 .. \m1_reg[4][16]__3_srl2_n_0 | B constant 0x1ec53 | PCIN \m2_reg[1]__0
+\m2_reg[3]: AREG 2 BREG 2 MREG 1 PREG 1 | A 17 bits k2[33] .. k2[17] from FDRE, whose D is \m1_reg[5]_20 [31] .. xs33_return[30] | B constant 0x10d42 | PCIN __2
+\m2_reg[4]: AREG 2 BREG 2 MREG 1 PREG 1 | A 17 bits \m2_reg[0][16]__0_n_0 .. \m2_reg[0][0]__2_n_0 from FDRE, whose D is k2[34] .. k2[50] | B constant 0x1ec53 | PCIN \m2_reg[3]

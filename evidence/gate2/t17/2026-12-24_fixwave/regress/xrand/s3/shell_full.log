@@ -1,0 +1,9 @@
+# labhost 2026-12-24T12:40:23 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ebc728c4 dirty=0
+# obj_dir_xrand_shell/Vtb_km_shell +gen=/path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen +run=full +verilator+rand+reset+2 +verilator+seed+3
+LOADED /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real: 300 fragments, 1 databases
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[0].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c0.txt: 1486 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[1].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c1.txt: 1538 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[2].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c2.txt: 1605 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[3].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/real/db/img_c3.txt: 1612 lines at line 0x0000000
+PASS tb_km_shell full NL16 M3 (output ring full and the engine stopped twice: ABORT with the ring full recovered in 399 cycles, 11 beats dropped; then drained; 2 batches of 10800 fragments, 364752 record words bit-exact; input ring end passed 1 times, output ring end 2 times)
+- tb_km_shell.sv:1224: Verilog $finish

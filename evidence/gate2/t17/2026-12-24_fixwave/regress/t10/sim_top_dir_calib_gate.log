@@ -1,0 +1,10 @@
+# labhost 2026-12-24T12:22:31 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ebc728c4 dirty=0
+# obj_dir_top_nl4/Vtb_km_top +gen=/path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen +run=dir +dir=calib_gate +verilator+seed+7
+LOADED /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth: 240 fragments, 1 databases, 3156 trace records, 9445 lookups
+AXI_RD_BFM: TOP.tb_km_top.u_bfm0 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c0.txt: 1134 lines at line 0x00048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm1 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c1.txt: 1135 lines at line 0x40048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm2 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c2.txt: 1126 lines at line 0x80048d1
+AXI_RD_BFM: TOP.tb_km_top.u_bfm3 load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c3.txt: 1132 lines at line 0xc0048d1
+DB /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db: 41 parent rows, CSRs read back
+PASS tb_km_top dir calib_gate (CALIB 0x7 0xE 0x0: GO refused, BUSY 0, CALIB_ERR 1, GO_COUNT unchanged, no read; then CALIB 0xF: CALIB_ERR sticky until the GO, 40 fragments, STATUS DONE only)
+- tb_km_top.sv:1574: Verilog $finish

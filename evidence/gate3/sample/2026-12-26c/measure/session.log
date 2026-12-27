@@ -1,0 +1,10 @@
+2026-12-26T16:20:24+00:00 program: /opt/board_tools/program_fpga.sh --expect-sha256 ebe251d9380461677189aa2e3069d9252d85af97e4e8415aa11555558f6c0995 synth/out_build002_r_Explore/kmer.bit
+2026-12-26T16:21:30+00:00 f_aclk 250002895.0 Hz at the session's start
+2026-12-26T16:22:30+00:00 loaded /dev/shm/km_session.l1uc048b/db0: 16000004352 B in 7.026 s; preparation verified, 13.269 s
+2026-12-26T16:24:29+00:00 cotija_full_main_paired pass 1 trace 0: ok e2e_s=4.795437
+2026-12-26T16:26:15+00:00 cotija_full_main_paired pass 2 trace 0: ok e2e_s=4.573910
+2026-12-26T16:27:59+00:00 cotija_full_main_paired pass 3 trace 0: ok e2e_s=4.420001
+2026-12-26T16:32:46+00:00 cotija_full_main_paired pass output trace 1: ok e2e_s=41.531258
+2026-12-26T16:32:52+00:00 f_aclk 250002299.4 Hz at the session's end
+2026-12-26T16:32:52+00:00 SESSION measure PASS rows=4
+2026-12-26T16:32:52+00:00 LEFT ON THE CARD: kmer 0x13030e34 (sha256 ebe251d9), programmed 2026-12-26T16:21:29+00:00; CALIB 0xf; engine idle (STATUS 0x2); rings empty; table: /path/to/readracer/data/index_main/db (full image, 16000004352 B), last readback ok

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<title id="t">Nine partial products of key n and one of key n-1 are added</title>
+<desc id="d">Left: the ten partial products in the output for key n; all belong to key n except a3 times C0, which belongs to key n-1. Right: the cascade of four DSP blocks. The first three products reach their output registers after 1, 2 and 3 clock edges; a3 times C0 passes five registers where the cascade needs four.</desc>
+<style>
+.bg{fill:#ffffff}.tx{fill:#1f2328}.mu{fill:#59636e}.ok{fill:#dbeafe;stroke:#2563a8}.okt{fill:#123f70}
+.bad{fill:#c2410c;stroke:#c2410c}.badt{fill:#ffffff}.badl{fill:#b03a08}.ln{stroke:#59636e;fill:none}.ah{fill:#59636e}.gr{stroke:#d1d9e0}
+@media (prefers-color-scheme:dark){.bg{fill:#0d1117}.tx{fill:#e6edf3}.mu{fill:#9da7b3}.ok{fill:#16304f;stroke:#5b9be0}.okt{fill:#cfe4ff}
+.bad{fill:#f59e5b;stroke:#f59e5b}.badt{fill:#1c1206}.badl{fill:#f8a96b}.ln{stroke:#9da7b3}.ah{fill:#9da7b3}.gr{stroke:#30363d}}
+</style>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker></defs>
+<rect class="bg" width="900" height="420"/>
+<text class="tx" x="24" y="32" font-size="16" font-weight="600">What the output for key n adds up</text>
+<g class="mu" text-anchor="middle"><text x="103" y="68">C0</text><text x="187" y="68">C1</text><text x="271" y="68">C2</text><text x="355" y="68">C3</text>
+<text x="42" y="109">a0</text><text x="42" y="169">a1</text><text x="42" y="229">a2</text><text x="42" y="289">a3</text></g>
+<g class="ok"><rect x="64" y="78" width="78" height="52" rx="4"/><rect x="148" y="78" width="78" height="52" rx="4"/><rect x="232" y="78" width="78" height="52" rx="4"/><rect x="316" y="78" width="78" height="52" rx="4"/>
+<rect x="64" y="138" width="78" height="52" rx="4"/><rect x="148" y="138" width="78" height="52" rx="4"/><rect x="232" y="138" width="78" height="52" rx="4"/>
+<rect x="64" y="198" width="78" height="52" rx="4"/><rect x="148" y="198" width="78" height="52" rx="4"/></g>
+<rect class="bad" x="64" y="258" width="78" height="52" rx="4"/>
+<g class="okt" text-anchor="middle"><text x="103" y="109">key n</text><text x="187" y="109">key n</text><text x="271" y="109">key n</text><text x="355" y="109">key n</text>
+<text x="103" y="169">key n</text><text x="187" y="169">key n</text><text x="271" y="169">key n</text><text x="103" y="229">key n</text><text x="187" y="229">key n</text></g>
+<text class="badt" x="103" y="289" text-anchor="middle" font-weight="700">key n−1</text>
+<text class="badl" x="154" y="281" font-weight="600">one clock edge late:</text><text class="badl" x="154" y="299">the previous key's product</text>
+<text class="mu" x="24" y="346">Products from bit 68 up are not needed</text><text class="mu" x="24" y="364">for a 64-bit result.</text>
+<path class="gr" d="M424 20V400"/>
+<text class="tx" x="448" y="32" font-size="16" font-weight="600">Registers in the cascade that does it</text>
+<g class="mu" text-anchor="middle"><text x="475" y="68">edge</text><text x="545" y="68">1</text><text x="615" y="68">2</text><text x="685" y="68">3</text><text x="755" y="68">4</text><text x="825" y="68">5</text></g>
+<g class="tx"><text x="448" y="105">a0·C3</text><text x="448" y="165">a1·C2</text><text x="448" y="225">a2·C1</text><text x="448" y="285">a3·C0</text></g>
+<g class="ok"><rect x="517" y="84" width="56" height="32" rx="4"/><rect x="517" y="144" width="56" height="32" rx="4"/><rect x="587" y="144" width="56" height="32" rx="4"/>
+<rect x="517" y="204" width="56" height="32" rx="4"/><rect x="587" y="204" width="56" height="32" rx="4"/><rect x="657" y="204" width="56" height="32" rx="4"/>
+<rect x="587" y="264" width="56" height="32" rx="4"/><rect x="657" y="264" width="56" height="32" rx="4"/><rect x="727" y="264" width="56" height="32" rx="4"/><rect x="797" y="264" width="56" height="32" rx="4"/></g>
+<rect class="bad" x="517" y="264" width="56" height="32" rx="4"/>
+<g class="okt" text-anchor="middle"><text x="545" y="105">P</text><text x="545" y="165">M</text><text x="615" y="165">P</text><text x="545" y="225">A</text><text x="615" y="225">M</text><text x="685" y="225">P</text><text x="615" y="285">A1</text><text x="685" y="285">A2</text><text x="755" y="285">M</text><text x="825" y="285">P</text></g>
+<text class="badt" x="545" y="285" text-anchor="middle" font-weight="700">fabric</text>
+<g class="ln" stroke-width="1.5"><path d="M573 100H615V142" marker-end="url(#a)"/><path d="M643 160H685V202" marker-end="url(#a)"/><path d="M713 220H755V240" stroke-dasharray="4 3"/></g>
+<text class="mu" x="755" y="256" text-anchor="middle" font-size="13">sum of key n is added here</text>
+<text class="tx" x="448" y="328">The sum of the first three needs a3·C0 at edge 4.</text>
+<text class="badl" x="448" y="348" font-weight="600">With one register too many it comes at edge 5,</text>
+<text class="badl" x="448" y="366" font-weight="600">so key n−1's product is added instead.</text>
+<text class="mu" x="448" y="392" font-size="13">A, M, P: registers inside the DSP block</text>
+</svg>

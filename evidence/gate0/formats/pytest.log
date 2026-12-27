@@ -1,0 +1,62 @@
+start 2026-11-26T17:49:44Z host labhost load 33.69 32.11 32.89
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /path/to/readracer/.venv-labhost/bin/python3
+rootdir: /path/to/readracer
+configfile: pyproject.toml
+collecting ... collected 26 items
+
+ref/tests/test_cht.py::test_murmur_known_answers PASSED                  [  3%]
+ref/tests/test_cht.py::test_probe_wraps_at_capacity PASSED               [  7%]
+ref/tests/test_cht.py::test_lookup_agrees_with_stored_cells PASSED       [ 11%]
+ref/tests/test_cht.py::test_published_index_is_linear_probed PASSED      [ 15%]
+ref/tests/test_k2db.py::test_opens_both_indexes[index_main] PASSED       [ 19%]
+ref/tests/test_k2db.py::test_opens_both_indexes[index_small] PASSED      [ 23%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index[protein] PASSED   [ 26%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index[dna_db_not_bool] PASSED [ 30%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index[k] PASSED         [ 34%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index[l] PASSED         [ 38%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index[spaced_seed] PASSED [ 42%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index[toggle] PASSED    [ 46%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index[revcom_v0] PASSED [ 50%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index[db_version] PASSED [ 53%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index[db_type] PASSED   [ 57%]
+ref/tests/test_k2db.py::test_rejects_unsupported_index_files PASSED      [ 61%]
+ref/tests/test_k2db.py::test_taxonomy_root_and_parents[index_main] PASSED [ 65%]
+ref/tests/test_k2db.py::test_taxonomy_root_and_parents[index_small] PASSED [ 69%]
+ref/tests/test_scanner.py::test_base_code_table PASSED                   [ 73%]
+ref/tests/test_scanner.py::test_scanner_known_answer PASSED              [ 76%]
+ref/tests/test_scanner.py::test_scanner_revcomp_invariant PASSED         [ 80%]
+ref/tests/test_scanner.py::test_scanner_ambiguous_reset PASSED           [ 84%]
+ref/tests/test_scanner.py::test_scanner_short_reads PASSED               [ 88%]
+ref/tests/test_scanner.py::test_scanner_rejects_protein_and_old_revcom PASSED [ 92%]
+ref/tests/test_skeleton.py::test_import_kmer PASSED                      [ 96%]
+ref/tests/test_skeleton.py::test_numpy_matches_pin PASSED                [100%]
+
+============================== 26 passed in 2.04s ==============================
+EXIT 0
+end 2026-11-26T17:49:47Z
+
+=== Fix round 1 (review task-2-review-1), standard command, run directly on labhost
+start 2026-11-26T18:03:53Z host labhost load 40.89 39.61 36.56
+$ kmpy -m pytest ref/tests -q -W error
+................................                                         [100%]
+32 passed, 3 deselected in 1.89s
+EXIT 0
+end 2026-11-26T18:03:55Z
+
+=== Fix round 1, main-index tests, under agentctl run --group fpga --mem 40G
+start 2026-11-26T18:04:05Z host labhost load 40.22 39.51 36.56
+$ kmpy -m pytest ref/tests -v -W error -m main_index
+============================= test session starts ==============================
+platform linux -- Python 3.13.12, pytest-9.2.0, pluggy-1.7.0 -- /path/to/readracer/.venv-labhost/bin/python3
+rootdir: /path/to/readracer
+configfile: pyproject.toml
+collecting ... collected 35 items / 32 deselected / 3 selected
+
+ref/tests/test_cht.py::test_published_index_is_linear_probed PASSED      [ 33%]
+ref/tests/test_k2db.py::test_opens_both_indexes[index_main] PASSED       [ 66%]
+ref/tests/test_k2db.py::test_taxonomy_root_and_parents[index_main] PASSED [100%]
+
+======================= 3 passed, 32 deselected in 1.24s =======================
+EXIT 0
+end 2026-11-26T18:04:07Z

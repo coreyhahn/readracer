@@ -1,0 +1,26 @@
+# fields of a Kraken 2 index, read by ref/kmer/k2db.py (layout: docs/arch.md section 2)
+opts.k2d  bytes 64
+  k = 35
+  l = 31
+  spaced_seed_mask = 0x3ffffffff3333333
+  toggle_mask = 0xe37e28c4271b5a2d
+  dna_db = 1
+  minimum_acceptable_hash_value = 0xdd1fdfadc814e800
+  revcom_version = 1
+  db_version = 0
+  db_type = 0
+  minimum_acceptable_hash_value / 2^64 = 0.863767605
+hash.k2d  bytes 16000000032
+  capacity = 4000000000
+  size = 2803445161
+  key_bits = 16
+  value_bits = 16
+  header bytes + 4 * capacity = 16000000032
+  load factor size / capacity = 0.700861
+taxo.k2d  bytes 5058026
+  magic = K2TAXDAT
+  node_count = 62382
+  name_data_len = 1564152
+  rank_data_len = 450
+  smallest b with 2^b >= node_count = 16
+  max external_id = 3899443

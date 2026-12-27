@@ -1,0 +1,25 @@
+# labhost 2026-12-22 Verilator 5.020, prims_vl.v, tb_net_batch: build002's km_top netlist alone, port only (sim)
+stress_hmp: perfp_hmp --first 1024 --batch 256 --trace both +lat=40 +bp=300 +gap=200 +ooo=1 +rgap=200 +arjit=300 +seed=1
+DONE tb_net_batch 8 batches, 26899 cycles, 0 X
+JUDGE OK perfp_hmp/db: 8 batches, 2048 fragments, 12522 lookups expected, 0 batches wrong; ENG_CYC [1415, 4187, 1448, 4126, 1475, 4109]
+hmp4k: perfp_hmp --first 4000 --trace 0 +lat=73
+DONE tb_net_batch 1 batches, 19487 cycles, 0 X
+JUDGE OK perfp_hmp/db: 1 batches, 4000 fragments, 24531 lookups expected, 0 batches wrong; ENG_CYC [16492]
+stress_zymo: perfp_zymo --first 1024 --batch 256 --trace both +lat=170 +bp=600 +gap=50 +ooo=1 +rgap=100 +arjit=100 +seed=2
+DONE tb_net_batch 8 batches, 36757 cycles, 0 X
+JUDGE OK perfp_zymo/db: 8 batches, 2048 fragments, 18738 lookups expected, 0 batches wrong; ENG_CYC [2747, 5833, 2256, 5512, 2582, 5523]
+zymo4k: perfp_zymo --first 4000 --trace 0 +lat=170
+DONE tb_net_batch 1 batches, 31333 cycles, 0 X
+JUDGE OK perfp_zymo/db: 1 batches, 4000 fragments, 36608 lookups expected, 0 batches wrong; ENG_CYC [28634]
+hmp10k: perfp_hmp --batch 2048 --trace 0 +lat=170 +ooo=1 +seed=3
+DONE tb_net_batch 5 batches, 54949 cycles, 0 X
+JUDGE OK perfp_hmp/db: 5 batches, 10000 fragments, 60923 lookups expected, 0 batches wrong; ENG_CYC [10090, 10562, 10487, 10648, 9315]
+zymo10k: perfp_zymo --batch 2048 --trace 0 +lat=170 +ooo=1 +seed=4
+DONE tb_net_batch 5 batches, 76938 cycles, 0 X
+JUDGE OK perfp_zymo/db: 5 batches, 10000 fragments, 91006 lookups expected, 0 batches wrong; ENG_CYC [14793, 14815, 15283, 15394, 13102]
+long_probe: directed/long_probe --trace both +lat=73 +bp=900 +seed=5
+DONE tb_net_batch 2 batches, 26117 cycles, 0 X
+JUDGE OK long_probe/db: 2 batches, 1202 fragments, 40900 lookups expected, 0 batches wrong; ENG_CYC [8304, 17061]
+long_trace: directed/long_trace --trace both +lat=73 +bp=970 +seed=6
+DONE tb_net_batch 2 batches, 150395 cycles, 0 X
+JUDGE OK long_trace/db: 2 batches, 1442 fragments, 65216 lookups expected, 0 batches wrong; ENG_CYC [33443, 116200]

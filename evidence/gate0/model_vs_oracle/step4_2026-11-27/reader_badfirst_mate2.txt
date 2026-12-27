@@ -1,0 +1,18 @@
+# compare_oracle reader_badfirst_mate2
+started 2026-11-27T03:01:33Z
+oracle check:
+ORACLE kraken2 Kraken version 2.17.1 /opt/kraken2-2.17.2/classify sha256=ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce
+ecf96c81d8928c0a4a7478fc77c0fadbc52f2bea92cc04d9bd903beb3f7ff3a9  /opt/kraken2-2.17.2/kraken2
+0ff617302e4c94d70e3ae89fccf48686cd33a3cf092fd08107ca821040a0f520  /opt/kraken2-2.17.2/kraken2-build
+ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce  /opt/kraken2-2.17.2/classify
+
+oracle --threads 1: bash /path/to/readracer/sw/oracle.sh run -- --db /path/to/readracer/data/index_small/db --threads 1 --minimum-hit-groups 2 --output /path/to/readracer/data/model_out/compare/reader_badfirst_mate2/oracle_t1.txt --paired /path/to/readracer/ref/tests/data/goodpair.fq /path/to/readracer/ref/tests/data/badfirst.fq
+  start 2026-11-27T03:01:33Z
+  end 2026-11-27T03:01:33Z exit 0 wall_s 0.2
+  no output file written (no block read): taken as empty
+model: batch.classify_file(db=/path/to/readracer/data/index_small/db, paths=['/path/to/readracer/ref/tests/data/goodpair.fq', '/path/to/readracer/ref/tests/data/badfirst.fq'], Params(), paired=True)
+  start 2026-11-27T03:01:33Z
+  end 2026-11-27T03:01:33Z wall_s 0.0
+
+MODEL == ORACLE (0 lines, sha256 e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855)
+finished 2026-11-27T03:01:33Z

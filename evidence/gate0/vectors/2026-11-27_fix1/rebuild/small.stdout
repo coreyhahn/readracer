@@ -1,0 +1,6 @@
+ad74d52b8c7a1387f37dd3f3ef9353beaade4314745030b9d1960b9a64d891d8  data/synth_rebuild/small/inputs/library.fna
+882db590eb71a1abb4f570b57280117bc03b272c34934f301f931f96281b0066  data/synth_rebuild/small/inputs/taxonomy/names.dmp
+8b651002aed353ca3a38a8684e48e82071a22c9ffa2236457a5a7004bf48a756  data/synth_rebuild/small/inputs/taxonomy/nodes.dmp
+small: build log evidence/gate0/vectors/2026-11-27_fix1/rebuild/small.build.log
+small: capacity 72411 (predicted 72411), hash.k2d 289676 B, minimum_acceptable_hash 0 (predicted 0)
+small: occupied cells predicted by the replay 41314, built 41314, IDENTICAL; layout classes of the built table {'wrap': 1, 'ov3': 1, 'ov0': 19, 'ov1': 6, 'ov2': 4}

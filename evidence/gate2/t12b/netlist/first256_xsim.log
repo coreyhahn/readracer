@@ -1,0 +1,29 @@
+# labhost 2026-12-22T13:15:10 xsim (Vivado 2024.2, unisims), tb_net_batch, first 256 pairs of hmp_mock_100k paired against index_main, 250 MHz clock (sim)
+== netlist build001 (km_hash of c922bd51), read latency 73 cycles; CARD = the card's session p1b (silicon)
+BATCH 0 (first 0, 256 fragments, trace 1) WRONG: 1542 words, want 3905; 254 wrong CALLs; LOOKUPS [406, 356, 383, 352] want [390, 363, 367, 402]; LINES [546, 472, 531, 476] want [395, 371, 373, 406]; STATUS 0x2
+   first wrong word 0: fragment 0 (perf_hmp_000000): got 0000004300000000 want 0000000300000000
+JUDGE WRONG perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 1 batches wrong; ENG_CYC [1939]
+CARD: 219 of 256 CALLs equal to this run's; right CALLs: card 2, this run 2
+CARD: CALLs with a taxon or a hit group: card 37, this run 2, in both 1, equal in both 1 (chance: 0.09 on average, 2 at most, over all shifts of the fragment order)
+CARD LOOKUPS: card [421, 376, 397, 372] this run [406, 356, 383, 352]
+CARD LINES: card [554, 489, 543, 500] this run [546, 472, 531, 476]
+CARD PROBE_HWM: card [64, 64, 64, 64] this run [51, 46, 56, 49]
+CARD ENG_CYC: card 2766 this run 1939
+CARD AR_STALL: card [0, 0, 0, 0] this run [0, 0, 0, 0]
+CARD INFLIGHT: card [97274, 66250, 84807, 59979] this run [39858, 34456, 38763, 34748]
+== netlist build001 (km_hash of c922bd51), read latency 170 cycles; CARD = the card's session p1b (silicon)
+BATCH 0 (first 0, 256 fragments, trace 1) WRONG: 1648 words, want 3905; 254 wrong CALLs; LOOKUPS [391, 337, 412, 381] want [390, 363, 367, 402]; LINES [502, 427, 549, 516] want [395, 371, 373, 406]; STATUS 0x2
+   first wrong word 0: fragment 0 (perf_hmp_000000): got 0000004300000000 want 0000000300000000
+JUDGE WRONG perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 1 batches wrong; ENG_CYC [2741]
+CARD: 197 of 256 CALLs equal to this run's; right CALLs: card 2, this run 2
+CARD: CALLs with a taxon or a hit group: card 37, this run 40, in both 12, equal in both 6 (chance: 2.37 on average, 11 at most, over all shifts of the fragment order)
+CARD LOOKUPS: card [421, 376, 397, 372] this run [391, 337, 412, 381]
+CARD LINES: card [554, 489, 543, 500] this run [502, 427, 549, 516]
+CARD PROBE_HWM: card [64, 64, 64, 64] this run [64, 64, 64, 64]
+CARD ENG_CYC: card 2766 this run 2741
+CARD AR_STALL: card [0, 0, 0, 0] this run [0, 0, 0, 0]
+CARD INFLIGHT: card [97274, 66250, 84807, 59979] this run [85340, 72590, 93330, 87720]
+== netlist build002 (13030e34), read latency 73 cycles
+JUDGE OK perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 0 batches wrong; ENG_CYC [4240]
+== netlist build002 (13030e34), read latency 170 cycles
+JUDGE OK perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 0 batches wrong; ENG_CYC [4531]

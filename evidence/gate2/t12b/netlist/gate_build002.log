@@ -1,0 +1,35 @@
+# labhost 2026-12-22T13:20:42 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ef93144c
+59663dde888cb190ef9187ed388f8008f3bce2c0a37d3b65ba2fa239cc68be3e  synth/out_build002/proj/kmer.gen/sources_1/bd/bd/ip/bd_kmer_0_0/bd_kmer_0_0_sim_netlist.v
+7a244f2603f648b95ebd38a24b47cebec2c4d105876ec7ab447be61c028c28af  synth/out_build002/proj/kmer.gen/sources_1/bd/bd/ip/bd_kbuf_0_0/bd_kbuf_0_0_sim_netlist.v
+RAMS OK
+OK sets
+    DEDUP 468 modules -> 172, 3445312 lines -> 1569219
+    verilate 354.47 s, 9579248 KB
+    compile 321.87 s, 815112 KB
+    OK dir_malformed_mix: PASS tb_km_top dir malformed_mix 31 fragments x 2 (TRACE 1 under M3 with 30 % back-pressure, TRACE 0 under M1; STATUS errors 00000000; 1962 lookups, max cells 27) | SHADOW km_top: 6828 cycles, 2030 payloa
+    OK edge_m0: PASS tb_km_top NL16 edge M0 70 cases x 1 seeds x 4 batchings (NV 8, NHM 4; 16 batches, 280 fragments, 1644 record words, 4504 lookups, 5102 engine cycles) | SHADOW km_top: 10599 cycles, 3936 payload comparisons, 0 
+    OK layout_m2: PASS tb_km_top NL16 layout M2 30 cases x 1 seeds x 4 batchings (NV 8, NHM 4; 8 batches, 120 fragments, 424 record words, 3356 lookups, 9298 engine cycles) | SHADOW km_top: 12248 cycles, 3290 payload comparisons, 
+    OK dir_probe_overrun: PASS tb_km_top dir probe_overrun 30 fragments x 2 (TRACE 1 under M3 with 30 % back-pressure, TRACE 0 under M1; STATUS errors 00000000; 1678 lookups, max cells 28) | SHADOW km_top: 5237 cycles, 1606 payloa
+    OK paired_m3: PASS tb_km_top NL16 paired M3 62 cases x 1 seeds x 4 batchings (NV 8, NHM 4; 8 batches, 248 fragments, 2612 record words, 11252 lookups, 20665 engine cycles) | SHADOW km_top: 23557 cycles, 10200 payload compariso
+    OK dir_csr: PASS tb_km_top dir csr (MAGIC VERSION SCRATCH strobes, 9 unmapped reads, UPTIME, C strobes, NODE_COUNT / S_c refused and limits, BASE low bits, TAX_ADDR auto-increment, CFG_ERR cleared by GO; 40 fragments; 86 AXI-L
+    OK dir_two_batches: PASS tb_km_top dir two_batches 120 + 120 fragments (batch 1: early tlast, SLVERR line, 22 refused writes while BUSY; batch 2: STATUS DONE only, counters of batch 2 only, read_index from 0, GO_COUNT 2, shell
+    OK dir_taxon_err: PASS tb_km_top dir taxon_err 240 fragments x 2 (TRACE 1 under M3 with 30 % back-pressure, TRACE 0 under M1; STATUS errors 00000008; 18890 lookups, max cells 34) | SHADOW km_top: 28586 cycles, 15217 payload co
+    OK dir_depth_err: PASS tb_km_top dir depth_err 240 fragments x 2 (TRACE 1 under M3 with 30 % back-pressure, TRACE 0 under M1; STATUS errors 00000010; 18890 lookups, max cells 34) | SHADOW km_top: 29575 cycles, 15354 payload co
+    OK real_m3: PASS tb_km_top NL16 real M3 300 cases x 1 seeds x 4 batchings (NV 8, NHM 4; 8 batches, 1200 fragments, 11332 record words, 9036 lookups, 40825 engine cycles) | SHADOW km_top: 44556 cycles, 13118 payload comparisons
+    OK dir_abort_hold: PASS tb_km_top dir abort_hold (6 ABORTs with the output not ready, 0-4 cycles after the first beat was offered and once the slice was full, 104 cycles after it: each held beat stable until taken, 6 closing b
+    OK synth_m1: PASS tb_km_top NL16 synth M1 240 cases x 1 seeds x 4 batchings (NV 8, NHM 4; 8 batches, 960 fragments, 8232 record words, 37780 lookups, 70963 engine cycles) | SHADOW km_top: 73910 cycles, 28575 payload comparison
+    OK dir_abort_drain: PASS tb_km_top dir abort_drain (4 ABORTs, 40 input beats taken and dropped during each, with 0 and 30 % bubbles; the next 240-fragment batch bit-exact) | SHADOW km_top: 49704 cycles, 32525 payload compariso
+OK batch
+    PREP perfp_hmp/db: 256 fragments, 1 batches, 896 beats, 360 parents
+    DEDUP 468 modules -> 172, 3445312 lines -> 1569219
+    verilate 352.03 s, 8999212 KB
+    compile 345.47 s, 1232940 KB
+    JUDGE OK perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 0 batches wrong; ENG_CYC [4240]
+    JUDGE OK perfp_hmp/db: 1 batches, 256 fragments, 1522 lookups expected, 0 batches wrong; ENG_CYC [4531]
+OK buf
+    DEDUP 10 modules -> 10, 70098 lines -> 66776
+    PASS tb_km_buf 14 cases, 500 aborts, 2897 flushes, 6282494 cycles
+    SHADOW km_buf: 6282494 cycles, 3439396 payload comparisons, 0 differences
+    BUF NETLIST OK 1/1 seeds
+NETLIST_GATE OK rams sets batch buf 1117 s
+exit 0

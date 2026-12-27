@@ -1,0 +1,515 @@
+# kmer Gate 0 Task 1 fetch log, host labhost, under agentctl run --group fpga. Curl progress meters removed; nothing else edited.
+# df before the first run (2026-11-26T15:55Z):
+fileserver (sizes removed) <lab path>
+# Runs: 1 first attempt (single connection; ENA served ~60 KB/s; killed 2026-11-26T16:01Z after index-small was done);
+#   2 parallel-range version, stopped 16:21Z (a failed range lost its bytes); 3 index-main (S3) alone; 4 the final script, all targets;
+#   5/6 the same script restricted to zymo_mock / hmp_mock mate 2 (run in parallel to use ENA per-connection throttling);
+#   7 second full run, idempotence check; 8 wrong-pin check (scratch copy, one pin altered).
+
+##### fetch_run1.log
+[2026-11-26T15:55:11Z] fetch_data.sh all, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T15:55:11Z] download https://genome-idx.s3.amazonaws.com/kraken/k2_viral_20261022.tar.gz
+[2026-11-26T15:55:38Z] size ok: k2_viral_20261022.tar.gz 589941425 bytes
+UNPINNED: PIN_INDEX_SMALL = "1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4"  (k2_viral_20261022.tar.gz)
+1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4  k2_viral_20261022.tar.gz
+[2026-11-26T15:55:43Z] list k2_viral_20261022.tar.gz
+[2026-11-26T15:55:55Z] extract k2_viral_20261022.tar.gz
+[2026-11-26T15:56:30Z] publisher md5 check of extracted files in /path/to/readracer/data/index_small/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+cd5d0098435cc14c412e19d973890be945f8d529216cbe5e84da0defdd5b9c4c  ./hash.k2d
+2d7784eff6270bf20ab74c9b29a25e9a0cbcfdfe7bda9885809051003f65e233  ./opts.k2d
+661300e794c023c19802e4ceb8d993ce2b8cd54c8873d8b70a18d42d7a870d3e  ./taxo.k2d
+-rw-r--r-- 1 user user 664451688 Oct 21 15:34 /path/to/readracer/data/index_small/db/hash.k2d
+-rw-r--r-- 1 user user        64 Oct 21 15:34 /path/to/readracer/data/index_small/db/opts.k2d
+-rw-r--r-- 1 user user   2587055 Oct 21 15:32 /path/to/readracer/data/index_small/db/taxo.k2d
+[2026-11-26T15:56:36Z] download https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR282/007/SRR2822457/SRR2822457_1.fastq.gz
+
+##### fetch_run2.log
+[2026-11-26T16:02:18Z] fetch_data.sh all, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T16:02:18Z] size ok: k2_viral_20261022.tar.gz 589941425 bytes
+UNPINNED: PIN_INDEX_SMALL = "1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4"  (k2_viral_20261022.tar.gz)
+1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4  k2_viral_20261022.tar.gz
+[2026-11-26T16:02:22Z] publisher md5 check of extracted files in /path/to/readracer/data/index_small/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+cd5d0098435cc14c412e19d973890be945f8d529216cbe5e84da0defdd5b9c4c  ./hash.k2d
+2d7784eff6270bf20ab74c9b29a25e9a0cbcfdfe7bda9885809051003f65e233  ./opts.k2d
+661300e794c023c19802e4ceb8d993ce2b8cd54c8873d8b70a18d42d7a870d3e  ./taxo.k2d
+-rw-r--r-- 1 user user 664451688 Oct 21 15:34 /path/to/readracer/data/index_small/db/hash.k2d
+-rw-r--r-- 1 user user        64 Oct 21 15:34 /path/to/readracer/data/index_small/db/opts.k2d
+-rw-r--r-- 1 user user   2587055 Oct 21 15:32 /path/to/readracer/data/index_small/db/taxo.k2d
+[2026-11-26T16:02:27Z] download https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR282/007/SRR2822457/SRR2822457_1.fastq.gz
+curl: (18) transfer closed with 98903930 bytes remaining to read
+curl: (18) transfer closed with 98963773 bytes remaining to read
+curl: (18) transfer closed with 95987773 bytes remaining to read
+curl: (18) transfer closed with 98876625 bytes remaining to read
+curl: (18) transfer closed with 96035773 bytes remaining to read
+curl: (18) transfer closed with 77811773 bytes remaining to read
+curl: (18) transfer closed with 78091773 bytes remaining to read
+curl: (18) transfer closed with 75403773 bytes remaining to read
+curl: (18) transfer closed with 79739765 bytes remaining to read
+curl: (18) transfer closed with 43715775 bytes remaining to read
+curl: (18) transfer closed with 51870385 bytes remaining to read
+curl: (18) transfer closed with 41019774 bytes remaining to read
+[2026-11-26T16:20:35Z] range retry round 1
+curl: (18) transfer closed with 101315775 bytes remaining to read
+curl: (18) transfer closed with 103835773 bytes remaining to read
+curl: (18) transfer closed with 102275764 bytes remaining to read
+curl: (18) transfer closed with 104571773 bytes remaining to read
+Terminated
+Terminated
+Terminated
+Terminated
+Terminated
+Terminated
+Terminated
+Terminated
+
+##### fetch_run3_main.log
+[2026-11-26T16:06:30Z] fetch_data.sh index-main, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T16:06:30Z] download https://genome-idx.s3.amazonaws.com/kraken/k2_standard_16_GB_20261022.tar.gz
+[2026-11-26T16:11:13Z] size ok: k2_standard_16_GB_20261022.tar.gz 11989783342 bytes
+UNPINNED: PIN_INDEX_MAIN = "c8b478527d6da6e57766c4ebb7d4ababa49f5e4faa6d2c7ee58364e6aa7b1657"  (k2_standard_16_GB_20261022.tar.gz)
+c8b478527d6da6e57766c4ebb7d4ababa49f5e4faa6d2c7ee58364e6aa7b1657  k2_standard_16_GB_20261022.tar.gz
+[2026-11-26T16:12:31Z] list k2_standard_16_GB_20261022.tar.gz
+[2026-11-26T16:16:06Z] extract k2_standard_16_GB_20261022.tar.gz
+[2026-11-26T16:21:14Z] publisher md5 check of extracted files in /path/to/readracer/data/index_main/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+5ad463b2aa9d197f0981eb6b5bb96f1130cf89b34ebe8495bee3f75c17742a79  ./hash.k2d
+983a6a5e10b38378c9936cf9e7c95aa368dc0621ab899ce67c96649fff2c5d59  ./opts.k2d
+cf96589f46d094b5930ae010e8d0d509830f723ba9da3f3fcd4ea7da4f226d64  ./taxo.k2d
+-rw-r--r-- 1 user user 16000000032 Oct 22 12:24 /path/to/readracer/data/index_main/db/hash.k2d
+-rw-r--r-- 1 user user          64 Oct 22 12:24 /path/to/readracer/data/index_main/db/opts.k2d
+-rw-r--r-- 1 user user     5058026 Oct 22 07:38 /path/to/readracer/data/index_main/db/taxo.k2d
+fileserver (sizes removed) <lab path>
+[2026-11-26T16:23:29Z] done: index-main
+
+##### fetch_run4.log
+[2026-11-26T16:26:01Z] fetch_data.sh all, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T16:26:01Z] size ok: k2_viral_20261022.tar.gz 589941425 bytes
+UNPINNED: PIN_INDEX_SMALL = "1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4"  (k2_viral_20261022.tar.gz)
+1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4  k2_viral_20261022.tar.gz
+[2026-11-26T16:26:04Z] publisher md5 check of extracted files in /path/to/readracer/data/index_small/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+cd5d0098435cc14c412e19d973890be945f8d529216cbe5e84da0defdd5b9c4c  ./hash.k2d
+2d7784eff6270bf20ab74c9b29a25e9a0cbcfdfe7bda9885809051003f65e233  ./opts.k2d
+661300e794c023c19802e4ceb8d993ce2b8cd54c8873d8b70a18d42d7a870d3e  ./taxo.k2d
+-rw-r--r-- 1 user user 664451688 Oct 21 15:34 /path/to/readracer/data/index_small/db/hash.k2d
+-rw-r--r-- 1 user user        64 Oct 21 15:34 /path/to/readracer/data/index_small/db/opts.k2d
+-rw-r--r-- 1 user user   2587055 Oct 21 15:32 /path/to/readracer/data/index_small/db/taxo.k2d
+[2026-11-26T16:26:08Z] download https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR282/007/SRR2822457/SRR2822457_1.fastq.gz
+curl: (18) transfer closed with 100501370 bytes remaining to read
+curl: (18) transfer closed with 96701309 bytes remaining to read
+curl: (18) transfer closed with 99160957 bytes remaining to read
+curl: (18) transfer closed with 96195580 bytes remaining to read
+curl: (18) transfer closed with 99912125 bytes remaining to read
+curl: (18) transfer closed with 97260097 bytes remaining to read
+curl: (18) transfer closed with 102044093 bytes remaining to read
+curl: (18) transfer closed with 98237629 bytes remaining to read
+curl: (18) transfer closed with 89624573 bytes remaining to read
+curl: (18) transfer closed with 87980086 bytes remaining to read
+curl: (18) transfer closed with 76550845 bytes remaining to read
+curl: (18) transfer closed with 71355579 bytes remaining to read
+[2026-11-26T16:38:58Z] range retry round 1
+curl: (7) Failed to connect to ftp.sra.ebi.ac.uk port 443 after 118 ms: Couldn't connect to server
+curl: c(7c)u ruFlra:li :l( e7(d)7  )Ft aoFi alcieoldne ndte oct toc  otcnoon nefnctetpc .tts ort aof. tefpbt.ips..rasacr..aeu.bkei b.piao.cra.tcu .k4u 4kp3 o praotfr tt4e 4r43 4 13a1 f9at femtrse :r1  2C14o2 u4ml sdm:ns ':Ct o Cucoloudnlnnd'entc' ttc  otcnoon nesnceetrc vtte ort 
+os esrevrevre
+r
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_1.fastq.gz.part.8.new: No such file or directory
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_1.fastq.gz.part.9.newcat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_1.fastq.gz.part.11.newcat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_1.fastq.gz.part.10.new: No such file or directory
+: No such file or directory: No such file or directory
+[2026-11-26T17:04:56Z] range retry round 2
+[2026-11-26T17:17:45Z] size ok: SRR2822457_1.fastq.gz 1319177425 bytes
+[2026-11-26T17:17:49Z] publisher md5 ok: SRR2822457_1.fastq.gz 52699a2299a732240aa9c06158bc4177
+UNPINNED: PIN_HMP_1 = "655db6d7412f3e875e6dd010ec06c629f10f9f63386296ba310e37abdfe8ec7c"  (SRR2822457_1.fastq.gz)
+655db6d7412f3e875e6dd010ec06c629f10f9f63386296ba310e37abdfe8ec7c  SRR2822457_1.fastq.gz
+[2026-11-26T17:17:55Z] size ok: SRR2822457_2.fastq.gz 1389618323 bytes
+[2026-11-26T17:17:58Z] publisher md5 ok: SRR2822457_2.fastq.gz c9bf804dae4f067dccdfa628bed00197
+UNPINNED: PIN_HMP_2 = "0b0d3721dedd9e32ac0b1f9e72b207bd60c1aa5be5a6f1df751c077553720901"  (SRR2822457_2.fastq.gz)
+0b0d3721dedd9e32ac0b1f9e72b207bd60c1aa5be5a6f1df751c077553720901  SRR2822457_2.fastq.gz
+[2026-11-26T17:18:06Z] cut first 1000000 records of hmp_mock mate 1
+UNPINNED: PIN_HMP_CUT_1 = "53be1b78b44b7198da8bbc22b119fc16da1636bc9c0ab91373cea2654b23dce9"  (hmp_mock_1000000_1.fastq)
+53be1b78b44b7198da8bbc22b119fc16da1636bc9c0ab91373cea2654b23dce9  hmp_mock_1000000_1.fastq
+[2026-11-26T17:18:12Z] cut first 1000000 records of hmp_mock mate 2
+UNPINNED: PIN_HMP_CUT_2 = "089c5ea385e3d13ce261c08734f75f5ec95683f5d9156ac6c07b678c0aeea2ed"  (hmp_mock_1000000_2.fastq)
+089c5ea385e3d13ce261c08734f75f5ec95683f5d9156ac6c07b678c0aeea2ed  hmp_mock_1000000_2.fastq
+[2026-11-26T17:18:18Z] size ok: ERR10162502_1.fastq.gz 603779379 bytes
+[2026-11-26T17:18:19Z] publisher md5 ok: ERR10162502_1.fastq.gz 2866275cf0650df62f3cde5d6a0998e5
+UNPINNED: PIN_ZYMO_1 = "2d1e0ef1b7afc54e04eae02546405a2f166b17de39aa905dc5dd662a7ff88942"  (ERR10162502_1.fastq.gz)
+2d1e0ef1b7afc54e04eae02546405a2f166b17de39aa905dc5dd662a7ff88942  ERR10162502_1.fastq.gz
+[2026-11-26T17:18:22Z] size ok: ERR10162502_2.fastq.gz 617033598 bytes
+[2026-11-26T17:18:24Z] publisher md5 ok: ERR10162502_2.fastq.gz ddc144c7aeff2c12204dab5b727f2712
+UNPINNED: PIN_ZYMO_2 = "4d34022fb60c8a6f9f948aa1803ab8769a875593d821a50237521aee59fdfdb9"  (ERR10162502_2.fastq.gz)
+4d34022fb60c8a6f9f948aa1803ab8769a875593d821a50237521aee59fdfdb9  ERR10162502_2.fastq.gz
+UNPINNED: PIN_ZYMO_CUT_1 = "bb087cb4a2ad7982f0254722798ff80ca693f781924c2a5b1ed6d98d995e0de8"  (zymo_mock_1000000_1.fastq)
+bb087cb4a2ad7982f0254722798ff80ca693f781924c2a5b1ed6d98d995e0de8  zymo_mock_1000000_1.fastq
+UNPINNED: PIN_ZYMO_CUT_2 = "1a023b5552432a106c1515247b66b4d1788fa6a8ca7e889a29b475113d0aa6c8"  (zymo_mock_1000000_2.fastq)
+1a023b5552432a106c1515247b66b4d1788fa6a8ca7e889a29b475113d0aa6c8  zymo_mock_1000000_2.fastq
+[2026-11-26T17:18:30Z] size ok: k2_standard_16_GB_20261022.tar.gz 11989783342 bytes
+UNPINNED: PIN_INDEX_MAIN = "c8b478527d6da6e57766c4ebb7d4ababa49f5e4faa6d2c7ee58364e6aa7b1657"  (k2_standard_16_GB_20261022.tar.gz)
+c8b478527d6da6e57766c4ebb7d4ababa49f5e4faa6d2c7ee58364e6aa7b1657  k2_standard_16_GB_20261022.tar.gz
+[2026-11-26T17:19:16Z] publisher md5 check of extracted files in /path/to/readracer/data/index_main/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+5ad463b2aa9d197f0981eb6b5bb96f1130cf89b34ebe8495bee3f75c17742a79  ./hash.k2d
+983a6a5e10b38378c9936cf9e7c95aa368dc0621ab899ce67c96649fff2c5d59  ./opts.k2d
+cf96589f46d094b5930ae010e8d0d509830f723ba9da3f3fcd4ea7da4f226d64  ./taxo.k2d
+-rw-r--r-- 1 user user 16000000032 Oct 22 12:24 /path/to/readracer/data/index_main/db/hash.k2d
+-rw-r--r-- 1 user user          64 Oct 22 12:24 /path/to/readracer/data/index_main/db/opts.k2d
+-rw-r--r-- 1 user user     5058026 Oct 22 07:38 /path/to/readracer/data/index_main/db/taxo.k2d
+fileserver (sizes removed) <lab path>
+[2026-11-26T17:20:57Z] done: all
+
+##### fetch_run5_zymo.log
+[2026-11-26T16:27:45Z] fetch_data.sh reads, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T16:27:45Z] download https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR101/002/ERR10162502/ERR10162502_1.fastq.gz
+curl: (18) transfer closed with 45563267 bytes remaining to read
+curl: (18) transfer closed with 46388461 bytes remaining to read
+curl: (18) transfer closed with 46451258 bytes remaining to read
+curl: (18) transfer closed with 45483267 bytes remaining to read
+curl: (18) transfer closed with 44867258 bytes remaining to read
+curl: (18) transfer closed with 45827267 bytes remaining to read
+curl: (18) transfer closed with 45403267 bytes remaining to read
+curl: (18) transfer closed with 45277815 bytes remaining to read
+[2026-11-26T16:38:39Z] range retry round 1
+[2026-11-26T16:50:14Z] size ok: ERR10162502_1.fastq.gz 603779379 bytes
+[2026-11-26T16:50:16Z] publisher md5 ok: ERR10162502_1.fastq.gz 2866275cf0650df62f3cde5d6a0998e5
+UNPINNED: PIN_ZYMO_1 = "2d1e0ef1b7afc54e04eae02546405a2f166b17de39aa905dc5dd662a7ff88942"  (ERR10162502_1.fastq.gz)
+2d1e0ef1b7afc54e04eae02546405a2f166b17de39aa905dc5dd662a7ff88942  ERR10162502_1.fastq.gz
+[2026-11-26T16:50:19Z] download https://ftp.sra.ebi.ac.uk/vol1/fastq/ERR101/002/ERR10162502/ERR10162502_2.fastq.gz
+curl: (18) transfer closed with 44227785 bytes remaining to read
+curl: (18) transfer closed with 42659785 bytes remaining to read
+curl: (18) transfer closed with 41459776 bytes remaining to read
+curl: (18) transfer closed with 40579785 bytes remaining to read
+curl: (18) transfer closed with 44371785 bytes remaining to read
+curl: (18) transfer closed with 43859784 bytes remaining to read
+curl: (18) transfer closed with 40219785 bytes remaining to read
+curl: (18) transfer closed with 41859785 bytes remaining to read
+curl: (18) transfer closed with 41403785 bytes remaining to read
+curl: (18) transfer closed with 41381758 bytes remaining to read
+curl: (18) transfer closed with 41067785 bytes remaining to read
+curl: (18) transfer closed with 36443785 bytes remaining to read
+[2026-11-26T16:55:06Z] range retry round 1
+curl: (18) transfer closed with 36334561 bytes remaining to read
+curl: (18) transfer closed with 31868473 bytes remaining to read
+curl: (18) transfer closed with 23892103 bytes remaining to read
+curl: (18) transfer closed with 33668101 bytes remaining to read
+curl: (18) transfer closed with 30868103 bytes remaining to read
+curl: (18) transfer closed with 37076103 bytes remaining to read
+curl: (18) transfer closed with 30348091 bytes remaining to read
+curl: (18) transfer closed with 32150076 bytes remaining to read
+curl: (18) transfer closed with 30724103 bytes remaining to read
+curl: (18) transfer closed with 36076103 bytes remaining to read
+curl: (18) transfer closed with 30620103 bytes remaining to read
+curl: (18) transfer closed with 32341623 bytes remaining to read
+[2026-11-26T16:58:29Z] range retry round 2
+curl: (52) Empty reply from server
+cat: /path/to/readracer/data/reads/zymo_mock/ERR10162502_2.fastq.gz.part.8.new: No such file or directory
+curl: (18) transfer closed with 30108248 bytes remaining to read
+curl: (18) transfer closed with 29679486 bytes remaining to read
+curl: (18) transfer closed with 35308421 bytes remaining to read
+curl: (18) transfer closed with 28037941 bytes remaining to read
+curl: (18) transfer closed with 19420407 bytes remaining to read
+curl: (18) transfer closed with 19540418 bytes remaining to read
+curl: (18) transfer closed with 4292877 bytes remaining to read
+curl: (18) transfer closed with 400353 bytes remaining to read
+[2026-11-26T17:03:42Z] range retry round 3
+curl: (18) transfer closed with 1221270 bytes remaining to read
+curl: (18) transfer closed with 10532421 bytes remaining to read
+curl: (18) transfer closed with 24799170 bytes remaining to read
+curl: (18) transfer closed with 9296472 bytes remaining to read
+[2026-11-26T17:09:04Z] range retry round 4
+[2026-11-26T17:10:44Z] size ok: ERR10162502_2.fastq.gz 617033598 bytes
+[2026-11-26T17:10:46Z] publisher md5 ok: ERR10162502_2.fastq.gz ddc144c7aeff2c12204dab5b727f2712
+UNPINNED: PIN_ZYMO_2 = "4d34022fb60c8a6f9f948aa1803ab8769a875593d821a50237521aee59fdfdb9"  (ERR10162502_2.fastq.gz)
+4d34022fb60c8a6f9f948aa1803ab8769a875593d821a50237521aee59fdfdb9  ERR10162502_2.fastq.gz
+[2026-11-26T17:10:49Z] cut first 1000000 records of zymo_mock mate 1
+UNPINNED: PIN_ZYMO_CUT_1 = "bb087cb4a2ad7982f0254722798ff80ca693f781924c2a5b1ed6d98d995e0de8"  (zymo_mock_1000000_1.fastq)
+bb087cb4a2ad7982f0254722798ff80ca693f781924c2a5b1ed6d98d995e0de8  zymo_mock_1000000_1.fastq
+[2026-11-26T17:10:56Z] cut first 1000000 records of zymo_mock mate 2
+UNPINNED: PIN_ZYMO_CUT_2 = "1a023b5552432a106c1515247b66b4d1788fa6a8ca7e889a29b475113d0aa6c8"  (zymo_mock_1000000_2.fastq)
+1a023b5552432a106c1515247b66b4d1788fa6a8ca7e889a29b475113d0aa6c8  zymo_mock_1000000_2.fastq
+fileserver (sizes removed) <lab path>
+[2026-11-26T17:11:02Z] done: reads
+
+##### fetch_run6_hmp2.log
+[2026-11-26T16:31:17Z] fetch_data.sh reads, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T16:31:18Z] download https://ftp.sra.ebi.ac.uk/vol1/fastq/SRR282/007/SRR2822457/SRR2822457_2.fastq.gz
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.0.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.4.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.2.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.5.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.8.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.7.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.11.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.6.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.10.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.3.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.9.new: No such file or directory
+curl: (22) The requested URL returned error: 403
+cat: /path/to/readracer/data/reads/hmp_mock/SRR2822457_2.fastq.gz.part.1.new: No such file or directory
+[2026-11-26T16:31:23Z] range retry round 1
+curl: (18) transfer closed with 106985847 bytes remaining to read
+curl: (18) transfer closed with 99468435 bytes remaining to read
+curl: (18) transfer closed with 99241849 bytes remaining to read
+curl: (18) transfer closed with 11657847 bytes remaining to read
+[2026-11-26T17:02:07Z] range retry round 2
+curl: (18) transfer closed with 6628499 bytes remaining to read
+curl: (18) transfer closed with 70014099 bytes remaining to read
+curl: (18) transfer closed with 68834170 bytes remaining to read
+curl: (18) transfer closed with 65162167 bytes remaining to read
+[2026-11-26T17:07:27Z] range retry round 3
+[2026-11-26T17:14:50Z] size ok: SRR2822457_2.fastq.gz 1389618323 bytes
+[2026-11-26T17:14:54Z] publisher md5 ok: SRR2822457_2.fastq.gz c9bf804dae4f067dccdfa628bed00197
+UNPINNED: PIN_HMP_2 = "0b0d3721dedd9e32ac0b1f9e72b207bd60c1aa5be5a6f1df751c077553720901"  (SRR2822457_2.fastq.gz)
+0b0d3721dedd9e32ac0b1f9e72b207bd60c1aa5be5a6f1df751c077553720901  SRR2822457_2.fastq.gz
+fileserver (sizes removed) <lab path>
+[2026-11-26T17:14:59Z] done: reads
+
+##### fetch_run7_idem.log
+[2026-11-26T17:21:29Z] fetch_data.sh all, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T17:21:29Z] size ok: k2_viral_20261022.tar.gz 589941425 bytes
+1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4  k2_viral_20261022.tar.gz
+[2026-11-26T17:21:33Z] publisher md5 check of extracted files in /path/to/readracer/data/index_small/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+cd5d0098435cc14c412e19d973890be945f8d529216cbe5e84da0defdd5b9c4c  ./hash.k2d
+2d7784eff6270bf20ab74c9b29a25e9a0cbcfdfe7bda9885809051003f65e233  ./opts.k2d
+661300e794c023c19802e4ceb8d993ce2b8cd54c8873d8b70a18d42d7a870d3e  ./taxo.k2d
+-rw-r--r-- 1 user user 664451688 Oct 21 15:34 /path/to/readracer/data/index_small/db/hash.k2d
+-rw-r--r-- 1 user user        64 Oct 21 15:34 /path/to/readracer/data/index_small/db/opts.k2d
+-rw-r--r-- 1 user user   2587055 Oct 21 15:32 /path/to/readracer/data/index_small/db/taxo.k2d
+[2026-11-26T17:21:39Z] size ok: SRR2822457_1.fastq.gz 1319177425 bytes
+[2026-11-26T17:21:42Z] publisher md5 ok: SRR2822457_1.fastq.gz 52699a2299a732240aa9c06158bc4177
+655db6d7412f3e875e6dd010ec06c629f10f9f63386296ba310e37abdfe8ec7c  SRR2822457_1.fastq.gz
+[2026-11-26T17:21:49Z] size ok: SRR2822457_2.fastq.gz 1389618323 bytes
+[2026-11-26T17:21:52Z] publisher md5 ok: SRR2822457_2.fastq.gz c9bf804dae4f067dccdfa628bed00197
+0b0d3721dedd9e32ac0b1f9e72b207bd60c1aa5be5a6f1df751c077553720901  SRR2822457_2.fastq.gz
+53be1b78b44b7198da8bbc22b119fc16da1636bc9c0ab91373cea2654b23dce9  hmp_mock_1000000_1.fastq
+089c5ea385e3d13ce261c08734f75f5ec95683f5d9156ac6c07b678c0aeea2ed  hmp_mock_1000000_2.fastq
+[2026-11-26T17:21:59Z] size ok: ERR10162502_1.fastq.gz 603779379 bytes
+[2026-11-26T17:22:01Z] publisher md5 ok: ERR10162502_1.fastq.gz 2866275cf0650df62f3cde5d6a0998e5
+2d1e0ef1b7afc54e04eae02546405a2f166b17de39aa905dc5dd662a7ff88942  ERR10162502_1.fastq.gz
+[2026-11-26T17:22:04Z] size ok: ERR10162502_2.fastq.gz 617033598 bytes
+[2026-11-26T17:22:06Z] publisher md5 ok: ERR10162502_2.fastq.gz ddc144c7aeff2c12204dab5b727f2712
+4d34022fb60c8a6f9f948aa1803ab8769a875593d821a50237521aee59fdfdb9  ERR10162502_2.fastq.gz
+bb087cb4a2ad7982f0254722798ff80ca693f781924c2a5b1ed6d98d995e0de8  zymo_mock_1000000_1.fastq
+1a023b5552432a106c1515247b66b4d1788fa6a8ca7e889a29b475113d0aa6c8  zymo_mock_1000000_2.fastq
+[2026-11-26T17:22:12Z] size ok: k2_standard_16_GB_20261022.tar.gz 11989783342 bytes
+c8b478527d6da6e57766c4ebb7d4ababa49f5e4faa6d2c7ee58364e6aa7b1657  k2_standard_16_GB_20261022.tar.gz
+[2026-11-26T17:23:04Z] publisher md5 check of extracted files in /path/to/readracer/data/index_main/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+5ad463b2aa9d197f0981eb6b5bb96f1130cf89b34ebe8495bee3f75c17742a79  ./hash.k2d
+983a6a5e10b38378c9936cf9e7c95aa368dc0621ab899ce67c96649fff2c5d59  ./opts.k2d
+cf96589f46d094b5930ae010e8d0d509830f723ba9da3f3fcd4ea7da4f226d64  ./taxo.k2d
+-rw-r--r-- 1 user user 16000000032 Oct 22 12:24 /path/to/readracer/data/index_main/db/hash.k2d
+-rw-r--r-- 1 user user          64 Oct 22 12:24 /path/to/readracer/data/index_main/db/opts.k2d
+-rw-r--r-- 1 user user     5058026 Oct 22 07:38 /path/to/readracer/data/index_main/db/taxo.k2d
+fileserver (sizes removed) <lab path>
+[2026-11-26T17:24:54Z] done: all
+exit=0
+
+##### wrong-pin check (scratch copy of sw/fetch_data.sh with PIN_INDEX_SMALL altered, 2026-11-26T17:21:38Z)
+[2026-11-26T17:21:38Z] fetch_data.sh index-small, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T17:21:38Z] size ok: k2_viral_20261022.tar.gz 589941425 bytes
+ERROR: PIN_INDEX_SMALL: /path/to/readracer/data/index_small/k2_viral_20261022.tar.gz sha256 1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4 differs from pin 0000b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4.
+       The upstream file changed; every downstream number would change.
+       Restore the pinned file or rerun with ALLOW_SHA_CHANGE=1.
+exit=1
+
+##### 8 M-pair cut, fix wave 1 (A6): fetch_data.sh reads, run 1 (the cut is made; its pins were empty and printed as UNPINNED, then written into the script), under agentctl run --group fpga --nice 19
+[2026-11-26T19:28:26Z] fetch_data.sh reads, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T19:28:26Z] size ok: SRR2822457_1.fastq.gz 1319177425 bytes
+[2026-11-26T19:28:30Z] publisher md5 ok: SRR2822457_1.fastq.gz 52699a2299a732240aa9c06158bc4177
+655db6d7412f3e875e6dd010ec06c629f10f9f63386296ba310e37abdfe8ec7c  SRR2822457_1.fastq.gz
+[2026-11-26T19:28:38Z] size ok: SRR2822457_2.fastq.gz 1389618323 bytes
+[2026-11-26T19:28:43Z] publisher md5 ok: SRR2822457_2.fastq.gz c9bf804dae4f067dccdfa628bed00197
+0b0d3721dedd9e32ac0b1f9e72b207bd60c1aa5be5a6f1df751c077553720901  SRR2822457_2.fastq.gz
+53be1b78b44b7198da8bbc22b119fc16da1636bc9c0ab91373cea2654b23dce9  hmp_mock_1000000_1.fastq
+089c5ea385e3d13ce261c08734f75f5ec95683f5d9156ac6c07b678c0aeea2ed  hmp_mock_1000000_2.fastq
+[2026-11-26T19:28:56Z] cut first 8000000 records of hmp_mock mate 1
+UNPINNED: PIN_HMP_CUT8M_1 = "89bb200a918ab0fd3b1743f0e9b4a4fdf0bcf601250ff003b2f4bfa7a2efb11c"  (hmp_mock_8000000_1.fastq)
+89bb200a918ab0fd3b1743f0e9b4a4fdf0bcf601250ff003b2f4bfa7a2efb11c  hmp_mock_8000000_1.fastq
+[2026-11-26T19:30:08Z] cut first 8000000 records of hmp_mock mate 2
+UNPINNED: PIN_HMP_CUT8M_2 = "fceb88873814b9bb5251b7c57705f8c515c5a2505347bb66b119e8d95bd8fae1"  (hmp_mock_8000000_2.fastq)
+fceb88873814b9bb5251b7c57705f8c515c5a2505347bb66b119e8d95bd8fae1  hmp_mock_8000000_2.fastq
+[2026-11-26T19:30:55Z] size ok: ERR10162502_1.fastq.gz 603779379 bytes
+[2026-11-26T19:30:56Z] publisher md5 ok: ERR10162502_1.fastq.gz 2866275cf0650df62f3cde5d6a0998e5
+2d1e0ef1b7afc54e04eae02546405a2f166b17de39aa905dc5dd662a7ff88942  ERR10162502_1.fastq.gz
+[2026-11-26T19:30:58Z] size ok: ERR10162502_2.fastq.gz 617033598 bytes
+[2026-11-26T19:31:00Z] publisher md5 ok: ERR10162502_2.fastq.gz ddc144c7aeff2c12204dab5b727f2712
+4d34022fb60c8a6f9f948aa1803ab8769a875593d821a50237521aee59fdfdb9  ERR10162502_2.fastq.gz
+bb087cb4a2ad7982f0254722798ff80ca693f781924c2a5b1ed6d98d995e0de8  zymo_mock_1000000_1.fastq
+1a023b5552432a106c1515247b66b4d1788fa6a8ca7e889a29b475113d0aa6c8  zymo_mock_1000000_2.fastq
+fileserver (sizes removed) <lab path>
+[2026-11-26T19:31:04Z] done: reads
+exit=0
+
+##### fix wave 1: fetch_data.sh all, run 2 with the 8 M pins filled (idempotence check: nothing downloaded, nothing re-cut; the pins matched), under agentctl
+2026-11-26T19:33:52Z
+[2026-11-26T19:33:52Z] fetch_data.sh all, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T19:33:52Z] size ok: k2_viral_20261022.tar.gz 589941425 bytes
+1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4  k2_viral_20261022.tar.gz
+[2026-11-26T19:33:54Z] publisher md5 check of extracted files in /path/to/readracer/data/index_small/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+cd5d0098435cc14c412e19d973890be945f8d529216cbe5e84da0defdd5b9c4c  ./hash.k2d
+2d7784eff6270bf20ab74c9b29a25e9a0cbcfdfe7bda9885809051003f65e233  ./opts.k2d
+661300e794c023c19802e4ceb8d993ce2b8cd54c8873d8b70a18d42d7a870d3e  ./taxo.k2d
+-rw-r--r-- 1 user user 664451688 Oct 21 15:34 /path/to/readracer/data/index_small/db/hash.k2d
+-rw-r--r-- 1 user user        64 Oct 21 15:34 /path/to/readracer/data/index_small/db/opts.k2d
+-rw-r--r-- 1 user user   2587055 Oct 21 15:32 /path/to/readracer/data/index_small/db/taxo.k2d
+[2026-11-26T19:33:58Z] size ok: SRR2822457_1.fastq.gz 1319177425 bytes
+[2026-11-26T19:34:01Z] publisher md5 ok: SRR2822457_1.fastq.gz 52699a2299a732240aa9c06158bc4177
+655db6d7412f3e875e6dd010ec06c629f10f9f63386296ba310e37abdfe8ec7c  SRR2822457_1.fastq.gz
+[2026-11-26T19:34:05Z] size ok: SRR2822457_2.fastq.gz 1389618323 bytes
+[2026-11-26T19:34:08Z] publisher md5 ok: SRR2822457_2.fastq.gz c9bf804dae4f067dccdfa628bed00197
+0b0d3721dedd9e32ac0b1f9e72b207bd60c1aa5be5a6f1df751c077553720901  SRR2822457_2.fastq.gz
+53be1b78b44b7198da8bbc22b119fc16da1636bc9c0ab91373cea2654b23dce9  hmp_mock_1000000_1.fastq
+089c5ea385e3d13ce261c08734f75f5ec95683f5d9156ac6c07b678c0aeea2ed  hmp_mock_1000000_2.fastq
+89bb200a918ab0fd3b1743f0e9b4a4fdf0bcf601250ff003b2f4bfa7a2efb11c  hmp_mock_8000000_1.fastq
+fceb88873814b9bb5251b7c57705f8c515c5a2505347bb66b119e8d95bd8fae1  hmp_mock_8000000_2.fastq
+[2026-11-26T19:34:30Z] size ok: ERR10162502_1.fastq.gz 603779379 bytes
+[2026-11-26T19:34:32Z] publisher md5 ok: ERR10162502_1.fastq.gz 2866275cf0650df62f3cde5d6a0998e5
+2d1e0ef1b7afc54e04eae02546405a2f166b17de39aa905dc5dd662a7ff88942  ERR10162502_1.fastq.gz
+[2026-11-26T19:34:34Z] size ok: ERR10162502_2.fastq.gz 617033598 bytes
+[2026-11-26T19:34:35Z] publisher md5 ok: ERR10162502_2.fastq.gz ddc144c7aeff2c12204dab5b727f2712
+4d34022fb60c8a6f9f948aa1803ab8769a875593d821a50237521aee59fdfdb9  ERR10162502_2.fastq.gz
+bb087cb4a2ad7982f0254722798ff80ca693f781924c2a5b1ed6d98d995e0de8  zymo_mock_1000000_1.fastq
+1a023b5552432a106c1515247b66b4d1788fa6a8ca7e889a29b475113d0aa6c8  zymo_mock_1000000_2.fastq
+[2026-11-26T19:34:39Z] size ok: k2_standard_16_GB_20261022.tar.gz 11989783342 bytes
+c8b478527d6da6e57766c4ebb7d4ababa49f5e4faa6d2c7ee58364e6aa7b1657  k2_standard_16_GB_20261022.tar.gz
+[2026-11-26T19:35:20Z] publisher md5 check of extracted files in /path/to/readracer/data/index_main/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+5ad463b2aa9d197f0981eb6b5bb96f1130cf89b34ebe8495bee3f75c17742a79  ./hash.k2d
+983a6a5e10b38378c9936cf9e7c95aa368dc0621ab899ce67c96649fff2c5d59  ./opts.k2d
+cf96589f46d094b5930ae010e8d0d509830f723ba9da3f3fcd4ea7da4f226d64  ./taxo.k2d
+-rw-r--r-- 1 user user 16000000032 Oct 22 12:24 /path/to/readracer/data/index_main/db/hash.k2d
+-rw-r--r-- 1 user user          64 Oct 22 12:24 /path/to/readracer/data/index_main/db/opts.k2d
+-rw-r--r-- 1 user user     5058026 Oct 22 07:38 /path/to/readracer/data/index_main/db/taxo.k2d
+fileserver (sizes removed) <lab path>
+[2026-11-26T19:36:52Z] done: all
+exit=0
+
+##### fix wave 1: wrong-pin check on the 8 M pin (scratch copy of sw/fetch_data.sh with PIN_HMP_CUT8M_1 altered to 0000200a...), 2026-11-26T19:37Z
+2026-11-26T19:37:34Z
+[2026-11-26T19:37:34Z] fetch_data.sh reads, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T19:37:34Z] size ok: SRR2822457_1.fastq.gz 1319177425 bytes
+[2026-11-26T19:37:37Z] publisher md5 ok: SRR2822457_1.fastq.gz 52699a2299a732240aa9c06158bc4177
+655db6d7412f3e875e6dd010ec06c629f10f9f63386296ba310e37abdfe8ec7c  SRR2822457_1.fastq.gz
+[2026-11-26T19:37:42Z] size ok: SRR2822457_2.fastq.gz 1389618323 bytes
+[2026-11-26T19:37:45Z] publisher md5 ok: SRR2822457_2.fastq.gz c9bf804dae4f067dccdfa628bed00197
+0b0d3721dedd9e32ac0b1f9e72b207bd60c1aa5be5a6f1df751c077553720901  SRR2822457_2.fastq.gz
+53be1b78b44b7198da8bbc22b119fc16da1636bc9c0ab91373cea2654b23dce9  hmp_mock_1000000_1.fastq
+089c5ea385e3d13ce261c08734f75f5ec95683f5d9156ac6c07b678c0aeea2ed  hmp_mock_1000000_2.fastq
+ERROR: PIN_HMP_CUT8M_1: /path/to/readracer/data/reads/hmp_mock/hmp_mock_8000000_1.fastq sha256 89bb200a918ab0fd3b1743f0e9b4a4fdf0bcf601250ff003b2f4bfa7a2efb11c differs from pin 0000200a918ab0fd3b1743f0e9b4a4fdf0bcf601250ff003b2f4bfa7a2efb11c.
+       The upstream file changed; every downstream number would change.
+       Restore the pinned file or rerun with ALLOW_SHA_CHANGE=1.
+exit=1
+
+##### CORRECTION NOTE appended 2026-11-26T19:42Z (fix wave 1, item B5); the log above is not rewritten
+# The header of this log says run 4 was "the final script, all targets" and runs 5/6 "the same script restricted to zymo_mock / hmp_mock mate 2".
+# What the run logs themselves show: runs 1-6 all print UNPINNED for the pins they computed (run 4: PIN_INDEX_SMALL, PIN_INDEX_MAIN, PIN_HMP_*, PIN_ZYMO_*;
+# run 5: PIN_ZYMO_1/2 and the zymo cuts; run 6: PIN_HMP_2), i.e. they ran a script whose pins were still EMPTY; the pins were written into sw/fetch_data.sh
+# afterwards, and the first run with every pin filled is run 7 (no UNPINNED line). Runs 5 and 6 were helper copies of the script restricted to one set /
+# one mate, run from a scratch directory, not the committed script run with a target. So only run 7 (and the wrong-pin check, a scratch copy of the
+# script with one pin altered) exercised the committed script's pin checks; runs 4-6 exercised its download and cut logic with unpinned values.
+# The files' sha256 values are the ones in downloads.sha256 and were re-verified against the pins by run 7 and by the fix-wave-1 runs appended above.
+
+##### fix wave 1, group B: fetch_data.sh all after the hardening (idempotence, B6 mate-name checks, md5 list sha256, FIRST_DOWNLOAD guard), then a wrong-pin check on a scratch copy (PIN_INDEX_SMALL altered); under agentctl
+2026-11-26T19:44:59Z
+[2026-11-26T19:44:59Z] fetch_data.sh all, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T19:44:59Z] size ok: k2_viral_20261022.tar.gz 589941425 bytes
+1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4  k2_viral_20261022.tar.gz
+[2026-11-26T19:45:01Z] publisher md5 list: d186518a83d9469a06e3c8660d8b329f4af460927d2917d7f9ca14b8d2d449ba  viral.md5
+[2026-11-26T19:45:01Z] publisher md5 check of extracted files in /path/to/readracer/data/index_small/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+cd5d0098435cc14c412e19d973890be945f8d529216cbe5e84da0defdd5b9c4c  ./hash.k2d
+2d7784eff6270bf20ab74c9b29a25e9a0cbcfdfe7bda9885809051003f65e233  ./opts.k2d
+661300e794c023c19802e4ceb8d993ce2b8cd54c8873d8b70a18d42d7a870d3e  ./taxo.k2d
+-rw-r--r-- 1 user user 664451688 Oct 21 15:34 /path/to/readracer/data/index_small/db/hash.k2d
+-rw-r--r-- 1 user user        64 Oct 21 15:34 /path/to/readracer/data/index_small/db/opts.k2d
+-rw-r--r-- 1 user user   2587055 Oct 21 15:32 /path/to/readracer/data/index_small/db/taxo.k2d
+[2026-11-26T19:45:05Z] size ok: SRR2822457_1.fastq.gz 1319177425 bytes
+[2026-11-26T19:45:08Z] publisher md5 ok: SRR2822457_1.fastq.gz 52699a2299a732240aa9c06158bc4177
+655db6d7412f3e875e6dd010ec06c629f10f9f63386296ba310e37abdfe8ec7c  SRR2822457_1.fastq.gz
+[2026-11-26T19:45:13Z] size ok: SRR2822457_2.fastq.gz 1389618323 bytes
+[2026-11-26T19:45:16Z] publisher md5 ok: SRR2822457_2.fastq.gz c9bf804dae4f067dccdfa628bed00197
+0b0d3721dedd9e32ac0b1f9e72b207bd60c1aa5be5a6f1df751c077553720901  SRR2822457_2.fastq.gz
+53be1b78b44b7198da8bbc22b119fc16da1636bc9c0ab91373cea2654b23dce9  hmp_mock_1000000_1.fastq
+089c5ea385e3d13ce261c08734f75f5ec95683f5d9156ac6c07b678c0aeea2ed  hmp_mock_1000000_2.fastq
+[2026-11-26T19:45:24Z] mate names agree record by record: hmp_mock 1000000 records
+89bb200a918ab0fd3b1743f0e9b4a4fdf0bcf601250ff003b2f4bfa7a2efb11c  hmp_mock_8000000_1.fastq
+fceb88873814b9bb5251b7c57705f8c515c5a2505347bb66b119e8d95bd8fae1  hmp_mock_8000000_2.fastq
+[2026-11-26T19:45:56Z] mate names agree record by record: hmp_mock 8000000 records
+[2026-11-26T19:45:56Z] size ok: ERR10162502_1.fastq.gz 603779379 bytes
+[2026-11-26T19:45:57Z] publisher md5 ok: ERR10162502_1.fastq.gz 2866275cf0650df62f3cde5d6a0998e5
+2d1e0ef1b7afc54e04eae02546405a2f166b17de39aa905dc5dd662a7ff88942  ERR10162502_1.fastq.gz
+[2026-11-26T19:45:59Z] size ok: ERR10162502_2.fastq.gz 617033598 bytes
+[2026-11-26T19:46:01Z] publisher md5 ok: ERR10162502_2.fastq.gz ddc144c7aeff2c12204dab5b727f2712
+4d34022fb60c8a6f9f948aa1803ab8769a875593d821a50237521aee59fdfdb9  ERR10162502_2.fastq.gz
+bb087cb4a2ad7982f0254722798ff80ca693f781924c2a5b1ed6d98d995e0de8  zymo_mock_1000000_1.fastq
+1a023b5552432a106c1515247b66b4d1788fa6a8ca7e889a29b475113d0aa6c8  zymo_mock_1000000_2.fastq
+[2026-11-26T19:46:07Z] mate names agree record by record: zymo_mock 1000000 records
+[2026-11-26T19:46:07Z] size ok: k2_standard_16_GB_20261022.tar.gz 11989783342 bytes
+c8b478527d6da6e57766c4ebb7d4ababa49f5e4faa6d2c7ee58364e6aa7b1657  k2_standard_16_GB_20261022.tar.gz
+[2026-11-26T19:46:49Z] publisher md5 list: 15d56163f35a493ad6607a87158a65ef55bf04abd09f2a4cb4c1d04b16d75cea  standard_16_GB.md5
+[2026-11-26T19:46:49Z] publisher md5 check of extracted files in /path/to/readracer/data/index_main/db
+hash.k2d: OK
+opts.k2d: OK
+taxo.k2d: OK
+5ad463b2aa9d197f0981eb6b5bb96f1130cf89b34ebe8495bee3f75c17742a79  ./hash.k2d
+983a6a5e10b38378c9936cf9e7c95aa368dc0621ab899ce67c96649fff2c5d59  ./opts.k2d
+cf96589f46d094b5930ae010e8d0d509830f723ba9da3f3fcd4ea7da4f226d64  ./taxo.k2d
+-rw-r--r-- 1 user user 16000000032 Oct 22 12:24 /path/to/readracer/data/index_main/db/hash.k2d
+-rw-r--r-- 1 user user          64 Oct 22 12:24 /path/to/readracer/data/index_main/db/opts.k2d
+-rw-r--r-- 1 user user     5058026 Oct 22 07:38 /path/to/readracer/data/index_main/db/taxo.k2d
+fileserver (sizes removed) <lab path>
+[2026-11-26T19:48:19Z] done: all
+exit=0
+[2026-11-26T19:48:19Z] fetch_data.sh index-small, DATA=/path/to/readracer/data
+fileserver (sizes removed) <lab path>
+[2026-11-26T19:48:19Z] size ok: k2_viral_20261022.tar.gz 589941425 bytes
+ERROR: PIN_INDEX_SMALL: /path/to/readracer/data/index_small/k2_viral_20261022.tar.gz sha256 1532b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4 differs from pin 0000b484559347bed98c686cb6b0671910f971d358c3873ba184d7ae6778cfa4.
+       The upstream file changed; every downstream number would change.
+       Restore the pinned file or rerun with ALLOW_SHA_CHANGE=1.
+wrongpin_exit=1

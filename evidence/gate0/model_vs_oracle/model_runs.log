@@ -1,0 +1,35 @@
+START odd_fa_small_single 2026-11-26T18:30:10Z load=19.54 27.12 34.01
+DONE odd_fa_small_single 2026-11-26T18:30:11Z load=19.54 27.12 34.01 MODEL path=batch fragments=22 C=14 U=8 escalated=0 wall_s=0.1 fragments_per_s=375.8 sha256=a51e4cf52ccb145dd77169540bc992ed984fda6f20afd6b08a6a54cb8bb33047 out=data/model_out/odd_fa_small_single.txt
+START odd_fq_small_single 2026-11-26T18:30:11Z load=19.54 27.12 34.01
+DONE odd_fq_small_single 2026-11-26T18:30:11Z load=22.70 27.65 34.15 MODEL path=batch fragments=7 C=6 U=1 escalated=0 wall_s=0.1 fragments_per_s=128.7 sha256=baa78bb4f244a1f3d179f1fd98934b5653425b229ed54292e4094c22a9942f3e out=data/model_out/odd_fq_small_single.txt
+START odd_fa_small_paired 2026-11-26T18:30:11Z load=22.70 27.65 34.15
+DONE odd_fa_small_paired 2026-11-26T18:30:11Z load=22.70 27.65 34.15 MODEL path=batch fragments=22 C=17 U=5 escalated=0 wall_s=0.1 fragments_per_s=385.9 sha256=44bccf4aab502893ae7c768f8f9e3152c5e7df515999abb604e9a77d819991de out=data/model_out/odd_fa_small_paired.txt
+START hmp_mock_1000000_small_single 2026-11-26T18:30:11Z load=22.70 27.65 34.15
+DONE hmp_mock_1000000_small_single 2026-11-26T18:31:23Z load=33.30 29.62 34.35 MODEL path=batch fragments=1000000 C=9571 U=990429 escalated=0 wall_s=71.3 fragments_per_s=14030.4 sha256=677c4da9870cbdc6f8858eec52602bf88d6c9b23ab8546acb8c6df1b9f3c6ff9 out=data/model_out/hmp_mock_1000000_small_single.txt
+START hmp_mock_1000000_small_paired 2026-11-26T18:31:23Z load=33.30 29.62 34.35
+DONE hmp_mock_1000000_small_paired 2026-11-26T18:33:36Z load=33.37 31.54 34.46 MODEL path=batch fragments=1000000 C=11839 U=988161 escalated=0 wall_s=132.2 fragments_per_s=7563.1 sha256=b526408fbcab6ad4cde4ef0ca0e2852a60625a71fe39f3b22bc2c21e169c1f29 out=data/model_out/hmp_mock_1000000_small_paired.txt
+START zymo_mock_1000000_small_single 2026-11-26T18:33:36Z load=33.37 31.54 34.46
+DONE zymo_mock_1000000_small_single 2026-11-26T18:35:11Z load=30.85 31.28 34.08 MODEL path=batch fragments=1000000 C=33576 U=966424 escalated=0 wall_s=94.1 fragments_per_s=10628.4 sha256=29877384ad4d254c1788d542e96818ae5ba5231e1dd3c90d7622f58d6d89506a out=data/model_out/zymo_mock_1000000_small_single.txt
+START zymo_mock_1000000_small_paired 2026-11-26T18:35:11Z load=30.85 31.28 34.08
+DONE zymo_mock_1000000_small_paired 2026-11-26T18:38:06Z load=31.49 32.21 34.05 MODEL path=batch fragments=1000000 C=37850 U=962150 escalated=0 wall_s=174.5 fragments_per_s=5731.5 sha256=5839a5edba624d020c4d78b84b4d49678b8b5f4c96d115d8d33a869757bcd473 out=data/model_out/zymo_mock_1000000_small_paired.txt
+START odd_fa_main_single 2026-11-26T18:38:06Z load=31.49 32.21 34.05
+DONE odd_fa_main_single 2026-11-26T18:38:07Z load=31.49 32.21 34.05 MODEL path=batch fragments=22 C=9 U=13 escalated=0 wall_s=0.1 fragments_per_s=268.4 sha256=e267338c9ab0f407358e18767ecc096cf0ddf4c456298150599cc090e93150e0 out=data/model_out/odd_fa_main_single.txt
+START odd_fq_main_single 2026-11-26T18:38:07Z load=31.49 32.21 34.05
+DONE odd_fq_main_single 2026-11-26T18:38:07Z load=31.49 32.21 34.05 MODEL path=batch fragments=7 C=6 U=1 escalated=0 wall_s=0.1 fragments_per_s=92.0 sha256=7f0a025b6eaad1535c5b2d042e2bd3ac3cd5578b1bc93f96796dfee396950004 out=data/model_out/odd_fq_main_single.txt
+START hmp_mock_100000_main_paired 2026-11-26T18:38:07Z load=31.49 32.21 34.05
+DONE hmp_mock_100000_main_paired 2026-11-26T18:38:18Z load=31.11 32.11 33.99 MODEL path=batch fragments=100000 C=96442 U=3558 escalated=0 wall_s=10.4 fragments_per_s=9654.6 sha256=6ad36b17b507669d5a92f87c7c0677135f3bb4b254b23b16f6072c7fbfd27472 out=data/model_out/hmp_mock_100000_main_paired.txt
+START hmp_mock_100000_main_single 2026-11-26T18:38:18Z load=31.11 32.11 33.99
+DONE hmp_mock_100000_main_single 2026-11-26T18:38:24Z load=30.94 32.06 33.96 MODEL path=batch fragments=100000 C=77037 U=22963 escalated=0 wall_s=5.5 fragments_per_s=18329.2 sha256=cce43913e799c7ce8a8e6784e6ff4495c5c42efc499ddb0094503e4b268c0bd9 out=data/model_out/hmp_mock_100000_main_single.txt
+START zymo_mock_100000_main_paired 2026-11-26T18:38:24Z load=30.94 32.06 33.96
+DONE zymo_mock_100000_main_paired 2026-11-26T18:38:37Z load=30.73 31.96 33.90 MODEL path=batch fragments=100000 C=90913 U=9087 escalated=0 wall_s=11.9 fragments_per_s=8414.0 sha256=26e5c6a394ad532c5011e5f98eb0b8495f5fdb2ed249fe6c33e4030fbbb83145 out=data/model_out/zymo_mock_100000_main_paired.txt
+START zymo_mock_100000_main_single 2026-11-26T18:38:37Z load=30.73 31.96 33.90
+DONE zymo_mock_100000_main_single 2026-11-26T18:38:46Z load=30.51 31.89 33.87 MODEL path=batch fragments=100000 C=81464 U=18536 escalated=0 wall_s=7.5 fragments_per_s=13417.6 sha256=4610d3f3343d2848d91f7bf5eb02dd345c72f7355fda7b82aee27b230c6191a2 out=data/model_out/zymo_mock_100000_main_single.txt
+START ref2000_small 2026-11-26T18:38:46Z load=30.51 31.89 33.87
+DONE ref2000_small 2026-11-26T18:38:49Z load=30.87 31.94 33.87 MODEL path=reference fragments=2000 C=83 U=1917 escalated=0 wall_s=2.7 fragments_per_s=746.5 sha256=115ddf37280c9dfda5bc66951c8d4e4c416d0410c24185d6cb9462c2acfd538a out=data/model_out/ref2000_small.txt
+DONE bat2000_small 2026-11-26T18:38:49Z load=30.87 31.94 33.87 MODEL path=batch fragments=2000 C=83 U=1917 escalated=0 wall_s=0.4 fragments_per_s=4929.9 sha256=115ddf37280c9dfda5bc66951c8d4e4c416d0410c24185d6cb9462c2acfd538a out=data/model_out/bat2000_small.txt
+SAME ref2000_small bat2000_small
+START ref2000_main 2026-11-26T18:38:49Z load=30.87 31.94 33.87
+DONE ref2000_main 2026-11-26T18:38:52Z load=30.72 31.89 33.85 MODEL path=reference fragments=2000 C=1864 U=136 escalated=0 wall_s=2.6 fragments_per_s=766.7 sha256=de6a22865ad1932e070225f5dbd8dfba24efb2a1ef558742d1db915db48b7a09 out=data/model_out/ref2000_main.txt
+DONE bat2000_main 2026-11-26T18:38:53Z load=30.72 31.89 33.85 MODEL path=batch fragments=2000 C=1864 U=136 escalated=0 wall_s=0.4 fragments_per_s=5141.3 sha256=de6a22865ad1932e070225f5dbd8dfba24efb2a1ef558742d1db915db48b7a09 out=data/model_out/bat2000_main.txt
+SAME ref2000_main bat2000_main
+ALL DONE 2026-11-26T18:38:53Z

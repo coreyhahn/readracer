@@ -1,0 +1,37 @@
+2026-12-26T15:46:09+00:00 program: /opt/board_tools/program_fpga.sh --expect-sha256 ebe251d9380461677189aa2e3069d9252d85af97e4e8415aa11555558f6c0995 synth/out_build002_r_Explore/kmer.bit
+2026-12-26T15:47:27+00:00 f_aclk 250002881.4 Hz at the session's start
+2026-12-26T15:48:20+00:00 loaded /path/to/readracer/tb/vectors/synth/db: 289728 B in 0.001 s; preparation full, 0.014 s
+2026-12-26T15:48:20+00:00 vectors/synth/db pass 1 trace 1: ok
+2026-12-26T15:48:20+00:00 vectors/synth/db pass 1 trace 0: ok
+2026-12-26T15:48:20+00:00 vectors/synth/db pass 2 trace 1: ok
+2026-12-26T15:48:20+00:00 vectors/synth/db pass 2 trace 0: ok
+2026-12-26T15:48:20+00:00 loaded /path/to/readracer/tb/vectors/edge/db_tiny: 44096 B in 0.006 s; preparation full, 0.004 s
+2026-12-26T15:48:21+00:00 vectors/edge/db_tiny pass 1 trace 1: ok
+2026-12-26T15:48:21+00:00 vectors/edge/db_tiny pass 1 trace 0: ok
+2026-12-26T15:48:21+00:00 vectors/edge/db_tiny pass 2 trace 1: ok
+2026-12-26T15:48:21+00:00 vectors/edge/db_tiny pass 2 trace 0: ok
+2026-12-26T15:48:21+00:00 loaded /path/to/readracer/tb/vectors/edge/db_capped: 5632 B in 0.002 s; preparation full, 0.002 s
+2026-12-26T15:48:21+00:00 vectors/edge/db_capped pass 1 trace 1: ok
+2026-12-26T15:48:21+00:00 vectors/edge/db_capped pass 1 trace 0: ok
+2026-12-26T15:48:21+00:00 vectors/edge/db_capped pass 2 trace 1: ok
+2026-12-26T15:48:21+00:00 vectors/edge/db_capped pass 2 trace 0: ok
+2026-12-26T15:48:21+00:00 loaded /path/to/readracer/tb/vectors/layout/db: 120768 B in 0.025 s; preparation full, 0.007 s
+2026-12-26T15:48:21+00:00 vectors/layout/db pass 1 trace 1: ok
+2026-12-26T15:48:22+00:00 vectors/layout/db pass 1 trace 0: ok
+2026-12-26T15:48:22+00:00 vectors/layout/db pass 2 trace 1: ok
+2026-12-26T15:48:22+00:00 vectors/layout/db pass 2 trace 0: ok
+2026-12-26T15:48:22+00:00 loaded /path/to/readracer/tb/vectors/paired/db: 235584 B in 0.022 s; preparation full, 0.013 s
+2026-12-26T15:48:22+00:00 vectors/paired/db pass 1 trace 1: ok
+2026-12-26T15:48:22+00:00 vectors/paired/db pass 1 trace 0: ok
+2026-12-26T15:48:22+00:00 vectors/paired/db pass 2 trace 1: ok
+2026-12-26T15:48:22+00:00 vectors/paired/db pass 2 trace 0: ok
+2026-12-26T15:48:22+00:00 loaded /path/to/readracer/tb/vectors/real/db: 399424 B in 0.106 s; preparation full, 0.021 s
+2026-12-26T15:48:23+00:00 vectors/real/db pass 1 trace 1: ok
+2026-12-26T15:48:23+00:00 vectors/real/db pass 1 trace 0: ok
+2026-12-26T15:48:24+00:00 vectors/real/db pass 2 trace 1: ok
+2026-12-26T15:48:24+00:00 vectors/real/db pass 2 trace 0: ok
+2026-12-26T15:48:24+00:00 VECTORS 5/5 sets x 2 runs PASS, 702 cases
+2026-12-26T15:48:24+00:00 DIRECTED 3 fragments x TRACE on / off as the model
+2026-12-26T15:48:25+00:00 f_aclk 250003792.8 Hz at the session's end
+2026-12-26T15:48:25+00:00 SESSION vectors PASS rows=24
+2026-12-26T15:48:25+00:00 LEFT ON THE CARD: kmer 0x13030e34 (sha256 ebe251d9), programmed 2026-12-26T15:47:26+00:00; CALIB 0xf; engine idle (STATUS 0x2); rings empty; table: real/db (sparse image, 399424 B), last readback ok

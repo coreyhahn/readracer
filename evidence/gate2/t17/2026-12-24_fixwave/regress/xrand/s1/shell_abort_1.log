@@ -1,0 +1,10 @@
+# labhost 2026-12-24T12:36:56 Verilator 5.020 2024-01-01 rev (Debian 5.020-1) HEAD ebc728c4 dirty=0
+# obj_dir_xrand_shell/Vtb_km_shell +gen=/path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen +run=abort +nab=50 +verilator+rand+reset+2 +verilator+seed+11
+LOADED /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth: 240 fragments, 1 databases
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[0].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c0.txt: 1134 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[1].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c1.txt: 1135 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[2].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c2.txt: 1126 lines at line 0x0000000
+AXI_RD_BFM: TOP.tb_km_shell.g_ch[3].u_mem load_img /path/to/readracer/.scratch/wt_fixwave/cores/kmer/tb/gen/synth/db/img_c3.txt: 1132 lines at line 0x0000000
+ABORT met: no batch running 11, GO'ed without an input beat 2, input running 5, input all in 52, tlast beat out 1, plan finished 3; reads outstanding 53, output beat offered 5, output beat held at m_axis 0, km_buf beat held 41, unread beats in the output ring 35
+PASS tb_km_shell abort NL16 M3 (50 ABORTs at random cycles and 24 aimed at a pwrite, a pread, a GO or a running input, each recovered and followed by a bit-exact batch; 59 closing beats, 0 own tlast beats around the ABORT, 15 after or between batches; 16 with a pwrite and 13 with a pread in flight; 62 output beats dropped by km_buf; BUSY fell within 452 cycles; 146 whole batches)
+- tb_km_shell.sv:1224: Verilog $finish

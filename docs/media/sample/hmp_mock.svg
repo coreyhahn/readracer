@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 858" width="640" height="858" role="img" aria-labelledby="t d">
+<!-- SPDX-License-Identifier: Apache-2.0. Written by composition.py; do not edit. -->
+<title id="t">Test of the chart: a bacterial mock community</title>
+<desc id="d">Two bar charts of read shares. Test of the chart: a bacterial mock community. 8,000,000 read pairs: 96.6 % classified, 3.4 % unclassified. By group: Pseudomonadota 52.5 %, Bacillota 41.8 %, Campylobacterota 0.4 %, Actinomycetota 0.3 %, Other groups 0.07 %, Classified, above phylum level 1.6 %, Unclassified 3.4 %. By genus: Cereibacter 26.9 %, Staphylococcus 20.2 %, Streptococcus 17.9 %, Pseudomonas 4.3 %, Bacillus 1.5 %, Clostridium 1.4 %, Escherichia 1.2 %, Helicobacter 0.4 %, Acinetobacter 0.2 %, Neisseria 0.2 %, Other genera (814) 0.8 %, Classified, above genus level 21.6 %, Unclassified 3.4 %. Read shares under this index, not abundances: larger genomes give more reads, and organisms that the index lacks end up unclassified or with a relative.</desc>
+<style>
+  svg { color-scheme: light dark; --surface: #ffffff; --ink: #191919; --ink2: #595959; --grid: #e7e7e7; --axis: #c2c2c2;
+        --bar: #257de0; --rest: #8a8a8a; }
+  @media (prefers-color-scheme: dark) {
+    svg { --surface: #191919; --ink: #efefef; --ink2: #b0b0b0; --grid: #303030; --axis: #5a5a5a; --bar: #338ced; --rest: #8f8f8f; }
+  }
+  text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 16px; fill: var(--ink); }
+  .title { font-size: 22px; font-weight: 650; }
+  .head { font-weight: 650; }
+  .soft { fill: var(--ink2); }
+  .note { font-size: 14.5px; fill: var(--ink2); }
+  .halo { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; }
+  .grid { stroke: var(--grid); }
+  .axis { stroke: var(--axis); }
+  .bar { fill: var(--bar); }
+  .rest { fill: var(--rest); }
+</style>
+<rect x="0.5" y="0.5" width="639" height="857" rx="8" fill="var(--surface)" class="axis"/>
+<text x="24" y="40" class="title" text-anchor="start">Test of the chart: a bacterial mock community</text>
+<text x="24" y="66" class="soft" text-anchor="start">8,000,000 read pairs: 96.6 % classified, 3.4 % unclassified</text>
+<text x="24" y="104" class="head" text-anchor="start">By group, share of all read pairs</text>
+<path class="axis" d="M250.00 118V307"/>
+<text x="250" y="325" class="soft" text-anchor="middle">0</text>
+<path class="grid" d="M353.33 118V307"/>
+<text x="353.33" y="325" class="soft" text-anchor="middle">20 %</text>
+<path class="grid" d="M456.67 118V307"/>
+<text x="456.67" y="325" class="soft" text-anchor="middle">40 %</text>
+<path class="grid" d="M560.00 118V307"/>
+<text x="560" y="325" class="soft" text-anchor="middle">60 %</text>
+<text x="240" y="137" class="" text-anchor="end">Pseudomonadota</text>
+<path class="bar" d="M250 122h267.03q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Pseudomonadota: 4,196,546 read pairs, 52.5 %</title></path>
+<text x="529.03" y="137" class="halo" text-anchor="start">52.5 %</text>
+<text x="240" y="164" class="" text-anchor="end">Bacillota</text>
+<path class="bar" d="M250 149h211.94q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Bacillota: 3,343,545 read pairs, 41.8 %</title></path>
+<text x="473.94" y="164" class="halo" text-anchor="start">41.8 %</text>
+<text x="240" y="191" class="" text-anchor="end">Campylobacterota</text>
+<path class="bar" d="M250 176h0.94q0.94 0 0.94 0.94v17.13q0 0.94 -0.94 0.94H250z"><title>Campylobacterota: 29,023 read pairs, 0.4 %</title></path>
+<text x="259.87" y="191" class="halo" text-anchor="start">0.4 %</text>
+<text x="240" y="218" class="" text-anchor="end">Actinomycetota</text>
+<path class="bar" d="M250 203h0.68q0.68 0 0.68 0.68v17.64q0 0.68 -0.68 0.68H250z"><title>Actinomycetota: 20,990 read pairs, 0.3 %</title></path>
+<text x="259.36" y="218" class="halo" text-anchor="start">0.3 %</text>
+<text x="240" y="245" class="soft" text-anchor="end">Other groups</text>
+<path class="rest" d="M250 230h0.19q0.19 0 0.19 0.19v18.62q0 0.19 -0.19 0.19H250z"><title>Other groups: 5,855 read pairs, 0.07 %</title></path>
+<text x="258.38" y="245" class="halo" text-anchor="start">0.07 %</text>
+<text x="240" y="272" class="soft" text-anchor="end">Classified, above phylum level</text>
+<path class="rest" d="M250 257h4.35q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Classified, above phylum level: 129,248 read pairs, 1.6 %</title></path>
+<text x="266.35" y="272" class="halo" text-anchor="start">1.6 %</text>
+<text x="240" y="299" class="soft" text-anchor="end">Unclassified</text>
+<path class="rest" d="M250 284h13.75q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Unclassified: 274,793 read pairs, 3.4 %</title></path>
+<text x="275.75" y="299" class="halo" text-anchor="start">3.4 %</text>
+<text x="24" y="365" class="head" text-anchor="start">By genus, share of all read pairs</text>
+<path class="axis" d="M250.00 379V730"/>
+<text x="250" y="748" class="soft" text-anchor="middle">0</text>
+<path class="grid" d="M353.33 379V730"/>
+<text x="353.33" y="748" class="soft" text-anchor="middle">20 %</text>
+<path class="grid" d="M456.67 379V730"/>
+<text x="456.67" y="748" class="soft" text-anchor="middle">40 %</text>
+<path class="grid" d="M560.00 379V730"/>
+<text x="560" y="748" class="soft" text-anchor="middle">60 %</text>
+<text x="240" y="398" class="" text-anchor="end">Cereibacter</text>
+<path class="bar" d="M250 383h134.87q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Cereibacter: 2,150,219 read pairs, 26.9 %</title></path>
+<text x="396.87" y="398" class="halo" text-anchor="start">26.9 %</text>
+<text x="240" y="425" class="" text-anchor="end">Staphylococcus</text>
+<path class="bar" d="M250 410h100.33q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Staphylococcus: 1,615,386 read pairs, 20.2 %</title></path>
+<text x="362.33" y="425" class="halo" text-anchor="start">20.2 %</text>
+<text x="240" y="452" class="" text-anchor="end">Streptococcus</text>
+<path class="bar" d="M250 437h88.23q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Streptococcus: 1,428,043 read pairs, 17.9 %</title></path>
+<text x="350.23" y="452" class="halo" text-anchor="start">17.9 %</text>
+<text x="240" y="479" class="" text-anchor="end">Pseudomonas</text>
+<path class="bar" d="M250 464h17.98q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Pseudomonas: 340,285 read pairs, 4.3 %</title></path>
+<text x="279.98" y="479" class="halo" text-anchor="start">4.3 %</text>
+<text x="240" y="506" class="" text-anchor="end">Bacillus</text>
+<path class="bar" d="M250 491h3.88q3.88 0 3.88 3.88v11.24q0 3.88 -3.88 3.88H250z"><title>Bacillus: 120,222 read pairs, 1.5 %</title></path>
+<text x="265.76" y="506" class="halo" text-anchor="start">1.5 %</text>
+<text x="240" y="533" class="" text-anchor="end">Clostridium</text>
+<path class="bar" d="M250 518h3.66q3.66 0 3.66 3.66v11.67q0 3.66 -3.66 3.66H250z"><title>Clostridium: 113,470 read pairs, 1.4 %</title></path>
+<text x="265.33" y="533" class="halo" text-anchor="start">1.4 %</text>
+<text x="240" y="560" class="" text-anchor="end">Escherichia</text>
+<path class="bar" d="M250 545h3.21q3.21 0 3.21 3.21v12.59q0 3.21 -3.21 3.21H250z"><title>Escherichia: 99,257 read pairs, 1.2 %</title></path>
+<text x="264.41" y="560" class="halo" text-anchor="start">1.2 %</text>
+<text x="240" y="587" class="" text-anchor="end">Helicobacter</text>
+<path class="bar" d="M250 572h0.94q0.94 0 0.94 0.94v17.13q0 0.94 -0.94 0.94H250z"><title>Helicobacter: 28,986 read pairs, 0.4 %</title></path>
+<text x="259.87" y="587" class="halo" text-anchor="start">0.4 %</text>
+<text x="240" y="614" class="" text-anchor="end">Acinetobacter</text>
+<path class="bar" d="M250 599h0.63q0.63 0 0.63 0.63v17.75q0 0.63 -0.63 0.63H250z"><title>Acinetobacter: 19,423 read pairs, 0.2 %</title></path>
+<text x="259.25" y="614" class="halo" text-anchor="start">0.2 %</text>
+<text x="240" y="641" class="" text-anchor="end">Neisseria</text>
+<path class="bar" d="M250 626h0.60q0.60 0 0.60 0.60v17.79q0 0.60 -0.60 0.60H250z"><title>Neisseria: 18,723 read pairs, 0.2 %</title></path>
+<text x="259.21" y="641" class="halo" text-anchor="start">0.2 %</text>
+<text x="240" y="668" class="soft" text-anchor="end">Other genera (814)</text>
+<path class="rest" d="M250 653h1.94q1.94 0 1.94 1.94v15.12q0 1.94 -1.94 1.94H250z"><title>Other genera (814): 60,095 read pairs, 0.8 %</title></path>
+<text x="261.88" y="668" class="halo" text-anchor="start">0.8 %</text>
+<text x="240" y="695" class="soft" text-anchor="end">Classified, above genus level</text>
+<path class="rest" d="M250 680h107.80q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Classified, above genus level: 1,731,098 read pairs, 21.6 %</title></path>
+<text x="369.8" y="695" class="halo" text-anchor="start">21.6 %</text>
+<text x="240" y="722" class="soft" text-anchor="end">Unclassified</text>
+<path class="rest" d="M250 707h13.75q4.00 0 4.00 4.00v11.00q0 4.00 -4.00 4.00H250z"><title>Unclassified: 274,793 read pairs, 3.4 %</title></path>
+<text x="275.75" y="722" class="halo" text-anchor="start">3.4 %</text>
+<text x="24" y="782" class="note" text-anchor="start">Read shares under this index, not abundances: larger genomes give more reads,</text>
+<text x="24" y="802" class="note" text-anchor="start">and organisms that the index lacks end up unclassified or with a relative.</text>
+<text x="24" y="822" class="note" text-anchor="start">Reads: hmp_mock (SRR2822457), first 8,000,000 pairs. Index: Standard-16, 2026-10-22.</text>
+<text x="24" y="842" class="note" text-anchor="start">Classified by Kraken 2 2.17.2; the card gives the same lines.</text>
+</svg>

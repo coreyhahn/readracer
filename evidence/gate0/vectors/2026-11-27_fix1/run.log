@@ -1,0 +1,19 @@
+2026-11-27T04:20:36Z rebuild tiny into data/synth_rebuild/tiny: $HOME/lab/scripts/agentctl run --group fpga --mem 4G --nice 19 -- gen_synth_db.py --name tiny --out data/synth_rebuild/tiny --evidence evidence/gate0/vectors/2026-11-27_fix1/rebuild
+2026-11-27T04:20:37Z exit 0
+2026-11-27T04:20:37Z rebuild small into data/synth_rebuild/small: $HOME/lab/scripts/agentctl run --group fpga --mem 4G --nice 19 -- gen_synth_db.py --name small --out data/synth_rebuild/small --evidence evidence/gate0/vectors/2026-11-27_fix1/rebuild
+2026-11-27T04:20:39Z exit 0
+2026-11-27T04:20:39Z rebuild capped into data/synth_rebuild/capped: $HOME/lab/scripts/agentctl run --group fpga --mem 4G --nice 19 -- gen_synth_db.py --name capped --out data/synth_rebuild/capped --evidence evidence/gate0/vectors/2026-11-27_fix1/rebuild
+2026-11-27T04:20:40Z exit 0
+2026-11-27T04:20:40Z generate: $HOME/lab/scripts/agentctl run --group fpga --mem 40G --nice 19 -- ref/gen_vectors.py
+2026-11-27T04:20:53Z exit 0
+2026-11-27T04:20:53Z check: ref/gen_vectors.py --check
+2026-11-27T04:21:07Z exit 0
+2026-11-27T04:21:07Z check against rebuilt databases: ref/gen_vectors.py --check --synth-dir data/synth_rebuild
+2026-11-27T04:21:21Z exit 0
+2026-11-27T04:21:21Z standard suite under --mem 4G: /usr/bin/time -v pytest ref/tests -q -W error
+2026-11-27T04:24:05Z exit 0
+2026-11-27T04:24:06Z main_index suite under --mem 40G: /usr/bin/time -v pytest ref/tests -q -W error -m main_index
+2026-11-27T04:26:06Z exit 1
+2026-11-27T04:26:06Z done
+2026-11-27T04:26:22Z rerun main_index suite under --mem 40G
+2026-11-27T04:28:24Z exit 0

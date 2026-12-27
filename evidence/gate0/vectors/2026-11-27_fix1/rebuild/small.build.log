@@ -1,0 +1,42 @@
+# gen_synth_db.py 1; oracle: ORACLE kraken2 Kraken version 2.17.1 /opt/kraken2-2.17.2/classify sha256=ec8fccc987eb803a66822ebb21cf688521ba340938fb518ba46c2160a4aa66ce
+# params: {"genome_len": 12000, "load_factor": null, "max_db_size": null, "mutation": 0.01, "name": "small", "seed": 384, "taxa": 40}
+# predicted: {"capacity": 72411, "distinct": 41314, "estimate": 42496, "min_hash": 0, "required_capacity": 72411, "sampled": 165, "table_bytes": 289676}
+$ bash /path/to/readracer/sw/oracle.sh build -- --db /path/to/readracer/data/synth_rebuild/small/db --threads 1 --no-masking --add-to-library /path/to/readracer/data/synth_rebuild/small/inputs/library.fna
+Added "/path/to/readracer/data/synth_rebuild/small/inputs/library.fna" to library (/path/to/readracer/data/synth_rebuild/small/db)
+[exit 0]
+$ bash /path/to/readracer/sw/oracle.sh build -- --db /path/to/readracer/data/synth_rebuild/small/db --threads 1 --no-masking --build
+Creating sequence ID to taxonomy ID map (step 1)...
+Sequence ID to taxonomy ID map complete. [0.018s]
+Estimating required capacity (step 2)...
+Estimated hash table requirement: 289644 bytes
+Capacity estimation complete. [0.032s]
+Building database files (step 3)...
+Taxonomy parsed and converted.
+CHT created with 6 bits reserved for taxid.
+Completed processing of 40 sequences, 480230 bp
+Writing data to disk...  complete.
+Database files completed. [0.116s]
+Database construction complete. [Total: 0.188s]
+[exit 0]
+$ bash /path/to/readracer/sw/oracle.sh build -- --db /path/to/readracer/data/synth_rebuild/small/db_rebuild --threads 1 --no-masking --add-to-library /path/to/readracer/data/synth_rebuild/small/inputs/library.fna
+Added "/path/to/readracer/data/synth_rebuild/small/inputs/library.fna" to library (/path/to/readracer/data/synth_rebuild/small/db_rebuild)
+[exit 0]
+$ bash /path/to/readracer/sw/oracle.sh build -- --db /path/to/readracer/data/synth_rebuild/small/db_rebuild --threads 1 --no-masking --build
+Creating sequence ID to taxonomy ID map (step 1)...
+Sequence ID to taxonomy ID map complete. [0.018s]
+Estimating required capacity (step 2)...
+Estimated hash table requirement: 289644 bytes
+Capacity estimation complete. [0.029s]
+Building database files (step 3)...
+Taxonomy parsed and converted.
+CHT created with 6 bits reserved for taxid.
+Completed processing of 40 sequences, 480230 bp
+Writing data to disk...  complete.
+Database files completed. [0.125s]
+Database construction complete. [Total: 0.197s]
+[exit 0]
+# second build of the same inputs: REPRODUCIBLE
+# opts.k2d first 88503ddcd758e193135800021fd5e472c020747cfd1cea28ae5dedd26a4191e3 second 407e796644afe8e3109191f6fc9ac1e1563ca6b1004166b9aed4c65149ce1ef1
+# hash.k2d first 4d58148935922722fdc098577046fd596b72aa3a298f7311e58975ee1056adcd second 4d58148935922722fdc098577046fd596b72aa3a298f7311e58975ee1056adcd
+# taxo.k2d first a01c18ec6b01dcc4a33ab7fc990ec5375c239d2f64353cbea57299349809bc40 second a01c18ec6b01dcc4a33ab7fc990ec5375c239d2f64353cbea57299349809bc40
+# opts.k2d raw sha256 NOT equal (padding bytes of an uninitialised struct)

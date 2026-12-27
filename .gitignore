@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+.venv-*/
+/data/
+__pycache__/
+*.pyc
+obj_dir*/
+.scratch/
+.pytest_cache/
+/tb/gen/
+# Vivado builds, and the DIMM files fetched at build time (GPL: never commit them)
+/synth/out_*/
+/common/bcu1525_shell/synth/board_files/
+.Xil/
+*.jou
+*.str

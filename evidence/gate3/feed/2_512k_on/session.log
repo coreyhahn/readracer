@@ -1,0 +1,18 @@
+2026-12-25T15:43:48+00:00 f_aclk 250003432.3 Hz at the session's start
+2026-12-25T15:43:48+00:00 link one way, chunk 65536: write 1.121 GB/s, read 0.690 GB/s in the calls
+2026-12-25T15:43:48+00:00 link one way, chunk 131072: write 1.670 GB/s, read 1.105 GB/s in the calls
+2026-12-25T15:43:49+00:00 link one way, chunk 262144: write 2.303 GB/s, read 1.678 GB/s in the calls
+2026-12-25T15:43:49+00:00 link one way, chunk 524288: write 2.946 GB/s, read 2.393 GB/s in the calls
+2026-12-25T15:43:49+00:00 link one way, chunk 1048576: write 3.302 GB/s, read 2.482 GB/s in the calls
+2026-12-25T15:43:50+00:00 link both ways, chunk 65536: write 0.568 GB/s, read 0.477 GB/s in the calls
+2026-12-25T15:43:50+00:00 link both ways, chunk 131072: write 0.984 GB/s, read 0.819 GB/s in the calls
+2026-12-25T15:43:51+00:00 link both ways, chunk 262144: write 1.312 GB/s, read 1.042 GB/s in the calls
+2026-12-25T15:43:51+00:00 link both ways, chunk 524288: write 1.322 GB/s, read 1.196 GB/s in the calls
+2026-12-25T15:43:51+00:00 link both ways, chunk 1048576: write 1.714 GB/s, read 1.213 GB/s in the calls
+2026-12-25T15:43:59+00:00 loaded /dev/shm/km_session.nwvmp38d/db0: 16000004352 B in 7.795 s; preparation cached, 0.021 s
+2026-12-25T15:44:33+00:00 hmp_mock_8M_main_paired pass 1 trace 0: ok e2e_s=0.302033
+2026-12-25T15:44:51+00:00 hmp_mock_8M_main_paired pass 2 trace 0: ok e2e_s=0.333004
+2026-12-25T15:45:09+00:00 hmp_mock_8M_main_paired pass 3 trace 0: ok e2e_s=0.337397
+2026-12-25T15:45:10+00:00 f_aclk 250002651.6 Hz at the session's end
+2026-12-25T15:45:10+00:00 SESSION rates PASS rows=3
+2026-12-25T15:45:10+00:00 LEFT ON THE CARD: kmer 0x13030e34 (sha256 ebe251d9), programmed 2026-12-25T15:34:30+00:00; CALIB 0xf; engine idle (STATUS 0x2); rings empty; table: /path/to/readracer/data/index_main/db (full image, 16000004352 B), last readback ok

@@ -1,0 +1,48 @@
+== tiny
+opts fields equal: True
+capacity: (14994, 14994)
+key_bits / value_bits: ((28, 4), (28, 4))
+taxonomy nodes (oracle / python): (15, 15)
+taxonomy parent + external id equal for every node: True
+occupied cells (oracle / python): (1798, 1798)
+occupied sets identical: True
+cells whose (key, value) differ: 12
+whole cell arrays byte-identical: False
+size field (oracle / python occupied): (1798, 1798)
+lookups compared (genome minimizers + 5,000 random): 6798
+lookups with a different taxon: 0
+lookups with a different cells_probed: 12
+lookup taxa all equal: True
+exit 0
+== small
+opts fields equal: True
+capacity: (72411, 72411)
+key_bits / value_bits: ((26, 6), (26, 6))
+taxonomy nodes (oracle / python): (41, 41)
+taxonomy parent + external id equal for every node: True
+occupied cells (oracle / python): (41314, 41314)
+occupied sets identical: True
+cells whose (key, value) differ: 654
+whole cell arrays byte-identical: False
+size field (oracle / python occupied): (41314, 41314)
+lookups compared (genome minimizers + 5,000 random): 46314
+lookups with a different taxon: 0
+lookups with a different cells_probed: 654
+lookup taxa all equal: True
+exit 0
+== capped
+opts fields equal: True
+capacity: (4500, 4500)
+key_bits / value_bits: ((28, 4), (28, 4))
+taxonomy nodes (oracle / python): (15, 15)
+taxonomy parent + external id equal for every node: True
+occupied cells (oracle / python): (500, 500)
+occupied sets identical: True
+cells whose (key, value) differ: 0
+whole cell arrays byte-identical: True
+size field (oracle / python occupied): (500, 500)
+lookups compared (genome minimizers + 5,000 random): 6869
+lookups with a different taxon: 0
+lookups with a different cells_probed: 0
+lookup taxa all equal: True
+exit 0

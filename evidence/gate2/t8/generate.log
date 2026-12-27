@@ -1,0 +1,41 @@
+HEAD e738d92ef69fc1fb6608292295699ab75c3c6823, dirty files under ref/: 0; host labhost
+2026-12-21T20:56:20Z hmp_mock_1M_small_paired
+  524288 fragments, 40 s
+EXPECTED data/expect/hmp_mock_1M_small_paired: n 1000000 classified 11835 escalated 4 (classified by the unbounded vote 4) oracle_classified 11839 calls_sha256 3d8fb3c9e631e1e103420bc868a960ce28808ce06fe6c3fa1acc8b093b7ff310 in 48 s
+2026-12-21T20:57:14Z hmp_mock_1M_main_paired
+  524288 fragments, 109 s
+EXPECTED data/expect/hmp_mock_1M_main_paired: n 1000000 classified 965505 escalated 0 (classified by the unbounded vote 0) oracle_classified 965505 calls_sha256 e3ab336daf1bac1d68776c698d90f68cb037a8ca990e0980ec813230857566e1 in 116 s
+2026-12-21T20:59:23Z hmp_mock_1M_main_single
+  524288 fragments, 17 s
+EXPECTED data/expect/hmp_mock_1M_main_single: n 1000000 classified 775965 escalated 0 (classified by the unbounded vote 0) oracle_classified 775965 calls_sha256 fee5e7db68c570f551afb321314879a500e4f0c7fc5231d0f6fd13081d4b60be in 22 s
+2026-12-21T20:59:56Z zymo_mock_1M_main_paired
+  524288 fragments, 32 s
+EXPECTED data/expect/zymo_mock_1M_main_paired: n 1000000 classified 906803 escalated 2 (classified by the unbounded vote 2) oracle_classified 906805 calls_sha256 f8cbff40b7d9913d7558ad8d47ef50391a1ffda8b868b7ad552e70e7b8599601 in 40 s
+2026-12-21T21:00:46Z zymo_mock_1M_main_single
+  524288 fragments, 19 s
+EXPECTED data/expect/zymo_mock_1M_main_single: n 1000000 classified 809466 escalated 0 (classified by the unbounded vote 0) oracle_classified 809466 calls_sha256 8e715728b2ca786f48137db863b810ac8eced07482233243340fb1019046fdb4 in 23 s
+2026-12-21T21:01:18Z hmp_mock_8M_main_paired
+  524288 fragments, 51 s
+  1048576 fragments, 72 s
+  1572864 fragments, 92 s
+  2097152 fragments, 112 s
+  2621440 fragments, 133 s
+  3145728 fragments, 153 s
+  3670016 fragments, 172 s
+  4194304 fragments, 191 s
+  4718592 fragments, 211 s
+  5242880 fragments, 232 s
+  5767168 fragments, 255 s
+  6291456 fragments, 277 s
+  6815744 fragments, 298 s
+  7340032 fragments, 319 s
+  7864320 fragments, 331 s
+EXPECTED data/expect/hmp_mock_8M_main_paired: n 8000000 classified 7725205 escalated 2 (classified by the unbounded vote 2) oracle_classified 7725207 calls_sha256 e5a13e84bfa8dad7c02ecac4bc1f0a44e2b35b6662068e3de4de7a2f101377c4 in 336 s
+OK   hmp_mock_1M_small_paired: n 1000000 / 1000000; classified 11835 + escalated and classified 4 (of 4 escalated) = 11839 / oracle 11839; lines sha256 == oracle b526408f…
+OK   hmp_mock_1M_main_paired: n 1000000 / 1000000; classified 965505 + escalated and classified 0 (of 0 escalated) = 965505 / oracle 965505; lines sha256 == oracle 4c0c2932…
+OK   hmp_mock_1M_main_single: n 1000000 / 1000000; classified 775965 + escalated and classified 0 (of 0 escalated) = 775965 / oracle 775965; lines sha256 == oracle 764b2372…
+OK   zymo_mock_1M_main_paired: n 1000000 / 1000000; classified 906803 + escalated and classified 2 (of 2 escalated) = 906805 / oracle 906805; lines sha256 == oracle f3c81d8d…
+OK   zymo_mock_1M_main_single: n 1000000 / 1000000; classified 809466 + escalated and classified 0 (of 0 escalated) = 809466 / oracle 809466; lines sha256 == oracle 8df98091…
+OK   hmp_mock_8M_main_paired: n 8000000 / 8000000; classified 7725205 + escalated and classified 2 (of 2 escalated) = 7725207 / oracle 7725207; lines sha256 == oracle 725ef092…
+ORACLE CHECK 6/6 PASS
+2026-12-21T21:07:02Z GENERATE DONE

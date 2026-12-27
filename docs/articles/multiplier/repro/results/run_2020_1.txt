@@ -1,0 +1,33 @@
+SYNTH_DONE 2020.1 critical warnings: 0
+== rtl
+RESULT inferred REGS 1: held 500 of 500 right; stream 2980 of 2980 right at latency 1, best of latencies 1-12: 2980
+RESULT inferred REGS 2: held 500 of 500 right; stream 2980 of 2980 right at latency 2, best of latencies 1-12: 2980
+RESULT inferred REGS 3: held 500 of 500 right; stream 2980 of 2980 right at latency 3, best of latencies 1-12: 2980
+RESULT inferred REGS 4: held 500 of 500 right; stream 2980 of 2980 right at latency 4, best of latencies 1-12: 2980
+RESULT inferred REGS 5: held 500 of 500 right; stream 2980 of 2980 right at latency 5, best of latencies 1-12: 2980
+RESULT inferred REGS 6: held 500 of 500 right; stream 2980 of 2980 right at latency 6, best of latencies 1-12: 2980
+RESULT inferred REGS 7: held 500 of 500 right; stream 2980 of 2980 right at latency 7, best of latencies 1-12: 2980
+RESULT written REGS 6: held 500 of 500 right; stream 2980 of 2980 right at latency 6, best of latencies 1-12: 2980
+RESULT inferred, second constant, REGS 6: held 500 of 500 right; stream 2980 of 2980 right at latency 6, best of latencies 1-12: 2980
+SUMMARY 0 of 9 instances wrong on a stream
+== net
+RESULT inferred REGS 1: held 500 of 500 right; stream 2980 of 2980 right at latency 1, best of latencies 1-12: 2980
+RESULT inferred REGS 2: held 500 of 500 right; stream 2980 of 2980 right at latency 2, best of latencies 1-12: 2980
+RESULT inferred REGS 3: held 500 of 500 right; stream 2980 of 2980 right at latency 3, best of latencies 1-12: 2980
+RESULT inferred REGS 4: held 500 of 500 right; stream 2980 of 2980 right at latency 4, best of latencies 1-12: 2980
+RESULT inferred REGS 5: held 500 of 500 right; stream 2980 of 2980 right at latency 5, best of latencies 1-12: 2980
+RESULT inferred REGS 6: held 500 of 500 right; stream 0 of 2980 right at latency 6, best of latencies 1-12: 0
+RESULT inferred REGS 7: held 500 of 500 right; stream 2980 of 2980 right at latency 7, best of latencies 1-12: 2980
+RESULT written REGS 6: held 500 of 500 right; stream 2980 of 2980 right at latency 6, best of latencies 1-12: 2980
+RESULT inferred, second constant, REGS 6: held 500 of 500 right; stream 0 of 2980 right at latency 6, best of latencies 1-12: 0
+SUMMARY 2 of 9 instances wrong on a stream
+inferred REGS 1 | latency of each product: a0*C0 1  a0*C1 1  a0*C2 1  a0*C3 1  a1*C0 1  a1*C1 1  a1*C2 1  a2*C0 1  a2*C1 1  a3*C0 1 
+inferred REGS 2 | latency of each product: a0*C0 2  a0*C1 2  a0*C2 2  a0*C3 2  a1*C0 2  a1*C1 2  a1*C2 2  a2*C0 2  a2*C1 2  a3*C0 2 
+inferred REGS 3 | latency of each product: a0*C0 3  a0*C1 3  a0*C2 3  a0*C3 3  a1*C0 3  a1*C1 3  a1*C2 3  a2*C0 3  a2*C1 3  a3*C0 3 
+inferred REGS 4 | latency of each product: a0*C0 4  a0*C1 4  a0*C2 4  a0*C3 4  a1*C0 4  a1*C1 4  a1*C2 4  a2*C0 4  a2*C1 4  a3*C0 4 
+inferred REGS 5 | latency of each product: a0*C0 5  a0*C1 5  a0*C2 5  a0*C3 5  a1*C0 5  a1*C1 5  a1*C2 5  a2*C0 5  a2*C1 5  a3*C0 5 
+inferred REGS 6 | latency of each product: a0*C0 6  a0*C1 6  a0*C2 6  a0*C3 6  a1*C0 6  a1*C1 6  a1*C2 6  a2*C0 6  a2*C1 6  a3*C0 7 
+inferred REGS 7 | latency of each product: a0*C0 7  a0*C1 7  a0*C2 7  a0*C3 7  a1*C0 7  a1*C1 7  a1*C2 7  a2*C0 7  a2*C1 7  a3*C0 7 
+written  REGS 6 | latency of each product: a0*C0 6  a0*C1 6  a0*C2 6  a0*C3 6  a1*C0 6  a1*C1 6  a1*C2 6  a2*C0 6  a2*C1 6  a3*C0 6 
+inferred REGS 6, second constant | latency of each product: a0*C0 6  a0*C1 6  a0*C2 6  a0*C3 6  a1*C0 6  a1*C1 6  a1*C2 6  a2*C0 6  a2*C1 6  a3*C0 7 
+EXIT 0
